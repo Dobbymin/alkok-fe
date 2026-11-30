@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@alkok/core";
 import { SkillDetailPage } from "@/views/skills";
+import { fetchSkillPromptSpec } from "../../../_lib/public-ai-spec";
 import { fetchSkillBySlug } from "../../../_lib/public-catalog";
 
 export async function generateMetadata({
@@ -26,6 +27,9 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const res = await fetchSkillBySlug(slug);
-  return <SkillDetailPage skill={res?.data ?? null} />;
+  const [res, promptSpec] = await Promise.all([
+    fetchSkillBySlug(slug),
+    fetchSkillPromptSpec(slug),
+  ]);
+  return <SkillDetailPage skill={res?.data ?? null} promptSpec={promptSpec} />;
 }

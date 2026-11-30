@@ -16,9 +16,11 @@ import {
   SkillMdPreview,
   SkillSpecCard,
 } from "@/entities/skill";
+import type { SkillPromptSpec } from "@/entities/skill-prompt";
 import { DIFFICULTY_LABELS } from "@/entities/taxonomy";
 import { HelpfulButton } from "@/features/content-helpful";
 import { ReportModal } from "@/features/content-report";
+import { SkillPromptGenerator } from "@/features/skill-prompt-generator";
 import { BookmarkAction } from "@/features/vault-save";
 import type {
   PricingModel,
@@ -53,12 +55,14 @@ const EXECUTION_VERIFICATION_LABELS: Record<
 
 export interface SkillDetailPageProps {
   skill: SkillDetailData | null;
+  promptSpec?: SkillPromptSpec | null;
   bookmarkSlot?: ReactNode;
   engagementSlot?: ReactNode;
 }
 
 export default function SkillDetailPage({
   skill,
+  promptSpec,
   bookmarkSlot,
   engagementSlot,
 }: SkillDetailPageProps) {
@@ -91,7 +95,7 @@ export default function SkillDetailPage({
   const faq = skill.faq ?? [];
   const fileStructure = skill.fileStructure ?? [];
 
-  const tocHeadings =
+  const baseHeadings =
     skill.toc && skill.toc.length > 0
       ? skill.toc
       : [
@@ -105,7 +109,7 @@ export default function SkillDetailPage({
           ...(skill.installPrompt || installGuides.length > 0
             ? [{ id: "install", text: "준비물 및 설치·호출 방법", level: 2 }]
             : []),
-          ...(examplePrompts.length > 0 || expectedOutputs.length > 0
+          ...(promptSpec || examplePrompts.length > 0 || expectedOutputs.length > 0
             ? [{ id: "examples", text: "이렇게 요청하고 결과를 확인하세요", level: 2 }]
             : []),
           ...(tips.length > 0 || faq.length > 0 || skill.cautions
@@ -118,6 +122,17 @@ export default function SkillDetailPage({
             ? [{ id: "source-preview", text: "파일 구성 및 SKILL.md 미리보기", level: 2 }]
             : []),
         ];
+
+  let tocHeadings = baseHeadings;
+  if (promptSpec) {
+    // 서버 제공 toc에 examples가 없으면 맨 뒤에 추가
+    const examplesIndex = baseHeadings.findIndex((h) => h.id === "examples");
+    tocHeadings = baseHeadings.toSpliced(
+      examplesIndex < 0 ? baseHeadings.length : examplesIndex + 1,
+      0,
+      { id: "prompt-generator", text: "맞춤 프롬프트 만들기", level: 2 },
+    );
+  }
 
   return (
     <div className="flex flex-col gap-8 lg:flex-row">
@@ -181,6 +196,18 @@ export default function SkillDetailPage({
                   </Badge>
                 ))}
               </div>
+            ) : null}
+            {promptSpec ? (
+              <Button className="self-start" asChild>
+                <a href="#prompt-generator">
+                  <Sparkles
+                    className="h-4 w-4"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  맞춤 프롬프트 만들기
+                </a>
+              </Button>
             ) : null}
           </CardContent>
         </Card>
@@ -332,7 +359,8 @@ export default function SkillDetailPage({
         ) : null}
 
         {/* 6. Example Prompts, Expected Outputs & Post-run Checklist */}
-        {examplePrompts.length > 0 ||
+        {promptSpec ||
+        examplePrompts.length > 0 ||
         expectedOutputs.length > 0 ||
         postRunChecklist.length > 0 ? (
           <section id="examples" className="scroll-mt-20 flex flex-col gap-4">
@@ -340,8 +368,18 @@ export default function SkillDetailPage({
               이렇게 요청하고 결과를 확인하세요
             </h2>
 
+            {promptSpec ? (
+              <section
+                id="prompt-generator"
+                aria-label="맞춤 프롬프트 만들기"
+                className="scroll-mt-20"
+              >
+                <SkillPromptGenerator spec={promptSpec} />
+              </section>
+            ) : null}
+
             {examplePrompts.length > 0 ? (
-              <div className="flex flex-col gap-3">
+              <div id="examples-static" className="scroll-mt-20 flex flex-col gap-3">
                 <h3 className="text-base font-semibold text-foreground">
                   바로 복사해 쓰는 요청 예시
                 </h3>

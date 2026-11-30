@@ -3,7 +3,17 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { SkillDetailData } from "@alkok/core";
 import { TooltipProvider } from "@alkok/ui";
-import SkillDetailPage from "./SkillDetailPage";
+import type { SkillPromptSpec } from "@/entities/skill-prompt";
+import SkillDetailPage, { type SkillDetailPageProps } from "./SkillDetailPage";
+
+const MOCK_SPEC: SkillPromptSpec = {
+  skillId: "skill-1",
+  version: "1",
+  title: "맞춤 윤문 프롬프트",
+  description: "설명",
+  fields: [],
+  presets: [],
+};
 
 const MOCK_SKILL: SkillDetailData = {
   id: "skill-1",
@@ -88,5 +98,55 @@ describe("SkillDetailPage", () => {
     const expandBtn = screen.getByRole("button", { name: /전체 보기 \(30줄\)/ });
     await user.click(expandBtn);
     expect(screen.getByRole("button", { name: /접기/ })).toBeInTheDocument();
+  });
+
+  const renderPage = (props: Partial<SkillDetailPageProps>) =>
+    render(
+      <TooltipProvider>
+        <SkillDetailPage
+          skill={MOCK_SKILL}
+          bookmarkSlot={<span>bookmark</span>}
+          engagementSlot={<span>engagement</span>}
+          {...props}
+        />
+      </TooltipProvider>,
+    );
+
+  const generatorLinks = (container: HTMLElement) =>
+    container.querySelectorAll('a[href="#prompt-generator"]');
+
+  it("hides the generator CTA, TOC entry and section without a prompt spec", () => {
+    const { container } = renderPage({ promptSpec: null });
+
+    expect(screen.queryByText("맞춤 프롬프트 만들기")).not.toBeInTheDocument();
+    expect(generatorLinks(container)).toHaveLength(0);
+    expect(container.querySelector("#prompt-generator")).toBeNull();
+    expect(container.querySelector("#examples-static")).not.toBeNull();
+  });
+
+  it("shows the CTA, TOC entries and puts the generator first in #examples", () => {
+    const { container } = renderPage({ promptSpec: MOCK_SPEC });
+
+    // Hero CTA + 모바일·데스크톱 TOC
+    expect(generatorLinks(container)).toHaveLength(3);
+    expect(
+      container.querySelector("#examples > h2 + #prompt-generator"),
+    ).not.toBeNull();
+  });
+
+  it("keeps #examples and appends the TOC entry when only the spec provides content", () => {
+    const { container } = renderPage({
+      promptSpec: MOCK_SPEC,
+      skill: {
+        ...MOCK_SKILL,
+        examplePrompts: [],
+        expectedOutputs: [],
+        postRunChecklist: [],
+        toc: [{ id: "overview", text: "개요", level: 2 }],
+      },
+    });
+
+    expect(container.querySelector("#examples > #prompt-generator")).not.toBeNull();
+    expect(generatorLinks(container)).toHaveLength(3);
   });
 });
