@@ -1,0 +1,183 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { SkillPromptSpec } from "@/entities/skill-prompt";
+import { SkillPromptGenerator } from "./SkillPromptGenerator";
+
+const spec: SkillPromptSpec = {
+  skillId: "skill-a",
+  version: "1",
+  title: "맞춤 프롬프트",
+  description: "조건에 맞는 프롬프트를 만들어요.",
+  fields: [
+    {
+      key: "role",
+      label: "지원 직무",
+      type: "select",
+      required: true,
+      default: "백엔드",
+      options: ["백엔드", "프론트엔드"],
+    },
+    {
+      key: "note",
+      label: "추가 조건",
+      type: "text",
+      required: false,
+      maxLength: 150,
+    },
+  ],
+  presets: [{ label: "프론트 프리셋", inputs: { role: "프론트엔드" } }],
+};
+
+const fetchMock = vi.fn();
+
+const sse = (event: string, data: object) =>
+  new TextEncoder().encode(
+    `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`,
+  );
+
+const mockStream = () => {
+  let controller!: ReadableStreamDefaultController<Uint8Array>;
+  const body = new ReadableStream<Uint8Array>({
+    start(c) {
+      controller = c;
+    },
+  });
+  fetchMock.mockResolvedValueOnce(new Response(body));
+  return {
+    send: async (event: string, data: object) => {
+      await act(async () => controller.enqueue(sse(event, data)));
+    },
+    close: async () => {
+      await act(async () => controller.close());
+    },
+  };
+};
+
+const requestAt = (index: number) =>
+  fetchMock.mock.calls[index]?.[1] as RequestInit;
+
+const submit = () =>
+  fireEvent.click(screen.getByRole("button", { name: "프롬프트 생성" }));
+
+describe("SkillPromptGenerator", () => {
+  beforeEach(() => {
+    vi.stubGlobal("fetch", fetchMock);
+  });
+
+  afterEach(() => {
+    fetchMock.mockReset();
+    vi.unstubAllGlobals();
+  });
+
+  it("generates from a preset, streams a preview, then offers copy", async () => {
+    const stream = mockStream();
+    render(<SkillPromptGenerator spec={spec} />);
+    expect(screen.getByLabelText("추가 조건")).toHaveAttribute(
+      "maxlength",
+      "150",
+    );
+
+    const preset = screen.getByRole("button", { name: "프론트 프리셋" });
+    fireEvent.click(preset);
+    fireEvent.click(preset);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(requestAt(0).body).toBe(
+      JSON.stringify({ inputs: { role: "프론트엔드", note: "" } }),
+    );
+    expect(screen.getByRole("button", { name: "생성 중..." })).toBeDisabled();
+
+    await stream.send("chunk", { text: "첫 조각" });
+    expect(await screen.findByText("첫 조각")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /복사/ })).toBeNull();
+
+    await stream.send("complete", {
+      prompt: "완성 프롬프트",
+      cached: false,
+      model: "m",
+      latencyMs: 1,
+    });
+    expect(await screen.findByText("완성 프롬프트")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "맞춤 프롬프트 복사" }),
+    ).toBeInTheDocument();
+  });
+
+  it("sends the edited form values", async () => {
+    const user = userEvent.setup();
+    mockStream();
+    render(<SkillPromptGenerator spec={spec} />);
+
+    await user.click(screen.getByLabelText(/지원 직무/));
+    await user.click(await screen.findByRole("option", { name: "프론트엔드" }));
+    await user.type(screen.getByLabelText("추가 조건"), "이력서 기준");
+    submit();
+
+    expect(requestAt(0).body).toBe(
+      JSON.stringify({
+        inputs: { role: "프론트엔드", note: "이력서 기준" },
+      }),
+    );
+  });
+
+  it("shows the out-of-scope notice on rejected", async () => {
+    const stream = mockStream();
+    render(<SkillPromptGenerator spec={spec} />);
+
+    submit();
+    await stream.send("rejected", {
+      code: "OUT_OF_SCOPE",
+      message: "스킬 요청만 입력할 수 있습니다.",
+    });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "스킬 요청만 입력할 수 있습니다.",
+    );
+  });
+
+  it("offers retry and static examples when the stream is cut off", async () => {
+    const first = mockStream();
+    render(<SkillPromptGenerator spec={spec} />);
+
+    submit();
+    await first.send("chunk", { text: "잘린 조각" });
+    await first.close();
+
+    expect(
+      await screen.findByRole("link", { name: "준비된 예시 프롬프트 보기" }),
+    ).toHaveAttribute("href", "#examples-static");
+    expect(screen.queryByText("잘린 조각")).toBeNull();
+
+    mockStream();
+    fireEvent.click(screen.getByRole("button", { name: "다시 시도" }));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("tells how long to wait on 429", async () => {
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ retryAfterSec: 42 }), { status: 429 }),
+    );
+    render(<SkillPromptGenerator spec={spec} />);
+
+    submit();
+
+    expect(await screen.findByText(/약 42초 후/)).toBeInTheDocument();
+  });
+
+  it("aborts the request on cancel and on unmount", async () => {
+    mockStream();
+    const { unmount } = render(<SkillPromptGenerator spec={spec} />);
+
+    submit();
+    fireEvent.click(screen.getByRole("button", { name: "생성 취소" }));
+
+    expect(requestAt(0).signal?.aborted).toBe(true);
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    mockStream();
+    submit();
+    unmount();
+    expect(requestAt(1).signal?.aborted).toBe(true);
+  });
+});
