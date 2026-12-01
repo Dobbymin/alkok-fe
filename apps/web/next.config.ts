@@ -1,6 +1,19 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
+// Next 기본 ISR 헤더의 stale-while-revalidate(약 1년)는 브라우저가 옛 HTML을 보여 주게 한다.
+// 동적 페이지의 private, no-store를 덮어쓰지 않도록 ISR 경로만 나열한다.
+// shortcut: 수동 목록. 빌드 출력에 Revalidate가 있는 페이지를 추가하면 여기에도 추가한다.
+const ISR_PAGES = [
+  "/",
+  "/guides",
+  "/news",
+  "/search",
+  "/settings",
+  "/skills",
+  "/tools",
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../.."),
@@ -8,6 +21,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     return [
+      ...ISR_PAGES.map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=0, s-maxage=60, must-revalidate",
+          },
+        ],
+      })),
       {
         source: "/sw.js",
         headers: [
