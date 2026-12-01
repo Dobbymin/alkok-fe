@@ -20,6 +20,7 @@ export async function generateMetadata({
     description: res.data.summary,
     path: `/news/${slug}`,
     type: "article",
+    category: "최신 AI 소식",
   });
 }
 

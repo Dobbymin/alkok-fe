@@ -1,9 +1,11 @@
+/* eslint-disable @next/next/no-img-element */
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { normalizeCompareSlugs } from "@/entities/taxonomy";
 import { getSiteUrl, type ApiEnvelope, type KoreanSupportLevel, type ToolDetailData } from "@alkok/core";
 import { serverApiGet } from "@alkok/core/server";
 import { loadKoreanOgFonts } from "./og-font";
+import { loadAlkokLogoDataUri } from "../og-logo";
 
 export const runtime = "nodejs";
 
@@ -66,7 +68,10 @@ export async function GET(request: NextRequest) {
     ]),
   ].join(" ");
 
-  const fonts = await loadKoreanOgFonts(glyphSource);
+  const [fonts, logoDataUri] = await Promise.all([
+    loadKoreanOgFonts(glyphSource),
+    loadAlkokLogoDataUri(),
+  ]);
 
   const response = new ImageResponse(
     (
@@ -93,22 +98,32 @@ export async function GET(request: NextRequest) {
           }}
         >
           <div style={{ display: "flex", flexDirection: "row", alignItems: "center", gap: "12px" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "36px",
-                height: "36px",
-                borderRadius: "10px",
-                backgroundColor: "#2563eb",
-                color: "#ffffff",
-                fontSize: "20px",
-                fontWeight: 700,
-              }}
-            >
-              a
-            </div>
+            {logoDataUri ? (
+              <img
+                src={logoDataUri}
+                width={36}
+                height={36}
+                alt="알콕 로고"
+                style={{ borderRadius: "10px" }}
+              />
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "10px",
+                  backgroundColor: "#2563eb",
+                  color: "#ffffff",
+                  fontSize: "20px",
+                  fontWeight: 700,
+                }}
+              >
+                a
+              </div>
+            )}
             <div style={{ display: "flex", flexDirection: "row", alignItems: "baseline", gap: "10px" }}>
               <span style={{ fontSize: "24px", fontWeight: 700, color: "#0f172a" }}>
                 알콕 Alkok

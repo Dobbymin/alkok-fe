@@ -39,7 +39,13 @@ describe("seo utilities", () => {
     const orgLd = buildOrganizationJsonLd();
     expect(orgLd["@type"]).toBe("Organization");
     expect(orgLd["@id"]).toBe("https://alkok.kr/#organization");
-    expect(orgLd.logo).toBe("https://alkok.kr/icons/icon-512.png");
+    expect(orgLd.logo).toEqual({
+      "@type": "ImageObject",
+      url: "https://alkok.kr/icons/icon-512.png",
+      width: 512,
+      height: 512,
+    });
+    expect(orgLd.image).toBe("https://alkok.kr/icons/icon-512.png");
 
     const ld = buildWebsiteJsonLd();
     expect(ld["@type"]).toBe("WebSite");
@@ -53,12 +59,21 @@ describe("seo utilities", () => {
       description: "설명",
       path: "/guides",
       type: "article",
+      category: "업무 활용 가이드",
     });
     expect(meta.alternates?.canonical).toBe("https://alkok.kr/guides");
+    expect(meta.openGraph?.images).toEqual([
+      expect.objectContaining({
+        url: expect.stringContaining("https://alkok.kr/api/og?"),
+        width: 1200,
+        height: 630,
+      }),
+    ]);
     expect(meta.twitter).toEqual({
       card: "summary_large_image",
       title: "테스트",
       description: "설명",
+      images: [expect.stringContaining("https://alkok.kr/api/og?")],
     });
 
     const guideLd = buildGuideJsonLd({
