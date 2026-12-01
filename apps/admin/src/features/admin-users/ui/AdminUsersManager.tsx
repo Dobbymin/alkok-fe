@@ -68,7 +68,7 @@ export const AdminUsersManager = () => {
         >
           <SelectTrigger
             aria-label={`${row.nickname} 역할`}
-            className="h-8 w-28 text-xs"
+            className="h-9 w-28"
           >
             <SelectValue />
           </SelectTrigger>
@@ -95,7 +95,7 @@ export const AdminUsersManager = () => {
         >
           <SelectTrigger
             aria-label={`${row.nickname} 계정 상태`}
-            className="h-8 w-32 text-xs"
+            className="h-9 w-32"
           >
             <SelectValue />
           </SelectTrigger>
@@ -119,12 +119,11 @@ export const AdminUsersManager = () => {
 
       <FilterBar>
         <Input
-          inputSize="sm"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
           placeholder="이메일 또는 닉네임 검색"
           aria-label="회원 검색"
-          wrapperClassName="w-full sm:w-72"
+          wrapperClassName="h-9 w-full sm:w-72"
           startIcon={<Search className="h-4 w-4" strokeWidth={1.75} />}
         />
       </FilterBar>

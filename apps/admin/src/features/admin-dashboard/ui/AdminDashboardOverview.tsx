@@ -68,8 +68,12 @@ export const AdminDashboardOverview = () => {
         {cards.map((card) => {
           const Icon = card.icon;
           return (
-            <Link key={card.label} href={card.href} className="group">
-              <Card variant="outline" className="h-full transition-colors group-hover:border-primary/50">
+            <Link
+              key={card.label}
+              href={card.href}
+              className="group rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Card variant="outline" className="h-full transition-colors group-hover:bg-muted/40">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle as="h2" className="text-sm font-medium text-muted-foreground">
                     {card.label}

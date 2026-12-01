@@ -61,7 +61,7 @@ const AdminNavLinks = ({
           onClick={onNavigate}
           aria-current={isActive ? "page" : undefined}
           className={cn(
-            "flex h-9 items-center gap-3 rounded-lg px-3 text-sm [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "flex h-11 items-center gap-3 rounded-md px-3 text-sm [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-9",
             isActive
               ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
               : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
@@ -177,7 +177,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
                       variant="outline"
                       size="sm"
                       onClick={handleLogout}
-                      className="justify-start gap-2"
+                      className="h-11 justify-start gap-2"
                     >
                       <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                       로그아웃
@@ -204,7 +204,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
                 variant="ghost"
                 size="sm"
                 onClick={handleLogout}
-                className="gap-1.5 text-muted-foreground hover:text-foreground"
+                className="h-11 gap-1.5 text-muted-foreground hover:text-foreground lg:h-8"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span>로그아웃</span>

@@ -51,7 +51,7 @@ export const AdminGuard = ({
           </div>
           <div className="flex flex-1 flex-col gap-1 p-3">
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <Skeleton key={i} className="h-9 w-full rounded-lg" />
+              <Skeleton key={i} className="h-9 w-full rounded-md" />
             ))}
           </div>
         </aside>
