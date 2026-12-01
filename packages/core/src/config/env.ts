@@ -24,12 +24,13 @@ export const env = {
   },
   get aiApiBaseUrl(): string {
     return (
-      process.env.NEXT_PUBLIC_AI_API_BASE_URL ?? "https://ai.dobbymin.cloud"
+      process.env.NEXT_PUBLIC_AI_API_BASE_URL?.trim() ||
+      "https://ai.dobbymin.cloud"
     ).replace(/\/$/, "");
   },
   get internalAiApiBaseUrl(): string {
     return (
-      process.env.INTERNAL_AI_API_BASE_URL ?? env.aiApiBaseUrl
+      process.env.INTERNAL_AI_API_BASE_URL?.trim() || env.aiApiBaseUrl
     ).replace(/\/$/, "");
   },
 };
