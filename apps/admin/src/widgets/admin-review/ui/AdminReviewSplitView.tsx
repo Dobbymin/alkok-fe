@@ -200,7 +200,7 @@ const DraftEditorPanel = ({
       >
         <Input
           id={`review-title-${item.id}`}
-          inputSize="sm"
+          className="h-9"
           aria-invalid={Boolean(errors.title)}
           aria-describedby={
             errors.title ? `review-title-error-${item.id}` : undefined
@@ -218,7 +218,7 @@ const DraftEditorPanel = ({
       >
         <Textarea
           id={`review-summary-${item.id}`}
-          className="min-h-20 text-xs"
+          className="min-h-20"
           aria-invalid={Boolean(errors.summary)}
           aria-describedby={
             errors.summary ? `review-summary-error-${item.id}` : undefined
@@ -231,7 +231,7 @@ const DraftEditorPanel = ({
         <FieldGroup htmlFor={`review-impact-${item.id}`} label="실무 영향">
           <Textarea
             id={`review-impact-${item.id}`}
-            className="min-h-20 text-xs"
+            className="min-h-20"
             {...register("workImpact")}
           />
         </FieldGroup>
@@ -241,7 +241,7 @@ const DraftEditorPanel = ({
         <FieldGroup htmlFor={`review-md-${item.id}`} label="가이드 본문 (Markdown)">
           <Textarea
             id={`review-md-${item.id}`}
-            className="min-h-28 font-mono text-xs"
+            className="min-h-28 font-mono"
             {...register("markdownBody")}
           />
         </FieldGroup>
@@ -251,7 +251,7 @@ const DraftEditorPanel = ({
         <FieldGroup htmlFor={`review-pricing-${item.id}`} label="요금·무료 한도">
           <Input
             id={`review-pricing-${item.id}`}
-            inputSize="sm"
+            className="h-9"
             {...register("pricingSummary")}
           />
         </FieldGroup>
@@ -274,21 +274,21 @@ const DraftEditorPanel = ({
           <FieldGroup htmlFor={`review-overview-${item.id}`} label="스킬·플러그인 개요">
             <Textarea
               id={`review-overview-${item.id}`}
-              className="min-h-20 text-xs"
+              className="min-h-20"
               {...register("overview")}
             />
           </FieldGroup>
           <FieldGroup htmlFor={`review-install-${item.id}`} label="자연어 설치 요청">
             <Textarea
               id={`review-install-${item.id}`}
-              className="min-h-16 font-mono text-xs"
+              className="min-h-16 font-mono"
               {...register("installPrompt")}
             />
           </FieldGroup>
           <FieldGroup htmlFor={`review-skillmd-${item.id}`} label="SKILL.md 미리보기">
             <Textarea
               id={`review-skillmd-${item.id}`}
-              className="min-h-24 font-mono text-xs"
+              className="min-h-24 font-mono"
               {...register("skillMdPreview")}
             />
           </FieldGroup>
@@ -298,7 +298,7 @@ const DraftEditorPanel = ({
       <FieldGroup htmlFor={`review-tags-${item.id}`} label="태그 (쉼표 구분)">
         <Input
           id={`review-tags-${item.id}`}
-          inputSize="sm"
+          className="h-9"
           {...register("tagsRaw")}
         />
       </FieldGroup>
@@ -370,6 +370,7 @@ export const AdminReviewSplitView = ({
       {/* Desktop 50:50 Split */}
       <div className="hidden lg:block">
         <SplitPane
+          className="[&>section]:rounded-lg [&>section]:border-border [&>section]:shadow-none"
           left={<SourcePanel item={item} />}
           right={
             <DraftEditorPanel
@@ -387,9 +388,9 @@ export const AdminReviewSplitView = ({
       {/* Mobile Tab Switch */}
       <div className="lg:hidden">
         <Tabs defaultValue="draft" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="source">원문</TabsTrigger>
-            <TabsTrigger value="draft">초안 편집</TabsTrigger>
+          <TabsList className="grid h-auto w-full grid-cols-2">
+            <TabsTrigger value="source" className="h-11">원문</TabsTrigger>
+            <TabsTrigger value="draft" className="h-11">초안 편집</TabsTrigger>
           </TabsList>
           <TabsContent value="source" className="rounded-lg border border-border bg-card p-4">
             <SourcePanel item={item} />

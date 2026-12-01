@@ -150,27 +150,27 @@ export const AdminReportsManager = () => {
   return (
     <div className="flex flex-col gap-4">
       <FilterBar>
-        <div className="flex flex-wrap items-center gap-2">
-          {(
-            [
-              { value: "", label: "전체" },
-              { value: "OPEN", label: "접수됨" },
-              { value: "IN_PROGRESS", label: "확인 중" },
-              { value: "RESOLVED", label: "해결됨" },
-              { value: "DISMISSED", label: "반려됨" },
-            ] as const
-          ).map((opt) => (
-            <Button
-              key={opt.label}
-              type="button"
-              size="sm"
-              variant={statusFilter === opt.value ? "default" : "outline"}
-              onClick={() => setStatusFilter(opt.value)}
-            >
-              {opt.label}
-            </Button>
-          ))}
-        </div>
+        {(
+          [
+            { value: "", label: "전체" },
+            { value: "OPEN", label: "접수됨" },
+            { value: "IN_PROGRESS", label: "확인 중" },
+            { value: "RESOLVED", label: "해결됨" },
+            { value: "DISMISSED", label: "반려됨" },
+          ] as const
+        ).map((opt) => (
+          <Button
+            key={opt.label}
+            type="button"
+            size="sm"
+            className="h-9"
+            aria-pressed={statusFilter === opt.value}
+            variant={statusFilter === opt.value ? "default" : "outline"}
+            onClick={() => setStatusFilter(opt.value)}
+          >
+            {opt.label}
+          </Button>
+        ))}
       </FilterBar>
 
       <div className="min-h-[180px]">
@@ -190,6 +190,7 @@ export const AdminReportsManager = () => {
           <ErrorState
             title="오류 제보 목록을 불러오지 못했습니다."
             description="잠시 후 다시 시도해 주세요."
+            onRetry={() => reportsQuery.refetch()}
           />
         ) : rows.length === 0 ? (
           <EmptyState
@@ -198,6 +199,7 @@ export const AdminReportsManager = () => {
           />
         ) : (
           <DataTable<AdminReportItem>
+            compact
             columns={columns}
             rows={rows}
             getRowKey={(r) => r.id}
@@ -214,7 +216,7 @@ export const AdminReportsManager = () => {
           <form
             noValidate
             onSubmit={handleSubmit(handleValidSubmit)}
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-4"
           >
             <FieldGroup htmlFor="admin-report-status" label="처리 상태">
               <Controller
@@ -222,10 +224,7 @@ export const AdminReportsManager = () => {
                 control={control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger
-                      id="admin-report-status"
-                      className="h-9 bg-background text-sm"
-                    >
+                    <SelectTrigger id="admin-report-status">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

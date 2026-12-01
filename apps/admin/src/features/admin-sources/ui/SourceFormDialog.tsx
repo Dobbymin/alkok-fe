@@ -127,19 +127,26 @@ export const SourceFormDialog = ({
             />
           </FieldGroup>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldGroup
               htmlFor="source-type"
               label="출처 유형"
               required
               error={errors.sourceType?.message}
+              errorId="source-type-error"
             >
               <Controller
                 name="sourceType"
                 control={control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger id="source-type">
+                    <SelectTrigger
+                      id="source-type"
+                      aria-invalid={Boolean(errors.sourceType)}
+                      aria-describedby={
+                        errors.sourceType ? "source-type-error" : undefined
+                      }
+                    >
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

@@ -117,7 +117,7 @@ export const AdminContentsManager = () => {
           {row.publishStatus !== "ARCHIVED" ? (
             <Button
               variant="ghost"
-              size="sm"
+              size="icon-sm"
               onClick={() => archiveMutation.mutate(row.id)}
               disabled={archiveMutation.isPending}
               aria-label={`${row.title} 보관`}
@@ -127,7 +127,7 @@ export const AdminContentsManager = () => {
           ) : null}
           <Button
             variant="ghost"
-            size="sm"
+            size="icon-sm"
             onClick={() => deleteMutation.mutate(row.id)}
             disabled={deleteMutation.isPending}
             aria-label={`${row.title} 삭제`}
@@ -159,7 +159,7 @@ export const AdminContentsManager = () => {
           value={typeFilter}
           onValueChange={(v) => setTypeFilter(v as ContentType | "ALL")}
         >
-          <SelectTrigger className="h-8 w-32 text-xs">
+          <SelectTrigger aria-label="유형 필터" className="h-9 w-32">
             <SelectValue placeholder="유형" />
           </SelectTrigger>
           <SelectContent>
@@ -175,7 +175,7 @@ export const AdminContentsManager = () => {
           value={publishFilter}
           onValueChange={(v) => setPublishFilter(v as PublishStatus | "ALL")}
         >
-          <SelectTrigger className="h-8 w-36 text-xs">
+          <SelectTrigger aria-label="발행 상태 필터" className="h-9 w-36">
             <SelectValue placeholder="발행 상태" />
           </SelectTrigger>
           <SelectContent>
@@ -193,7 +193,7 @@ export const AdminContentsManager = () => {
             setVerificationFilter(v as VerificationStatus | "ALL")
           }
         >
-          <SelectTrigger className="h-8 w-36 text-xs">
+          <SelectTrigger aria-label="유효성 필터" className="h-9 w-36">
             <SelectValue placeholder="유효성" />
           </SelectTrigger>
           <SelectContent>

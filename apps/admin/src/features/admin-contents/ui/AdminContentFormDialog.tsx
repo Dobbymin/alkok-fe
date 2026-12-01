@@ -169,7 +169,7 @@ export const AdminContentFormDialog = ({
           className="flex flex-col gap-4"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <FieldGroup label="유형" required>
+            <FieldGroup htmlFor="content-type" label="유형" required>
               <Controller
                 name="type"
                 control={control}
@@ -179,7 +179,7 @@ export const AdminContentFormDialog = ({
                     onValueChange={field.onChange}
                     disabled={Boolean(initialData)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id="content-type">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -193,13 +193,13 @@ export const AdminContentFormDialog = ({
               />
             </FieldGroup>
 
-            <FieldGroup label="발행 상태" required>
+            <FieldGroup htmlFor="content-publish-status" label="발행 상태" required>
               <Controller
                 name="publishStatus"
                 control={control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger>
+                    <SelectTrigger id="content-publish-status">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -213,13 +213,13 @@ export const AdminContentFormDialog = ({
               />
             </FieldGroup>
 
-            <FieldGroup label="출처 유형" required>
+            <FieldGroup htmlFor="content-source-type" label="출처 유형" required>
               <Controller
                 name="sourceType"
                 control={control}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger>
+                    <SelectTrigger id="content-source-type">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -288,14 +288,14 @@ export const AdminContentFormDialog = ({
 
           {type === "GUIDE" ? (
             <div className="flex flex-col gap-3 rounded-md border border-border bg-muted/30 p-3">
-              <div className="grid grid-cols-2 gap-3">
-                <FieldGroup label="난이도">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <FieldGroup htmlFor="guide-difficulty" label="난이도">
                   <Controller
                     name="difficulty"
                     control={control}
                     render={({ field }) => (
                       <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger>
+                        <SelectTrigger id="guide-difficulty">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -307,13 +307,13 @@ export const AdminContentFormDialog = ({
                     )}
                   />
                 </FieldGroup>
-                <FieldGroup label="과금 형태">
+                <FieldGroup htmlFor="guide-pricing-model" label="과금 형태">
                   <Controller
                     name="pricingModel"
                     control={control}
                     render={({ field }) => (
                       <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger>
+                        <SelectTrigger id="guide-pricing-model">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -345,14 +345,14 @@ export const AdminContentFormDialog = ({
 
           {type === "TOOL" ? (
             <div className="flex flex-col gap-3 rounded-md border border-border bg-muted/30 p-3">
-              <div className="grid grid-cols-3 gap-3">
-                <FieldGroup label="구분">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <FieldGroup htmlFor="tool-kind" label="구분">
                   <Controller
                     name="toolKind"
                     control={control}
                     render={({ field }) => (
                       <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger>
+                        <SelectTrigger id="tool-kind">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -370,13 +370,13 @@ export const AdminContentFormDialog = ({
                     {...register("providerName")}
                   />
                 </FieldGroup>
-                <FieldGroup label="한국어 지원">
+                <FieldGroup htmlFor="tool-korean-support" label="한국어 지원">
                   <Controller
                     name="koreanSupport"
                     control={control}
                     render={({ field }) => (
                       <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger>
+                        <SelectTrigger id="tool-korean-support">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -421,13 +421,13 @@ export const AdminContentFormDialog = ({
           {type === "SKILL" ? (
             <div className="flex flex-col gap-3 rounded-md border border-border bg-muted/30 p-3">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <FieldGroup label="세부 유형">
+                <FieldGroup htmlFor="skill-kind" label="세부 유형">
                   <Controller
                     name="skillKind"
                     control={control}
                     render={({ field }) => (
                       <Select value={field.value} onValueChange={field.onChange}>
-                        <SelectTrigger>
+                        <SelectTrigger id="skill-kind">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>

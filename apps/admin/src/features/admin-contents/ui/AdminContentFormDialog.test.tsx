@@ -25,4 +25,14 @@ describe("AdminContentFormDialog", () => {
     ).toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();
   });
+
+  it("associates every select with its field label", () => {
+    render(
+      <AdminContentFormDialog open onOpenChange={vi.fn()} onSubmit={vi.fn()} />,
+    );
+
+    for (const name of [/^유형/, /^발행 상태/, /^출처 유형/, /^난이도/, /^과금 형태/]) {
+      expect(screen.getByRole("combobox", { name })).toBeInTheDocument();
+    }
+  });
 });
