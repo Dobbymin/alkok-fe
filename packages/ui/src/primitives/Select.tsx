@@ -7,7 +7,6 @@ import { cn } from "@alkok/core";
 import {
   fieldStateClassName,
   fieldSurfaceClassName,
-  fieldTextClassName,
 } from "./field-styles";
 
 export const Select = SelectPrimitive.Root;
@@ -22,9 +21,8 @@ export const SelectTrigger = ({
   <SelectPrimitive.Trigger
     className={cn(
       fieldSurfaceClassName,
-      fieldTextClassName,
       fieldStateClassName,
-      "flex h-10 w-full items-center justify-between gap-2 pl-3 pr-2 py-1 data-[placeholder]:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate [&>span]:text-left",
+      "flex h-10 w-full items-center justify-between gap-2 pl-3 pr-2 py-1 text-sm data-[placeholder]:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate [&>span]:text-left",
       className,
     )}
     {...props}

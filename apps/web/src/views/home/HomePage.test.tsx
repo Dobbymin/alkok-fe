@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@alkok/ui";
 import { resetLocalVaultStore, useLocalVaultStore } from "@/entities/vault";
@@ -205,6 +206,23 @@ describe("HomePage", () => {
     replaceMock.mockClear();
     resetCompareStore();
     resetLocalVaultStore();
+  });
+
+  it("서버 렌더 HTML에 현재 셀렉트 라벨이 들어 있다", () => {
+    mockSearchParams = new URLSearchParams("tab=tools&domain=career&use=free");
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(
+      <QueryClientProvider client={new QueryClient()}>
+        <TooltipProvider>
+          <HomePage initialCatalog={mockCatalog} />
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    const labels = [...container.querySelectorAll('[role="combobox"]')].map(
+      (el) => el.textContent,
+    );
+    expect(labels).toEqual(["취업·이직", "무료 플랜 있음"]);
   });
 
   it("renders service intro, 4-stat strip, 3-step usage band, and clean domain-anchored guide cards", () => {

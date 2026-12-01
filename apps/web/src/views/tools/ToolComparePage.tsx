@@ -163,7 +163,9 @@ export default function ToolComparePage({
                 aria-label="비교에 추가할 도구 선택"
                 className="h-11 w-40 sm:h-9"
               >
-                <SelectValue />
+                <SelectValue>
+                  {(availableToAdd.find((t) => t.slug === selectedCandidate) ?? availableToAdd[0])?.title}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {availableToAdd.map((tool) => (

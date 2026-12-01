@@ -253,7 +253,9 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
                     }
                   >
                     <SelectTrigger id={`edit-folder-${item.id}`}>
-                      <SelectValue />
+                      <SelectValue>
+                        {field.value ? folders.find((f) => f.id === field.value)?.name : "미분류"}
+                      </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value={UNCLASSIFIED_FOLDER_VALUE}>미분류</SelectItem>

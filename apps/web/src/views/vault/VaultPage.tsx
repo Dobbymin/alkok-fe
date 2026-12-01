@@ -200,7 +200,7 @@ export default function VaultPage({
             startIcon={<Search className="h-4 w-4" />}
           />
 
-          <div className="flex max-w-full items-center gap-2 overflow-x-auto p-1">
+          <div className="scrollbar-hidden flex max-w-full items-center gap-2 overflow-x-auto p-1">
             {(
               [
                 { value: "", label: "전체" },

@@ -28,6 +28,12 @@ import {
   TabsTrigger,
 } from "@alkok/ui";
 
+const SORT_LABELS = {
+  recommended: "추천순",
+  latest: "최신 업데이트순",
+  helpful: "도움됨순",
+};
+
 export interface ToolsListPageProps {
   initialTools?: ToolDetailData[];
 }
@@ -112,7 +118,7 @@ export default function ToolsListPage({
         value={toolKind}
         onValueChange={(v) => setToolKind(v as ToolKind | "ALL")}
       >
-        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
+        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">AI 서비스·도구</TabsTrigger>
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="MODEL">AI 모델</TabsTrigger>
@@ -127,13 +133,15 @@ export default function ToolsListPage({
               setSort(v as "recommended" | "latest" | "helpful")
             }
           >
-            <SelectTrigger aria-label="정렬 기준" className="h-11 w-40 sm:h-9">
-              <SelectValue />
+            <SelectTrigger aria-label="정렬 기준" className="h-11 w-full sm:h-9 sm:w-40">
+              <SelectValue>{SORT_LABELS[sort]}</SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="recommended">추천순</SelectItem>
-              <SelectItem value="latest">최신 업데이트순</SelectItem>
-              <SelectItem value="helpful">도움됨순</SelectItem>
+              {Object.entries(SORT_LABELS).map(([value, label]) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         }
@@ -175,8 +183,13 @@ export default function ToolsListPage({
         </div>
 
         <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="업무 도메인" />
+          <SelectTrigger
+            aria-label="업무 도메인 필터"
+            className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
+          >
+            <SelectValue placeholder="업무 도메인">
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 업무</SelectItem>
@@ -189,8 +202,13 @@ export default function ToolsListPage({
         </Select>
 
         <Select value={aiUse} onValueChange={setAiUse}>
-          <SelectTrigger aria-label="AI 용도 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="AI 용도" />
+          <SelectTrigger
+            aria-label="AI 용도 필터"
+            className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
+          >
+            <SelectValue placeholder="AI 용도">
+              {AI_USES.find((u) => u.slug === aiUse)?.name ?? "전체 용도"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 용도</SelectItem>

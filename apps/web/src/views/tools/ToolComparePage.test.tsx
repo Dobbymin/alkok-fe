@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ToolDetailData } from "@alkok/core";
 import { TooltipProvider } from "@alkok/ui";
@@ -133,6 +134,22 @@ describe("ToolComparePage", () => {
     currentSearch = "slugs=chatgpt,claude,gemini";
     mockCompareLoading = false;
     mockToolsListLoading = false;
+  });
+
+  it("서버 렌더 HTML에 추가 후보 도구 이름이 들어 있다", () => {
+    currentSearch = "slugs=chatgpt";
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(
+      <QueryClientProvider client={new QueryClient()}>
+        <TooltipProvider>
+          <ToolComparePage initialAllTools={mockTools} initialSlugs={["chatgpt"]} />
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    expect(container.querySelector('[role="combobox"]')?.textContent).toBe(
+      mockTools[1]?.title,
+    );
   });
 
   it("renders expanded presets, recommendation summary, and updates URL on add/remove", () => {
