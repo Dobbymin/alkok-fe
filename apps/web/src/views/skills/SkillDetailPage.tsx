@@ -368,7 +368,12 @@ export default function SkillDetailPage({
                 aria-label="맞춤 프롬프트 만들기"
                 className="scroll-mt-20"
               >
-                <SkillPromptGenerator spec={promptSpec} />
+                {/* 스킬이 바뀌면 다시 마운트해 입력값을 초기화하고 진행 중인 SSE를 끊는다 */}
+                <SkillPromptGenerator
+                  key={`${promptSpec.skillId}:${promptSpec.version}`}
+                  spec={promptSpec}
+                  hasStaticExamples={examplePrompts.length > 0}
+                />
               </section>
             ) : null}
 

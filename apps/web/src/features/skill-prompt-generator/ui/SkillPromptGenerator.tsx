@@ -27,7 +27,13 @@ const STATIC_EXAMPLES_LINK = (
   </Button>
 );
 
-export const SkillPromptGenerator = ({ spec }: { spec: SkillPromptSpec }) => {
+export const SkillPromptGenerator = ({
+  spec,
+  hasStaticExamples = false,
+}: {
+  spec: SkillPromptSpec;
+  hasStaticExamples?: boolean;
+}) => {
   const idPrefix = useId();
   const {
     values,
@@ -58,9 +64,9 @@ export const SkillPromptGenerator = ({ spec }: { spec: SkillPromptSpec }) => {
             aria-label="프리셋으로 바로 생성"
             className="flex flex-wrap gap-2"
           >
-            {spec.presets.map((preset) => (
+            {spec.presets.map((preset, index) => (
               <Button
-                key={preset.label}
+                key={`${preset.label}-${index}`}
                 variant="outline"
                 size="sm"
                 className="h-auto min-h-11 whitespace-normal break-keep py-1 text-left sm:min-h-8"
@@ -179,7 +185,7 @@ export const SkillPromptGenerator = ({ spec }: { spec: SkillPromptSpec }) => {
             title="프롬프트를 생성하지 못했어요."
             description={state.message}
             onRetry={() => void generate()}
-            action={STATIC_EXAMPLES_LINK}
+            action={hasStaticExamples ? STATIC_EXAMPLES_LINK : undefined}
           />
         ) : null}
 
@@ -192,7 +198,7 @@ export const SkillPromptGenerator = ({ spec }: { spec: SkillPromptSpec }) => {
                 : "잠시 후 다시 시도해 주세요."
             }
             onRetry={() => void generate()}
-            action={STATIC_EXAMPLES_LINK}
+            action={hasStaticExamples ? STATIC_EXAMPLES_LINK : undefined}
           />
         ) : null}
       </CardContent>

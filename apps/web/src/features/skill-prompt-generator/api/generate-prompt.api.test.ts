@@ -55,6 +55,20 @@ describe("generate-prompt api", () => {
     },
   );
 
+  it("parses a trailing event that ends without a blank line", async () => {
+    const bytes = new TextEncoder().encode(
+      'event: chunk\ndata: {"text":"a"}\n\nevent: complete\ndata: {"prompt":"끝","cached":false,"model":"m","latencyMs":3}',
+    );
+
+    const events = await collect(
+      readGeneratePromptEvents(
+        streamOf(Array.from(bytes, (byte) => Uint8Array.of(byte))),
+      ),
+    );
+
+    expect(events.map((e) => e.event)).toEqual(["chunk", "complete"]);
+  });
+
   it("rejects an event that breaks the contract", async () => {
     const bytes = new TextEncoder().encode('event: chunk\ndata: {"x":1}\n\n');
     await expect(

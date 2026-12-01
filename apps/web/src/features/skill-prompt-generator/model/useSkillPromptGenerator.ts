@@ -106,7 +106,12 @@ export const useSkillPromptGenerator = (spec: SkillPromptSpec) => {
 
   const applyPreset = (preset: SkillPromptPreset) => {
     if (controllerRef.current) return;
-    const next = { ...getDefaultValues(spec), ...preset.inputs };
+    const next = {
+      ...getDefaultValues(spec),
+      // 사용 환경은 사용자의 선택을 유지하고, 프리셋이 지정할 때만 바꾼다.
+      ...("agent" in values && { agent: values.agent }),
+      ...preset.inputs,
+    };
     setValues(next);
     void generate(next);
   };
