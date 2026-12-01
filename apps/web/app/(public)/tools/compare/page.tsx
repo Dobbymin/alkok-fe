@@ -31,7 +31,7 @@ export async function generateMetadata({
     slugs.length > 0
       ? `${slugs.join(", ")}의 무료 한도, 한국어 지원, 강점과 한계를 한눈에 비교합니다.`
       : "AI 도구·모델의 무료 한도, 한국어 지원, 강점과 한계를 한눈에 비교합니다.";
-  const ogImageUrl = `${siteUrl}/api/og/compare${query}`;
+  const ogImageUrl = `${siteUrl}/og/compare${query}`;
   const canonicalUrl = `${siteUrl}/tools/compare${query}`;
 
   return {

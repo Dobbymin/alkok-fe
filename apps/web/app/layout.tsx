@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/api/og",
+        url: "/og",
         width: 1200,
         height: 630,
         alt: "알콕(Alkok) · AI 정보, 알맹이만 콕.",
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/api/og"],
+    images: ["/og"],
   },
   ...(googleVerification || naverVerification
     ? {

@@ -47,7 +47,7 @@ export function buildOgImageUrl(options?: {
   if (category) params.set("category", category.slice(0, 30));
 
   const qs = params.toString();
-  return qs ? `${baseUrl}/api/og?${qs}` : `${baseUrl}/api/og`;
+  return qs ? `${baseUrl}/og?${qs}` : `${baseUrl}/og`;
 }
 
 export function buildPageMetadata(options: {

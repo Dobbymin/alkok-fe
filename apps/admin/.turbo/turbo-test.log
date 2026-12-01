@@ -6,256 +6,299 @@ Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
  RUN  v4.1.12 /Users/gimgangmin/Desktop/Dev/project/alkok/alkok-fe/apps/admin
 
 [?2026h
- Test Files 0 passed (7)
+ ❯ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx [queued]
+
+ Test Files 0 passed (11)
       Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 954ms
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 1.98s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K
+   Start at 22:09:35
+   Duration 512ms
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx [queued]
  ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
 
- Test Files 0 passed (7)
+ Test Files 0 passed (11)
       Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 2.82s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
+   Start at 22:09:35
+   Duration 915ms
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx [queued]
+ ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/2
 
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 2.92s
+ Test Files 0 passed (11)
+      Tests 0 passed (2)
+   Start at 22:09:35
+   Duration 1.32s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx 0/2
+ ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 1/2
+
+ Test Files 0 passed (11)
+      Tests 1 passed (4)
+   Start at 22:09:35
+   Duration 1.73s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-reports/ui/AdminReportsManager.test.tsx (2 tests) 448ms
+
+ ❯ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx 1/2
+ ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 2/2
+
+ Test Files 1 passed (11)
+      Tests 3 passed (4)
+   Start at 22:09:35
+   Duration 1.93s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx (2 tests) 631ms
+     ✓ validates required title, summary, and source URL  382ms
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx [queued]
+ ❯ src/features/admin-contents/ui/AdminContentFormDialog.test.tsx 2/2
+
+ Test Files 2 passed (11)
+      Tests 4 passed (4)
+   Start at 22:09:35
+   Duration 2.56s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx [queued]
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
+
+ Test Files 2 passed (11)
+      Tests 4 passed (4)
+   Start at 22:09:35
+   Duration 2.86s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx [queued]
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
+
+ Test Files 2 passed (11)
+      Tests 4 passed (4)
+   Start at 22:09:35
+   Duration 2.96s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx 0/4
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
+
+ Test Files 2 passed (11)
+      Tests 4 passed (8)
+   Start at 22:09:35
+   Duration 3.36s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx 0/4
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/2
+
+ Test Files 2 passed (11)
+      Tests 4 passed (10)
+   Start at 22:09:35
+   Duration 3.56s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx 1/4
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/2
+
+ Test Files 2 passed (11)
+      Tests 5 passed (10)
+   Start at 22:09:35
+   Duration 3.87s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx 1/4
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/2
+
+ Test Files 2 passed (11)
+      Tests 5 passed (10)
+   Start at 22:09:35
+   Duration 3.97s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx 2/4
+ ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 1/2
+
+ Test Files 2 passed (11)
+      Tests 7 passed (10)
+   Start at 22:09:35
+   Duration 4.07s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx (2 tests) 591ms
+     ✓ renders source evidence, unverified highlight, and triggers approve callback  315ms
+ ✓ src/features/admin-auth/ui/AdminLoginForm.test.tsx (4 tests) 796ms
+     ✓ sets session and redirects to nextPath when ADMIN logs in  342ms
+
+ ❯ src/features/admin-auth/ui/AdminLoginForm.test.tsx 4/4
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
+
+ Test Files 4 passed (11)
+      Tests 10 passed (10)
+   Start at 22:09:35
+   Duration 4.78s
 [?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
+ ❯ src/features/admin-inbox/ui/ManualUrlIngestDialog.test.tsx [queued]
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
+
+ Test Files 4 passed (11)
+      Tests 10 passed (10)
+   Start at 22:09:35
+   Duration 4.98s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-inbox/ui/ManualUrlIngestDialog.test.tsx [queued]
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 0/4
+
+ Test Files 4 passed (11)
+      Tests 10 passed (14)
+   Start at 22:09:35
+   Duration 5.58s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-inbox/ui/ManualUrlIngestDialog.test.tsx 0/1
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 1/4
+
+ Test Files 4 passed (11)
+      Tests 11 passed (15)
+   Start at 22:09:35
+   Duration 5.79s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-inbox/ui/ManualUrlIngestDialog.test.tsx 0/1
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 1/4
+
+ Test Files 4 passed (11)
+      Tests 11 passed (15)
+   Start at 22:09:35
+   Duration 5.99s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-inbox/ui/ManualUrlIngestDialog.test.tsx (1 test) 376ms
+     ✓ validates URL scheme and submits valid URL  372ms
+
+ ❯ src/features/admin-inbox/ui/ManualUrlIngestDialog.test.tsx 1/1
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 3/4
+
+ Test Files 5 passed (11)
+      Tests 14 passed (15)
+   Start at 22:09:35
+   Duration 6.09s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/widgets/admin-shell/ui/AdminGuard.test.tsx (4 tests) 488ms
+
+ ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
+ ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 4/4
+
+ Test Files 6 passed (11)
+      Tests 15 passed (15)
+   Start at 22:09:35
+   Duration 6.60s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
  ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
 
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 3.03s
+ Test Files 6 passed (11)
+      Tests 15 passed (15)
+   Start at 22:09:35
+   Duration 6.91s
 [?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
  ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
+ ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/2
 
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 3.28s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 3.58s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 3.91s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 4.96s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 5.99s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx [queued]
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (0)
-   Start at 19:42:58
-   Duration 6.98s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx [queued]
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (1)
-   Start at 19:42:58
-   Duration 7.45s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx [queued]
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx [queued]
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
-
- Test Files 0 passed (7)
-      Tests 0 passed (4)
-   Start at 19:42:58
-   Duration 7.67s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ Test Files 6 passed (11)
+      Tests 15 passed (17)
+   Start at 22:09:35
+   Duration 7.61s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
  ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/1
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
+ ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/2
 
- Test Files 0 passed (7)
-      Tests 0 passed (6)
-   Start at 19:42:58
-   Duration 7.98s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ Test Files 6 passed (11)
+      Tests 15 passed (18)
+   Start at 22:09:35
+   Duration 7.92s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
  ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx 1/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/1
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx [queued]
+ ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 1/2
 
- Test Files 0 passed (7)
-      Tests 1 passed (6)
-   Start at 19:42:58
-   Duration 8.49s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx (1 test) 962ms
-     ✓ renders 4 KPI cards with links  950ms
-
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/1
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 0/3
-
- Test Files 1 passed (7)
-      Tests 1 passed (9)
-   Start at 19:42:58
-   Duration 8.70s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/1
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 0/3
-
- Test Files 1 passed (7)
-      Tests 1 passed (9)
-   Start at 19:42:58
-   Duration 9.00s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/1
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
- ❯ src/widgets/admin-shell/ui/AdminGuard.test.tsx 2/3
-
- Test Files 1 passed (7)
-      Tests 3 passed (9)
-   Start at 19:42:58
-   Duration 9.10s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/widgets/admin-shell/ui/AdminGuard.test.tsx (3 tests) 430ms
-
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 0/1
- ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 1/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
-
- Test Files 2 passed (7)
-      Tests 5 passed (9)
-   Start at 19:42:58
-   Duration 9.51s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-users/ui/AdminUsersManager.test.tsx (1 test) 1917ms
-     ✓ renders user list with verification badge  1910ms
-
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 1/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 0/1
-
- Test Files 3 passed (7)
-      Tests 6 passed (9)
-   Start at 19:42:58
-   Duration 9.82s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-sources/ui/AdminSourcesManager.test.tsx (1 test) 2197ms
-     ✓ renders sources and triggers immediate fetch  2193ms
-
- ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 0/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
- ❯ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx 1/1
-
- Test Files 4 passed (7)
-      Tests 7 passed (9)
-   Start at 19:42:58
-   Duration 10.12s
-[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/widgets/admin-review/ui/AdminReviewSplitView.test.tsx (1 test) 2628ms
-     ✓ renders source evidence, unverified highlight, and triggers approve callback  2617ms
+ Test Files 6 passed (11)
+      Tests 16 passed (18)
+   Start at 22:09:35
+   Duration 8.12s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-sources/ui/AdminSourcesManager.test.tsx (2 tests) 530ms
+     ✓ renders sources and triggers immediate fetch  444ms
+ ✓ src/features/admin-contents/ui/AdminContentsManager.test.tsx (1 test) 596ms
+     ✓ lists contents and calls verify when clicking 확인 완료  594ms
 
  ❯ src/features/admin-contents/ui/AdminContentsManager.test.tsx 1/1
- ❯ src/features/admin-reports/ui/AdminReportsManager.test.tsx 0/1
+ ❯ src/features/admin-sources/ui/AdminSourcesManager.test.tsx 2/2
 
- Test Files 5 passed (7)
-      Tests 8 passed (9)
-   Start at 19:42:58
-   Duration 10.22s
-[?2026l[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-contents/ui/AdminContentsManager.test.tsx (1 test) 2528ms
-     ✓ lists contents and calls verify when clicking 확인 완료  2520ms
- ✓ src/features/admin-reports/ui/AdminReportsManager.test.tsx (1 test) 2819ms
-     ✓ lists reports and updates status with memo  2809ms
+ Test Files 8 passed (11)
+      Tests 18 passed (18)
+   Start at 22:09:35
+   Duration 8.93s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
 
- Test Files  7 passed (7)
-      Tests  9 passed (9)
-   Start at  19:42:58
-   Duration  10.34s (transform 4.20s, setup 3.11s, import 28.57s, tests 13.48s, environment 17.88s)
+
+ ❯ src/features/admin-sources/ui/SourceFormDialog.test.tsx [queued]
+
+ Test Files 8 passed (11)
+      Tests 18 passed (18)
+   Start at 22:09:35
+   Duration 9.45s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
+ ❯ src/features/admin-sources/ui/SourceFormDialog.test.tsx [queued]
+
+ Test Files 8 passed (11)
+      Tests 18 passed (18)
+   Start at 22:09:35
+   Duration 9.96s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx [queued]
+ ❯ src/features/admin-sources/ui/SourceFormDialog.test.tsx 0/1
+
+ Test Files 8 passed (11)
+      Tests 18 passed (19)
+   Start at 22:09:35
+   Duration 10.93s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx 1/1
+ ❯ src/features/admin-sources/ui/SourceFormDialog.test.tsx 0/1
+
+ Test Files 8 passed (11)
+      Tests 19 passed (20)
+   Start at 22:09:35
+   Duration 11.23s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-dashboard/ui/AdminDashboardOverview.test.tsx (1 test) 166ms
+
+ ❯ src/features/admin-sources/ui/SourceFormDialog.test.tsx 1/1
+
+ Test Files 9 passed (11)
+      Tests 20 passed (20)
+   Start at 22:09:35
+   Duration 11.44s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-sources/ui/SourceFormDialog.test.tsx (1 test) 488ms
+     ✓ validates source name, feed URL, and interval bounds  486ms
+
+ ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
+
+ Test Files 10 passed (11)
+      Tests 20 passed (20)
+   Start at 22:09:35
+   Duration 11.74s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx [queued]
+
+ Test Files 10 passed (11)
+      Tests 20 passed (20)
+   Start at 22:09:35
+   Duration 12.04s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 0/1
+
+ Test Files 10 passed (11)
+      Tests 20 passed (21)
+   Start at 22:09:35
+   Duration 12.14s
+[?2026l[?2026h[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K
+ ❯ src/features/admin-users/ui/AdminUsersManager.test.tsx 1/1
+
+ Test Files 10 passed (11)
+      Tests 21 passed (21)
+   Start at 22:09:35
+   Duration 12.24s
+[?2026l[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K[1A[K ✓ src/features/admin-users/ui/AdminUsersManager.test.tsx (1 test) 106ms
+
+ Test Files  11 passed (11)
+      Tests  21 passed (21)
+   Start at  22:09:35
+   Duration  12.32s (transform 968ms, setup 966ms, import 9.15s, tests 5.22s, environment 6.71s)
 
 [?25h

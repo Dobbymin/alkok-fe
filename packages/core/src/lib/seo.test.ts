@@ -64,7 +64,7 @@ describe("seo utilities", () => {
     expect(meta.alternates?.canonical).toBe("https://alkok.kr/guides");
     expect(meta.openGraph?.images).toEqual([
       expect.objectContaining({
-        url: expect.stringContaining("https://alkok.kr/api/og?"),
+        url: expect.stringContaining("https://alkok.kr/og?"),
         width: 1200,
         height: 630,
       }),
@@ -73,7 +73,7 @@ describe("seo utilities", () => {
       card: "summary_large_image",
       title: "테스트",
       description: "설명",
-      images: [expect.stringContaining("https://alkok.kr/api/og?")],
+      images: [expect.stringContaining("https://alkok.kr/og?")],
     });
 
     const guideLd = buildGuideJsonLd({

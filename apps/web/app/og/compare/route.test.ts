@@ -60,10 +60,10 @@ vi.mock("./og-font", () => ({
   loadKoreanOgFonts: vi.fn().mockResolvedValue([]),
 }));
 
-describe("GET /api/og/compare", () => {
+describe("GET /og/compare", () => {
   it("renders a valid PNG image response with cache headers", async () => {
     const req = new NextRequest(
-      "https://alkok.kr/api/og/compare?slugs=chatgpt,claude",
+      "https://alkok.kr/og/compare?slugs=chatgpt,claude",
     );
     const res = await GET(req);
 
