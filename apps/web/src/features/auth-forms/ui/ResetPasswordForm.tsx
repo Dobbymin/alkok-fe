@@ -47,9 +47,9 @@ export const ResetPasswordForm = () => {
     setIsPending(true);
     try {
       await authApi.requestPasswordReset(values.email.trim());
-      toast.success("비밀번호 재설정 링크를 발송했습니다.");
+      toast.success("비밀번호 재설정 링크를 보냈어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "요청에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "요청에 실패했어요.");
     } finally {
       setIsPending(false);
     }
@@ -63,10 +63,10 @@ export const ResetPasswordForm = () => {
         token,
         newPassword: values.newPassword,
       });
-      toast.success("비밀번호가 재설정되었습니다.");
+      toast.success("비밀번호를 재설정했어요.");
       router.replace("/login");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "재설정에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "재설정에 실패했어요.");
     } finally {
       setIsPending(false);
     }
@@ -81,7 +81,7 @@ export const ResetPasswordForm = () => {
         <CardDescription>
           {token
             ? "새 비밀번호를 입력해 주세요."
-            : "가입하신 이메일로 재설정 링크를 보내드립니다."}
+            : "가입한 이메일로 재설정 링크를 보내드려요."}
         </CardDescription>
       </CardHeader>
       <CardContent>

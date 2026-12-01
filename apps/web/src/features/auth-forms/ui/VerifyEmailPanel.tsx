@@ -65,12 +65,12 @@ export const VerifyEmailPanel = () => {
         </CardTitle>
         <CardDescription>
           {status === "verifying"
-            ? "인증 토큰을 확인하고 있습니다..."
+            ? "인증 토큰을 확인하고 있어요..."
             : status === "verified"
-              ? "이메일 인증이 완료되었습니다! 로그인 페이지로 이동합니다."
+              ? "이메일 인증을 마쳤어요. 로그인 페이지로 이동할게요."
               : status === "error"
-                ? "인증 토큰이 유효하지 않거나 만료되었습니다."
-                : "입력하신 이메일로 인증 링크를 발송했습니다. 메일함을 확인해 주세요."}
+                ? "인증 토큰이 유효하지 않거나 만료됐어요. 인증 메일을 다시 받아 주세요."
+                : "입력한 이메일로 인증 링크를 보냈어요. 메일함을 확인해 주세요."}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

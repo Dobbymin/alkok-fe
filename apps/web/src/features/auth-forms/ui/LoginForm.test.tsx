@@ -51,7 +51,7 @@ describe("LoginForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "로그인" }));
 
     expect(
-      await screen.findByText("이메일 인증이 필요합니다."),
+      await screen.findByText("이메일 인증이 필요해요."),
     ).toBeInTheDocument();
 
     const resendButton = screen.getByRole("button", {

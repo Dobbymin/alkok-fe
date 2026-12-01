@@ -77,11 +77,11 @@ export const QuickSearchModal = () => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-h-[90dvh] max-w-xl overflow-y-auto overscroll-contain p-4 sm:h-auto sm:p-6">
+      <DialogContent className="max-w-xl p-4 sm:p-6">
         <DialogHeader className="sr-only">
           <DialogTitle>통합 빠른 검색</DialogTitle>
           <DialogDescription>
-            업무 가이드, AI 도구·모델, 소식을 검색하세요.
+            업무 가이드, AI 도구·모델, 소식을 검색해 보세요.
           </DialogDescription>
         </DialogHeader>
 
@@ -127,7 +127,7 @@ export const QuickSearchModal = () => {
                       <Skeleton className="h-5 w-12 rounded-full" />
                     </div>
                   ))}
-                  <span className="sr-only">추천 검색어를 불러오고 있습니다.</span>
+                  <span className="sr-only">추천 검색어를 불러오고 있어요.</span>
                 </div>
               ) : suggestions.length > 0 ? (
                 <ul className="flex flex-col gap-1">
@@ -138,7 +138,7 @@ export const QuickSearchModal = () => {
                         <Link
                           href={`${meta.prefix}/${item.slug}`}
                           onClick={() => setOpen(false)}
-                          className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-secondary"
+                          className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
                         >
                           <span className="truncate font-medium text-foreground">
                             {item.title}
@@ -151,7 +151,7 @@ export const QuickSearchModal = () => {
                 </ul>
               ) : (
                 <p className="text-xs text-muted-foreground">
-                  일치하는 추천 항목이 없습니다. Enter를 눌러 전체 검색을 실행하세요.
+                  일치하는 추천 항목이 없어요. Enter를 눌러 전체 검색을 해 보세요.
                 </p>
               )}
             </div>
@@ -210,7 +210,7 @@ export const QuickSearchModal = () => {
                       key={link.href}
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="flex items-center rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary"
+                      className="flex items-center rounded-md px-3 py-2 text-sm text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
                     >
                       <span>{link.label}</span>
                     </Link>

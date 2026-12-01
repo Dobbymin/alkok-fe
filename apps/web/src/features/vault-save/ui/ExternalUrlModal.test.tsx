@@ -44,7 +44,7 @@ describe("ExternalUrlModal", () => {
     fireEvent.click(previewBtn);
 
     expect(
-      await screen.findByText(/보안 정책상 허용되지 않는 내부\/로컬 URL입니다/),
+      await screen.findByText(/보안 정책상 내부·로컬 URL은 저장할 수 없어요/),
     ).toBeInTheDocument();
 
     // 2. fallback: true
@@ -55,7 +55,7 @@ describe("ExternalUrlModal", () => {
     fireEvent.click(previewBtn);
 
     expect(
-      await screen.findByText(/메타데이터를 자동으로 가져오지 못했습니다/),
+      await screen.findByText(/메타데이터를 자동으로 가져오지 못했어요/),
     ).toBeInTheDocument();
 
     // 3. 409 VAULT_DUPLICATE_URL on save
@@ -73,7 +73,7 @@ describe("ExternalUrlModal", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("이미 보관함에 저장된 URL입니다."),
+        screen.getByText("이미 보관함에 저장한 URL이에요."),
       ).toBeInTheDocument();
     });
   });

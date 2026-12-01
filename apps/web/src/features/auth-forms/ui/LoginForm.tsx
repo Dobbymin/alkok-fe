@@ -67,13 +67,13 @@ export const LoginForm = () => {
       router.replace(nextPath);
     } catch (err) {
       if (err instanceof ApiError && err.errorCode === "AUTH_EMAIL_NOT_VERIFIED") {
-        const message = "이메일 인증 완료 후 로그인할 수 있습니다.";
+        const message = "이메일 인증을 마치면 로그인할 수 있어요.";
         setNeedsVerify(true);
         setServerError(message);
         toast.error(message);
       } else {
         const message =
-          err instanceof Error ? err.message : "로그인에 실패했습니다.";
+          err instanceof Error ? err.message : "로그인에 실패했어요.";
         setServerError(message);
         toast.error(message);
       }
@@ -93,7 +93,7 @@ export const LoginForm = () => {
         <CardTitle as="h1" className="text-xl">
           로그인
         </CardTitle>
-        <CardDescription>알콕(Alkok) 계정으로 로그인하세요.</CardDescription>
+        <CardDescription>알콕(Alkok) 계정으로 로그인해 주세요.</CardDescription>
       </CardHeader>
       <CardContent>
         <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -145,7 +145,7 @@ export const LoginForm = () => {
           {needsVerify ? (
             <div className="rounded-md border border-status-review-border bg-status-review-bg p-3 text-xs">
               <p className="font-medium text-status-review-fg">
-                이메일 인증이 필요합니다.
+                이메일 인증이 필요해요.
               </p>
               <Button
                 type="button"
@@ -167,12 +167,12 @@ export const LoginForm = () => {
           </Button>
 
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <Link href="/signup" className="hover:text-foreground hover:underline">
+            <Link href="/signup" className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               회원가입
             </Link>
             <Link
               href="/reset-password"
-              className="hover:text-foreground hover:underline"
+              className="rounded-sm hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               비밀번호 찾기
             </Link>

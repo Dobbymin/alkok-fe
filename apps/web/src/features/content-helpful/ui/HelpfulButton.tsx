@@ -39,14 +39,14 @@ export const HelpfulButton = ({
       setIsHelpful(!nextHelpful);
       setCount((c) => (nextHelpful ? Math.max(0, c - 1) : c + 1));
       toast.error(
-        err instanceof Error ? err.message : "요청 처리에 실패했습니다.",
+        err instanceof Error ? err.message : "요청 처리에 실패했어요.",
       );
     },
   });
 
   const handleClick = () => {
     if (!isAuthenticated) {
-      toast.info("로그인 후 도움이 되었어요를 남길 수 있습니다.", {
+      toast.info("로그인 후 도움이 되었어요를 남길 수 있어요.", {
         action: {
           label: "로그인",
           onClick: () =>

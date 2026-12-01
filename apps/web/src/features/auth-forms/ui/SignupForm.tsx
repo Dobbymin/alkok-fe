@@ -62,7 +62,7 @@ export const SignupForm = () => {
           회원가입
         </CardTitle>
         <CardDescription>
-          이메일 인증 후 개인 지식 보관함을 이용할 수 있습니다.
+          이메일 인증 후 개인 지식 보관함을 쓸 수 있어요.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -122,7 +122,7 @@ export const SignupForm = () => {
             />
           </FieldGroup>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-2">
             <div className="flex items-center gap-2">
               <Controller
                 name="agreed"
@@ -139,7 +139,7 @@ export const SignupForm = () => {
                   />
                 )}
               />
-              <Label htmlFor="signup-terms" className="text-xs font-normal">
+              <Label htmlFor="signup-terms" className="font-normal leading-normal">
                 (필수) 알콕 서비스 이용약관 및 개인정보 처리방침에 동의합니다.
               </Label>
             </div>
@@ -160,7 +160,7 @@ export const SignupForm = () => {
 
           <p className="text-center text-xs text-muted-foreground">
             이미 계정이 있나요?{" "}
-            <Link href="/login" className="text-primary hover:underline">
+            <Link href="/login" className="rounded-sm text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
               로그인
             </Link>
           </p>

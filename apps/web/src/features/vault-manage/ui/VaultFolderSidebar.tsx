@@ -66,9 +66,9 @@ export const VaultFolderSidebar = ({
     try {
       await createFolder.mutateAsync(values.name.trim());
       createForm.reset();
-      toast.success("폴더가 생성되었습니다.");
+      toast.success("폴더를 만들었어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "폴더 생성 실패");
+      toast.error(err instanceof Error ? err.message : "폴더를 만들지 못했어요.");
     }
   };
 
@@ -81,9 +81,9 @@ export const VaultFolderSidebar = ({
       });
       setEditingId(null);
       renameForm.reset();
-      toast.success("폴더 이름이 변경되었습니다.");
+      toast.success("폴더 이름을 변경했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "폴더 이름 변경 실패");
+      toast.error(err instanceof Error ? err.message : "폴더 이름을 변경하지 못했어요.");
     }
   };
 
@@ -93,9 +93,9 @@ export const VaultFolderSidebar = ({
       if (selectedFolderId === id) {
         onSelectFolder("");
       }
-      toast.success("폴더가 삭제되었습니다.");
+      toast.success("폴더를 삭제했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "폴더 삭제 실패");
+      toast.error(err instanceof Error ? err.message : "폴더를 삭제하지 못했어요.");
     }
   };
 
@@ -103,7 +103,7 @@ export const VaultFolderSidebar = ({
     <aside className="flex flex-col gap-3 rounded-xl border border-transparent bg-surface-sunken p-3 dark:border-border">
       <div className="flex items-center justify-between">
         <h2 className="text-xs font-semibold text-muted-foreground">
-          폴더 (1단계)
+          폴더
         </h2>
       </div>
 
@@ -120,16 +120,16 @@ export const VaultFolderSidebar = ({
             aria-describedby={
               createForm.formState.errors.name ? "vault-folder-create-error" : undefined
             }
-            className="h-8 text-xs"
+            wrapperClassName="flex-1"
             {...createForm.register("name")}
           />
           <Button
             type="submit"
             variant="outline"
-            size="sm"
+            size="icon"
             disabled={createFolder.isPending}
             aria-label="폴더 추가"
-            className="h-8 px-3"
+            className="shrink-0"
           >
             <FolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
@@ -153,10 +153,7 @@ export const VaultFolderSidebar = ({
             onSelectFolder(v === ALL_FOLDERS_VALUE ? "" : v)
           }
         >
-          <SelectTrigger
-            aria-label="폴더 선택"
-            className="h-9 bg-background text-sm"
-          >
+          <SelectTrigger aria-label="폴더 선택">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -176,7 +173,7 @@ export const VaultFolderSidebar = ({
           type="button"
           onClick={() => onSelectFolder("")}
           className={cn(
-            "flex items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors",
+            "flex items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring",
             selectedFolderId === ""
               ? "bg-accent font-medium text-accent-foreground"
               : "text-muted-foreground hover:bg-secondary hover:text-foreground",
@@ -192,7 +189,7 @@ export const VaultFolderSidebar = ({
           <div role="status" aria-label="폴더 목록 불러오는 중" className="flex flex-col gap-1">
             <Skeleton className="h-9 w-full rounded-md" />
             <Skeleton className="h-9 w-full rounded-md" />
-            <span className="sr-only">폴더 목록을 불러오고 있습니다.</span>
+            <span className="sr-only">폴더 목록을 불러오고 있어요.</span>
           </div>
         ) : (
           folders.map((folder) =>
@@ -211,11 +208,10 @@ export const VaultFolderSidebar = ({
                         ? `vault-folder-rename-error-${folder.id}`
                         : undefined
                     }
-                    className="h-8 text-xs"
                     autoFocus
                     {...renameForm.register("name")}
                   />
-                  <Button type="submit" size="sm" className="h-8 px-2 text-xs">
+                  <Button type="submit" className="shrink-0">
                     확인
                   </Button>
                 </form>
@@ -242,7 +238,7 @@ export const VaultFolderSidebar = ({
                 <button
                   type="button"
                   onClick={() => onSelectFolder(folder.id)}
-                  className="flex flex-1 items-center gap-2 truncate text-left"
+                  className="flex flex-1 items-center gap-2 truncate rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
                 >
                   <Folder className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">{folder.name}</span>
@@ -255,7 +251,7 @@ export const VaultFolderSidebar = ({
                       setEditingId(folder.id);
                       renameForm.reset({ name: folder.name });
                     }}
-                    className="rounded p-1 hover:bg-background"
+                    className="rounded-sm p-1 hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
                   >
                     <Pencil className="h-3 w-3" aria-hidden="true" />
                   </button>
@@ -263,7 +259,7 @@ export const VaultFolderSidebar = ({
                     type="button"
                     aria-label={`${folder.name} 삭제`}
                     onClick={() => handleDelete(folder.id)}
-                    className="rounded p-1 text-destructive hover:bg-background"
+                    className="rounded-sm p-1 text-destructive hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
                   >
                     <Trash2 className="h-3 w-3" aria-hidden="true" />
                   </button>
