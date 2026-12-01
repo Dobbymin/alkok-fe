@@ -15,6 +15,14 @@ const SKILL_DIFFICULTY_LABELS: Record<DifficultyLevel, string> = {
   ADVANCED: "응용",
 };
 
+export const formatSkillCardTitle = (title: string): string => {
+  const korean = title.match(/^.+?\s*\(([^()]+)\)\s*$/)?.[1];
+  if (korean && /[가-힣]/.test(korean)) {
+    return korean.trim();
+  }
+  return title;
+};
+
 export interface SkillSpecCardProps {
   skill: SkillDetailData;
   verificationSlot?: ReactNode;
@@ -29,7 +37,6 @@ export const SkillSpecCard = ({
   const agents = skill.compatibleAgents ?? [];
   const visibleAgents = agents.slice(0, 3);
   const extraCount = Math.max(0, agents.length - visibleAgents.length);
-  const verifiedDate = skill.verifiedAt ? skill.verifiedAt.slice(0, 10) : null;
 
   return (
     <Card
@@ -41,21 +48,17 @@ export const SkillSpecCard = ({
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="secondary">{SKILL_KIND_LABELS[skill.skillKind]}</Badge>
             <Badge variant="outline">{SKILL_DIFFICULTY_LABELS[skill.difficulty]}</Badge>
-            {skill.license ? (
-              <Badge variant="outline">{skill.license}</Badge>
-            ) : null}
           </div>
-          <div className="flex items-center gap-1">
-            {verificationSlot}
-            {bookmarkSlot}
-          </div>
+          {bookmarkSlot ? (
+            <div className="flex shrink-0 items-center">{bookmarkSlot}</div>
+          ) : null}
         </div>
 
         <Link
           href={`/skills/${skill.slug}`}
           className="break-keep line-clamp-2 text-base font-semibold leading-[1.35] text-foreground transition-colors group-hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          {skill.title}
+          {formatSkillCardTitle(skill.title)}
         </Link>
 
         <p className="break-keep line-clamp-2 text-xs leading-[1.55] text-muted-foreground">
@@ -78,9 +81,7 @@ export const SkillSpecCard = ({
 
       <CardContent className="flex items-center justify-between gap-2 border-t border-separator pt-3 text-xs text-muted-foreground">
         <span className="truncate">{skill.authorName}</span>
-        <span className="shrink-0 tabular-nums">
-          {verifiedDate ? `확인일 ${verifiedDate}` : "확인일 미정"}
-        </span>
+        {verificationSlot ? <div className="shrink-0">{verificationSlot}</div> : null}
       </CardContent>
     </Card>
   );

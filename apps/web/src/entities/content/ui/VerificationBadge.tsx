@@ -51,6 +51,7 @@ export interface VerificationBadgeProps {
   sourceType?: SourceType;
   sourceName?: string | null;
   showSourceBadge?: boolean;
+  showDate?: boolean;
 }
 
 export const VerificationBadge = ({
@@ -59,6 +60,7 @@ export const VerificationBadge = ({
   sourceType,
   sourceName,
   showSourceBadge = false,
+  showDate = true,
 }: VerificationBadgeProps) => {
   const meta = STATUS_META[status];
   const Icon = meta.Icon;
@@ -74,7 +76,7 @@ export const VerificationBadge = ({
         <Icon className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
         <span>{meta.label}</span>
       </Badge>
-      {formattedDate ? (
+      {showDate && formattedDate ? (
         <span className="tabular-nums text-xs text-muted-foreground">
           {formattedDate}
         </span>

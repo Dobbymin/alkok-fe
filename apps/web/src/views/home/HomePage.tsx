@@ -780,6 +780,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                     status={skill.verificationStatus}
                     verifiedAt={skill.verifiedAt}
                     sourceType={skill.sourceType}
+                    showDate={false}
                   />
                 }
                 bookmarkSlot={
