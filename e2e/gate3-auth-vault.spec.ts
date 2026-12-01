@@ -96,7 +96,7 @@ test.describe("Gate 3: Auth & Personal Vault Flow", () => {
     await page.getByLabel(/URL/).fill("https://example.com/ai");
     await page.getByRole("button", { name: "미리보기" }).click();
     await expect(
-      page.getByText(/메타데이터를 자동으로 가져오지 못했습니다/),
+      page.getByText(/메타데이터를 자동으로 가져오지 못했어요/),
     ).toBeVisible();
   });
 });

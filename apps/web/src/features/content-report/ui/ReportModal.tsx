@@ -70,13 +70,13 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
         website: values.website || undefined,
       }),
     onSuccess: () => {
-      toast.success("오류·최신화 제보가 접수되었습니다. 감사합니다.");
+      toast.success("오류·최신화 제보를 접수했어요. 고마워요.");
       setOpen(false);
       reset();
     },
     onError: (err) => {
       toast.error(
-        err instanceof Error ? err.message : "제보 접수에 실패했습니다.",
+        err instanceof Error ? err.message : "제보 접수에 실패했어요.",
       );
     },
   });
@@ -124,8 +124,12 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
                 <Select value={field.value} onValueChange={field.onChange}>
                   <SelectTrigger
                     id={`report-reason-${contentId}`}
-                    className="h-9 bg-background text-sm"
                     aria-invalid={Boolean(errors.reason)}
+                    aria-describedby={
+                      errors.reason
+                        ? `report-reason-error-${contentId}`
+                        : undefined
+                    }
                   >
                     <SelectValue />
                   </SelectTrigger>
@@ -151,7 +155,7 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
             <Textarea
               id={`report-detail-${contentId}`}
               rows={3}
-              placeholder="예: 무료 플랜이 월 10회로 변경되었습니다."
+              placeholder="예: 무료 플랜이 월 10회로 바뀌었어요."
               aria-invalid={Boolean(errors.detail)}
               aria-describedby={
                 errors.detail ? `report-detail-error-${contentId}` : undefined
@@ -183,7 +187,7 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
           {/* Honeypot field for bot filtering */}
           <div className="sr-only" aria-hidden="true">
             <label htmlFor={`report-website-${contentId}`}>Website</label>
-            <input
+            <Input
               id={`report-website-${contentId}`}
               type="text"
               tabIndex={-1}
@@ -196,14 +200,12 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => setOpen(false)}
             >
               취소
             </Button>
             <Button
               type="submit"
-              size="sm"
               disabled={mutation.isPending}
             >
               {mutation.isPending ? "접수 중..." : "제보 제출"}

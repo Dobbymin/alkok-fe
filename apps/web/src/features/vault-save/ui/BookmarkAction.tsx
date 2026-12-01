@@ -126,14 +126,14 @@ export const BookmarkAction = ({
         summary,
       });
       if (added) {
-        toast.success("브라우저 보관함에 콕 저장했습니다.", {
+        toast.success("브라우저 보관함에 콕 저장했어요.", {
           action: {
             label: "보관함 보기",
             onClick: () => router.push("/vault"),
           },
         });
       } else {
-        toast.success("브라우저 보관함에서 제거했습니다.");
+        toast.success("브라우저 보관함에서 제거했어요.");
       }
       return;
     }
@@ -155,10 +155,10 @@ export const BookmarkAction = ({
         tagsText: created.tags.map((t) => t.name).join(", "),
       });
       setEditorOpen(true);
-      toast.success("내 보관함에 저장되었습니다.");
+      toast.success("내 보관함에 저장했어요.");
     } catch (err) {
       toast.error(
-        err instanceof Error ? err.message : "보관함 저장에 실패했습니다.",
+        err instanceof Error ? err.message : "보관함 저장에 실패했어요.",
       );
     }
   };
@@ -177,9 +177,9 @@ export const BookmarkAction = ({
       });
       setSavedItem(res.data);
       setEditorOpen(false);
-      toast.success("보관함 정보가 업데이트되었습니다.");
+      toast.success("보관함 정보를 업데이트했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "저장에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "저장에 실패했어요.");
     }
   };
 
@@ -190,9 +190,9 @@ export const BookmarkAction = ({
       setSavedItem(null);
       reset({ folderId: "", memo: "", tagsText: "" });
       setEditorOpen(false);
-      toast.success("보관함에서 제거되었습니다.");
+      toast.success("보관함에서 제거했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "삭제에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "삭제에 실패했어요.");
     }
   };
 
@@ -200,18 +200,21 @@ export const BookmarkAction = ({
     <form
       noValidate
       onSubmit={handleSubmit(handleSaveMeta)}
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-4"
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-semibold text-foreground">
-          보관함 빠른 정리
-        </span>
-        {title ? (
-          <span className="max-w-44 truncate text-[11px] text-muted-foreground">
-            {title}
+      {/* Sheet already has its own title. */}
+      {!useSheet ? (
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-sm font-semibold text-foreground">
+            보관함 빠른 정리
           </span>
-        ) : null}
-      </div>
+          {title ? (
+            <span className="max-w-44 truncate text-xs text-muted-foreground">
+              {title}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
 
       <FieldGroup htmlFor={`bm-folder-${contentId}`} label="폴더">
         <Controller
@@ -224,10 +227,7 @@ export const BookmarkAction = ({
                 field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? "" : v)
               }
             >
-              <SelectTrigger
-                id={`bm-folder-${contentId}`}
-                className="h-9 bg-background text-xs"
-              >
+              <SelectTrigger id={`bm-folder-${contentId}`}>
                 <span className="flex min-w-0 items-center gap-2">
                   <Folder
                     className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
@@ -290,7 +290,6 @@ export const BookmarkAction = ({
         <Button
           type="button"
           variant="ghost"
-          size="sm"
           onClick={handleRemove}
           disabled={deleteItem.isPending}
           className="text-destructive hover:text-destructive"
@@ -298,7 +297,7 @@ export const BookmarkAction = ({
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           저장 해제
         </Button>
-        <Button type="submit" size="sm" disabled={updateItem.isPending}>
+        <Button type="submit" disabled={updateItem.isPending}>
           {updateItem.isPending ? "저장 중..." : "적용"}
         </Button>
       </div>
@@ -322,7 +321,7 @@ export const BookmarkAction = ({
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(
-        "h-8 w-8 shrink-0 text-muted-foreground hover:text-foreground",
+        "shrink-0 text-muted-foreground hover:text-foreground",
         isSaved && "text-primary hover:text-primary",
         className,
       )}
@@ -342,7 +341,7 @@ export const BookmarkAction = ({
       disabled={createBookmark.isPending}
       aria-pressed={isSaved}
       aria-label={ariaLabel}
-      className={cn("gap-2", className)}
+      className={className}
     >
       {isSaved ? (
         <Check className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
@@ -362,11 +361,11 @@ export const BookmarkAction = ({
       <>
         {triggerButton}
         <Sheet open={editorOpen} onOpenChange={setEditorOpen}>
-          <SheetContent side="bottom" className="rounded-t-xl">
+          <SheetContent side="bottom">
             <SheetHeader>
               <SheetTitle>보관함 빠른 정리</SheetTitle>
               <SheetDescription>
-                저장된 항목의 폴더, 태그, 메모를 설정합니다.
+                저장한 항목의 폴더, 태그, 메모를 설정해요.
               </SheetDescription>
             </SheetHeader>
             <div className="mt-4">{formBody}</div>

@@ -25,7 +25,7 @@ export const CompareToggleButton = ({
     const ok = toggle({ slug, title });
     if (!ok) {
       const max = getCompareMaxLimit();
-      toast.info(`비교함에는 최대 ${max}개까지 담을 수 있습니다.`);
+      toast.info(`비교함에는 최대 ${max}개까지 담을 수 있어요.`);
     }
   };
 

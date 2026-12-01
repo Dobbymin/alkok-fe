@@ -75,9 +75,9 @@ export const SettingsForms = () => {
     try {
       const res = await authApi.updateProfile(values.nickname.trim());
       updateUser(res.data);
-      toast.success("프로필이 저장되었습니다.");
+      toast.success("프로필을 저장했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "프로필 저장에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "프로필 저장에 실패했어요.");
     }
   };
 
@@ -85,9 +85,9 @@ export const SettingsForms = () => {
     try {
       const res = await authApi.updateInterests(interests);
       updateUser(res.data);
-      toast.success("관심 업무 도메인이 저장되었습니다.");
+      toast.success("관심 업무 도메인을 저장했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "관심 도메인 저장에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "관심 도메인 저장에 실패했어요.");
     }
   };
 
@@ -98,9 +98,9 @@ export const SettingsForms = () => {
         newPassword: values.newPassword,
       });
       passwordForm.reset();
-      toast.success("비밀번호가 변경되었습니다.");
+      toast.success("비밀번호를 변경했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "비밀번호 변경에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "비밀번호 변경에 실패했어요.");
     }
   };
 
@@ -120,34 +120,33 @@ export const SettingsForms = () => {
           <form
             noValidate
             onSubmit={profileForm.handleSubmit(handleSaveProfile)}
-            className="flex items-start gap-3"
           >
             <FieldGroup
               htmlFor="settings-nickname"
               label="닉네임"
-              className="flex-1"
               error={profileForm.formState.errors.nickname?.message}
               errorId="settings-nickname-error"
             >
-              <Input
-                id="settings-nickname"
-                aria-invalid={Boolean(profileForm.formState.errors.nickname)}
-                aria-describedby={
-                  profileForm.formState.errors.nickname
-                    ? "settings-nickname-error"
-                    : undefined
-                }
-                {...profileForm.register("nickname")}
-              />
+              <div className="flex gap-2">
+                <Input
+                  id="settings-nickname"
+                  wrapperClassName="flex-1"
+                  aria-invalid={Boolean(profileForm.formState.errors.nickname)}
+                  aria-describedby={
+                    profileForm.formState.errors.nickname
+                      ? "settings-nickname-error"
+                      : undefined
+                  }
+                  {...profileForm.register("nickname")}
+                />
+                <Button
+                  type="submit"
+                  disabled={profileForm.formState.isSubmitting}
+                >
+                  저장
+                </Button>
+              </div>
             </FieldGroup>
-            <Button
-              type="submit"
-              size="sm"
-              className="mt-6"
-              disabled={profileForm.formState.isSubmitting}
-            >
-              저장
-            </Button>
           </form>
         </CardContent>
       </Card>
@@ -156,7 +155,7 @@ export const SettingsForms = () => {
         <CardHeader>
           <CardTitle as="h2">관심 업무 도메인</CardTitle>
           <CardDescription>
-            선택한 도메인 가이드를 홈 화면 상단에 우선 배치합니다.
+            선택한 도메인 가이드를 홈 화면 상단에 먼저 보여드려요.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -172,7 +171,7 @@ export const SettingsForms = () => {
             ))}
           </ToggleGroup>
           <div>
-            <Button size="sm" onClick={handleSaveInterests}>
+            <Button onClick={handleSaveInterests}>
               관심 도메인 저장
             </Button>
           </div>
@@ -203,7 +202,7 @@ export const SettingsForms = () => {
           <form
             noValidate
             onSubmit={passwordForm.handleSubmit(handleChangePassword)}
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-4"
           >
             <FieldGroup
               htmlFor="cur-pw"
@@ -251,7 +250,6 @@ export const SettingsForms = () => {
             <div>
               <Button
                 type="submit"
-                size="sm"
                 disabled={passwordForm.formState.isSubmitting}
               >
                 비밀번호 변경
@@ -267,13 +265,12 @@ export const SettingsForms = () => {
             회원 탈퇴
           </CardTitle>
           <CardDescription>
-            탈퇴 시 개인 지식 보관함 및 모든 개인정보가 즉시 영구 삭제됩니다.
+            탈퇴하면 개인 지식 보관함과 모든 개인정보가 즉시 영구 삭제돼요.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button
             variant="destructive"
-            size="sm"
             onClick={() => setDeleteOpen(true)}
           >
             회원 탈퇴
@@ -284,16 +281,15 @@ export const SettingsForms = () => {
       <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>정말 탈퇴하시겠습니까?</DialogTitle>
+            <DialogTitle>정말 탈퇴할까요?</DialogTitle>
             <DialogDescription>
-              보관함 폴더·태그·북마크·외부 URL 데이터가 모두 영구 삭제되며 복구할 수 없습니다.
+              보관함 폴더·태그·북마크·외부 URL 데이터가 모두 영구 삭제되고 복구할 수 없어요.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => setDeleteOpen(false)}
             >
               취소
@@ -301,7 +297,6 @@ export const SettingsForms = () => {
             <Button
               type="button"
               variant="destructive"
-              size="sm"
               disabled={deleteMutation.isPending}
               onClick={handleConfirmDelete}
             >

@@ -21,6 +21,7 @@ import {
   CardTitle,
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -110,18 +111,18 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
         },
       });
       setEditOpen(false);
-      toast.success("보관함 항목이 수정되었습니다.");
+      toast.success("보관함 항목을 수정했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "수정에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "수정에 실패했어요.");
     }
   };
 
   const handleDelete = async () => {
     try {
       await deleteMutation.mutateAsync(item.id);
-      toast.success("보관함에서 삭제되었습니다.");
+      toast.success("보관함에서 삭제했어요.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "삭제에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : "삭제에 실패했어요.");
     }
   };
 
@@ -174,7 +175,7 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
         {item.tags.length > 0 ? (
           <div className="flex flex-wrap gap-1">
             {item.tags.map((t) => (
-              <Badge key={t.id} variant="outline" className="text-[11px]">
+              <Badge key={t.id} variant="outline">
                 #{t.name}
               </Badge>
             ))}
@@ -211,11 +212,16 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>보관함 항목 편집</DialogTitle>
+            <DialogDescription>
+              {isExternal
+                ? "제목, 폴더, 태그, 메모를 바꿀 수 있어요."
+                : "폴더, 태그, 메모를 바꿀 수 있어요."}
+            </DialogDescription>
           </DialogHeader>
           <form
             noValidate
             onSubmit={handleSubmit(handleSave)}
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-4"
           >
             {isExternal ? (
               <FieldGroup
@@ -246,10 +252,7 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
                       field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? "" : v)
                     }
                   >
-                    <SelectTrigger
-                      id={`edit-folder-${item.id}`}
-                      className="h-9 bg-background text-sm"
-                    >
+                    <SelectTrigger id={`edit-folder-${item.id}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -299,14 +302,12 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 onClick={() => setEditOpen(false)}
               >
                 취소
               </Button>
               <Button
                 type="submit"
-                size="sm"
                 disabled={updateMutation.isPending}
               >
                 {updateMutation.isPending ? "저장 중..." : "저장"}

@@ -51,7 +51,7 @@ describe("SettingsForms", () => {
     fireEvent.click(openDeleteBtn);
 
     expect(
-      await screen.findByText(/정말 탈퇴하시겠습니까/i),
+      await screen.findByText(/정말 탈퇴할까요/i),
     ).toBeInTheDocument();
     expect(deleteMutateAsyncMock).not.toHaveBeenCalled();
 

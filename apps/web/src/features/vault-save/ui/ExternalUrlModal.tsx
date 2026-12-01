@@ -108,14 +108,14 @@ export const ExternalUrlModal = ({
       setThumbnailUrl(data.thumbnailUrl ?? null);
     } catch (err) {
       if (err instanceof ApiError && err.errorCode === "SSRF_BLOCKED_URL") {
-        const message = "보안 정책상 허용되지 않는 내부/로컬 URL입니다.";
+        const message = "보안 정책상 내부·로컬 URL은 저장할 수 없어요.";
         setErrorBanner(message);
         toast.error(message);
       } else if (
         err instanceof ApiError &&
         err.errorCode === "VAULT_DUPLICATE_URL"
       ) {
-        const message = "이미 보관함에 저장된 URL입니다.";
+        const message = "이미 보관함에 저장한 URL이에요.";
         setDuplicateUrl(true);
         setErrorBanner(message);
         toast.error(message);
@@ -123,7 +123,7 @@ export const ExternalUrlModal = ({
         const message =
           err instanceof Error
             ? err.message
-            : "URL 미리보기를 불러오지 못했습니다.";
+            : "URL 미리보기를 불러오지 못했어요.";
         setErrorBanner(message);
         toast.error(message);
       }
@@ -145,12 +145,12 @@ export const ExternalUrlModal = ({
         memo: values.memo.trim() || undefined,
         tagNames,
       });
-      toast.success("외부 링크가 보관함에 저장되었습니다.");
+      toast.success("외부 링크를 보관함에 저장했어요.");
       setOpen(false);
       resetForm();
     } catch (err) {
       if (err instanceof ApiError && err.errorCode === "VAULT_DUPLICATE_URL") {
-        const message = "이미 보관함에 저장된 URL입니다.";
+        const message = "이미 보관함에 저장한 URL이에요.";
         setDuplicateUrl(true);
         setErrorBanner(message);
         toast.error(message);
@@ -158,12 +158,12 @@ export const ExternalUrlModal = ({
         err instanceof ApiError &&
         err.errorCode === "SSRF_BLOCKED_URL"
       ) {
-        const message = "보안 정책상 허용되지 않는 내부/로컬 URL입니다.";
+        const message = "보안 정책상 내부·로컬 URL은 저장할 수 없어요.";
         setErrorBanner(message);
         toast.error(message);
       } else {
         const message =
-          err instanceof Error ? err.message : "외부 URL 저장에 실패했습니다.";
+          err instanceof Error ? err.message : "외부 URL 저장에 실패했어요.";
         setErrorBanner(message);
         toast.error(message);
       }
@@ -188,7 +188,7 @@ export const ExternalUrlModal = ({
         <DialogHeader>
           <DialogTitle>외부 링크 보관하기</DialogTitle>
           <DialogDescription>
-            외부 아티클, AI 도구, 참고 링크를 메타데이터와 함께 보관합니다.
+            외부 아티클, AI 도구, 참고 링크를 메타데이터와 함께 보관해요.
           </DialogDescription>
         </DialogHeader>
 
@@ -214,7 +214,6 @@ export const ExternalUrlModal = ({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 onClick={handlePreview}
                 disabled={previewMutation.isPending}
               >
@@ -227,14 +226,14 @@ export const ExternalUrlModal = ({
           {errorBanner ? (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-xs text-destructive"
+              className="flex items-start gap-2 rounded-md border border-status-expired-border bg-status-expired-bg p-3 text-xs text-status-expired-fg"
             >
               <AlertTriangle className="mt-1 h-4 w-4 shrink-0" aria-hidden="true" />
               <div className="flex flex-col gap-1">
                 <p className="font-medium">{errorBanner}</p>
                 {duplicateUrl ? (
                   <p className="text-muted-foreground">
-                    보관함 목록에서 기존 저장 항목을 검색해 확인할 수 있습니다.
+                    보관함 목록에서 기존 저장 항목을 검색해 확인할 수 있어요.
                   </p>
                 ) : null}
               </div>
@@ -243,7 +242,7 @@ export const ExternalUrlModal = ({
 
           {previewed?.fallback ? (
             <div className="rounded-md border border-status-review-border bg-status-review-bg p-3 text-xs text-status-review-fg">
-              메타데이터를 자동으로 가져오지 못했습니다. 제목과 설명을 직접 입력해 주세요.
+              메타데이터를 자동으로 가져오지 못했어요. 제목과 설명을 직접 입력해 주세요.
             </div>
           ) : null}
 
@@ -281,7 +280,7 @@ export const ExternalUrlModal = ({
             />
           </FieldGroup>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <FieldGroup htmlFor="vault-ext-folder" label="폴더">
               <Controller
                 name="folderId"
@@ -293,10 +292,7 @@ export const ExternalUrlModal = ({
                       field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? "" : v)
                     }
                   >
-                    <SelectTrigger
-                      id="vault-ext-folder"
-                      className="h-9 bg-background text-xs"
-                    >
+                    <SelectTrigger id="vault-ext-folder">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -349,14 +345,12 @@ export const ExternalUrlModal = ({
             <Button
               type="button"
               variant="outline"
-              size="sm"
               onClick={() => setOpen(false)}
             >
               취소
             </Button>
             <Button
               type="submit"
-              size="sm"
               disabled={createMutation.isPending || duplicateUrl}
             >
               {createMutation.isPending ? "저장 중..." : "보관함에 저장"}
