@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { SkillDetailData } from "@alkok/core";
 import { TooltipProvider } from "@alkok/ui";
 import type { SkillPromptSpec } from "@/entities/skill-prompt";
@@ -132,6 +132,42 @@ describe("SkillDetailPage", () => {
     expect(
       container.querySelector("#examples > h2 + #prompt-generator"),
     ).not.toBeNull();
+  });
+
+  it("aborts the stream and resets inputs when the skill changes", async () => {
+    // 응답이 끝나지 않는 요청
+    const fetchMock = vi.fn(() => new Promise<Response>(() => {}));
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    const specOf = (skillId: string): SkillPromptSpec => ({
+      ...MOCK_SPEC,
+      skillId,
+      fields: [{ key: "note", label: "추가 조건", type: "text", required: false }],
+    });
+    const page = (skillId: string) => (
+      <TooltipProvider>
+        <SkillDetailPage
+          skill={MOCK_SKILL}
+          promptSpec={specOf(skillId)}
+          bookmarkSlot={<span>bookmark</span>}
+          engagementSlot={<span>engagement</span>}
+        />
+      </TooltipProvider>
+    );
+    const { rerender } = render(page("skill-1"));
+
+    await user.type(screen.getByLabelText("추가 조건"), "이전 입력");
+    await user.click(screen.getByRole("button", { name: "프롬프트 생성" }));
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+
+    rerender(page("skill-2"));
+
+    expect(init.signal?.aborted).toBe(true);
+    expect(screen.getByLabelText("추가 조건")).toHaveValue("");
+    expect(
+      screen.getByRole("button", { name: "프롬프트 생성" }),
+    ).toBeEnabled();
+    vi.unstubAllGlobals();
   });
 
   it("keeps #examples and appends the TOC entry when only the spec provides content", () => {

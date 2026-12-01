@@ -81,15 +81,18 @@ export async function* readGeneratePromptEvents(
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (done) return;
-      buffer += decoder.decode(value, { stream: true });
+      // 인자 없는 decode()는 디코더에 남은 바이트를 내보낸다.
+      buffer += done
+        ? decoder.decode()
+        : decoder.decode(value, { stream: true });
       const blocks = buffer.split(/\r?\n\r?\n/);
-      // 마지막 조각은 아직 끝나지 않은 블록이다.
-      buffer = blocks.pop() ?? "";
+      // 종료 전 마지막 조각은 아직 끝나지 않은 블록이다.
+      if (!done) buffer = blocks.pop() ?? "";
       for (const block of blocks) {
         const parsed = parseSseBlock(block);
         if (parsed) yield parsed;
       }
+      if (done) return;
     }
   } finally {
     reader.cancel().catch(() => {});

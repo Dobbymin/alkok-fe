@@ -138,7 +138,7 @@ describe("SkillPromptGenerator", () => {
 
   it("offers retry and static examples when the stream is cut off", async () => {
     const first = mockStream();
-    render(<SkillPromptGenerator spec={spec} />);
+    render(<SkillPromptGenerator spec={spec} hasStaticExamples />);
 
     submit();
     await first.send("chunk", { text: "잘린 조각" });
@@ -152,6 +152,80 @@ describe("SkillPromptGenerator", () => {
     mockStream();
     fireEvent.click(screen.getByRole("button", { name: "다시 시도" }));
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("omits the static examples link when there are no static examples", async () => {
+    const stream = mockStream();
+    render(<SkillPromptGenerator spec={spec} />);
+
+    submit();
+    await stream.close();
+
+    expect(
+      await screen.findByRole("button", { name: "다시 시도" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "준비된 예시 프롬프트 보기" }),
+    ).toBeNull();
+
+    fetchMock.mockResolvedValueOnce(new Response("{}", { status: 429 }));
+    fireEvent.click(screen.getByRole("button", { name: "다시 시도" }));
+
+    expect(await screen.findByText("요청이 많아요.")).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "준비된 예시 프롬프트 보기" }),
+    ).toBeNull();
+  });
+
+  const agentSpec: SkillPromptSpec = {
+    ...spec,
+    fields: [
+      {
+        key: "agent",
+        label: "사용 환경",
+        type: "select",
+        required: true,
+        default: "Claude Code",
+        options: ["Claude Code", "Codex"],
+      },
+      ...spec.fields,
+    ],
+    presets: [
+      { label: "agent 미지정", inputs: { role: "프론트엔드" } },
+      { label: "agent 지정", inputs: { agent: "Claude Code" } },
+    ],
+  };
+
+  it("keeps the selected agent unless the preset sets one", async () => {
+    const user = userEvent.setup();
+    mockStream();
+    render(<SkillPromptGenerator spec={agentSpec} />);
+
+    await user.click(screen.getByLabelText(/사용 환경/));
+    await user.click(await screen.findByRole("option", { name: "Codex" }));
+    fireEvent.click(screen.getByRole("button", { name: "agent 미지정" }));
+
+    expect(JSON.parse(String(requestAt(0).body)).inputs.agent).toBe("Codex");
+
+    fireEvent.click(screen.getByRole("button", { name: "생성 취소" }));
+    mockStream();
+    fireEvent.click(screen.getByRole("button", { name: "agent 지정" }));
+
+    expect(JSON.parse(String(requestAt(1).body)).inputs.agent).toBe(
+      "Claude Code",
+    );
+  });
+
+  it("renders presets with duplicate labels without a key collision", () => {
+    const consoleError = vi.spyOn(console, "error");
+    const preset = { label: "같은 라벨", inputs: {} };
+    render(
+      <SkillPromptGenerator spec={{ ...spec, presets: [preset, preset] }} />,
+    );
+
+    expect(screen.getAllByRole("button", { name: "같은 라벨" })).toHaveLength(2);
+    expect(consoleError).not.toHaveBeenCalled();
+    consoleError.mockRestore();
   });
 
   it("tells how long to wait on 429", async () => {
