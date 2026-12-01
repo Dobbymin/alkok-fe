@@ -20,6 +20,7 @@ export async function generateMetadata({
     description: res.data.summary,
     path: `/guides/${slug}`,
     type: "article",
+    category: "업무 활용 가이드",
   });
 }
 

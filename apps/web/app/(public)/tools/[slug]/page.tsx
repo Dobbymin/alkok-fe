@@ -19,6 +19,7 @@ export async function generateMetadata({
     title: res.data.title,
     description: res.data.summary,
     path: `/tools/${slug}`,
+    category: "AI 도구·모델",
   });
 }
 

@@ -9,7 +9,7 @@ const PUBLIC_ALLOW = [
   "/tools",
   "/skills",
   "/news",
-  "/api/og/",
+  "/api/og",
   "/llms.txt",
   "/llms-full.txt",
   "/feed.xml",

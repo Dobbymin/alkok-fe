@@ -20,6 +20,7 @@ export async function generateMetadata({
     title: res.data.title,
     description: res.data.summary,
     path: `/skills/${slug}`,
+    category: "플러그인·스킬",
   });
 }
 

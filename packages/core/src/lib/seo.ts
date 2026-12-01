@@ -31,14 +31,42 @@ function buildFaqPageJsonLd(items: FaqItem[]) {
   };
 }
 
+export function buildOgImageUrl(options?: {
+  title?: string;
+  description?: string;
+  category?: string;
+}): string {
+  const baseUrl = env.siteUrl.replace(/\/$/, "");
+  const params = new URLSearchParams();
+  const title = options?.title?.replace(/\s+/g, " ").trim();
+  const description = options?.description?.replace(/\s+/g, " ").trim();
+  const category = options?.category?.replace(/\s+/g, " ").trim();
+
+  if (title) params.set("title", title.slice(0, 90));
+  if (description) params.set("description", description.slice(0, 140));
+  if (category) params.set("category", category.slice(0, 30));
+
+  const qs = params.toString();
+  return qs ? `${baseUrl}/api/og?${qs}` : `${baseUrl}/api/og`;
+}
+
 export function buildPageMetadata(options: {
   title: string;
   description: string;
   path: string;
   type?: "website" | "article";
+  category?: string;
+  ogImageUrl?: string;
 }): Metadata {
   const baseUrl = env.siteUrl.replace(/\/$/, "");
   const canonical = `${baseUrl}${options.path.startsWith("/") ? options.path : `/${options.path}`}`;
+  const imageUrl =
+    options.ogImageUrl ??
+    buildOgImageUrl({
+      title: options.title,
+      description: options.description,
+      category: options.category,
+    });
 
   return {
     title: options.title,
@@ -56,17 +84,27 @@ export function buildPageMetadata(options: {
       siteName: "알콕(Alkok)",
       locale: "ko_KR",
       type: options.type ?? "website",
+      images: [
+        {
+          url: imageUrl,
+          width: 1200,
+          height: 630,
+          alt: options.title,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: options.title,
       description: options.description,
+      images: [imageUrl],
     },
   };
 }
 
 export function buildOrganizationJsonLd() {
   const siteUrl = env.siteUrl.replace(/\/$/, "");
+  const logoUrl = `${siteUrl}/icons/icon-512.png`;
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -74,7 +112,13 @@ export function buildOrganizationJsonLd() {
     name: "알콕(Alkok)",
     alternateName: "Alkok",
     url: siteUrl,
-    logo: `${siteUrl}/icons/icon-512.png`,
+    logo: {
+      "@type": "ImageObject",
+      url: logoUrl,
+      width: 512,
+      height: 512,
+    },
+    image: logoUrl,
   };
 }
 
@@ -124,6 +168,7 @@ export function buildGuideJsonLd(guide: GuideDetailData) {
       "@type": "Article",
       headline: guide.title,
       description: guide.summary,
+      image: buildOgImageUrl({ title: guide.title, category: "업무 활용 가이드" }),
       inLanguage: "ko-KR",
       datePublished: guide.publishedAt ?? guide.createdAt ?? undefined,
       dateModified: guide.verifiedAt ?? guide.updatedAt ?? guide.publishedAt ?? undefined,
@@ -171,6 +216,7 @@ export function buildToolJsonLd(tool: ToolDetailData) {
       "@type": "SoftwareApplication",
       name: tool.title,
       description: tool.summary,
+      image: buildOgImageUrl({ title: tool.title, category: "AI 도구·모델" }),
       applicationCategory: "BusinessApplication",
       inLanguage: "ko-KR",
       url: tool.officialUrl,
@@ -228,6 +274,7 @@ export function buildSkillJsonLd(skill: SkillDetailData) {
       "@type": "SoftwareApplication",
       name: skill.title,
       description: skill.summary,
+      image: buildOgImageUrl({ title: skill.title, category: "플러그인·스킬" }),
       applicationCategory: "DeveloperApplication",
       inLanguage: "ko-KR",
       url,
@@ -277,6 +324,7 @@ export function buildNewsJsonLd(news: NewsDetailData) {
       "@type": "NewsArticle",
       headline: news.title,
       description: news.summary,
+      image: buildOgImageUrl({ title: news.title, category: "최신 AI 소식" }),
       inLanguage: "ko-KR",
       datePublished: news.publishedAt ?? news.createdAt ?? undefined,
       dateModified: news.verifiedAt ?? news.updatedAt ?? undefined,
