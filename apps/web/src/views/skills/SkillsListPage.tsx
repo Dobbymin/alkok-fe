@@ -87,17 +87,35 @@ export default function SkillsListPage({
         value={skillKind}
         onValueChange={(v) => setSkillKind(v as SkillKind | "ALL")}
       >
-        <TabsList>
-          <TabsTrigger value="ALL">전체</TabsTrigger>
-          <TabsTrigger value="SKILL">{SKILL_KIND_LABELS.SKILL}</TabsTrigger>
-          <TabsTrigger value="PLUGIN">{SKILL_KIND_LABELS.PLUGIN}</TabsTrigger>
-          <TabsTrigger value="MCP">{SKILL_KIND_LABELS.MCP}</TabsTrigger>
+        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="SKILL">{SKILL_KIND_LABELS.SKILL}</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="PLUGIN">{SKILL_KIND_LABELS.PLUGIN}</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="MCP">{SKILL_KIND_LABELS.MCP}</TabsTrigger>
         </TabsList>
       </Tabs>
 
-      <FilterBar>
+      <FilterBar
+        actions={
+          <Select
+            value={sort}
+            onValueChange={(v) =>
+              setSort(v as "recommended" | "latest" | "helpful")
+            }
+          >
+            <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="정렬 기준">
+              <SelectValue placeholder="정렬" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="recommended">추천순</SelectItem>
+              <SelectItem value="latest">최신순</SelectItem>
+              <SelectItem value="helpful">도움됨순</SelectItem>
+            </SelectContent>
+          </Select>
+        }
+      >
         <Select value={agent} onValueChange={setAgent}>
-          <SelectTrigger className="w-[160px]" aria-label="호환 에이전트 필터">
+          <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="호환 에이전트 필터">
             <SelectValue placeholder="호환 에이전트" />
           </SelectTrigger>
           <SelectContent>
@@ -114,7 +132,7 @@ export default function SkillsListPage({
           value={difficulty}
           onValueChange={(v) => setDifficulty(v as DifficultyLevel | "ALL")}
         >
-          <SelectTrigger className="w-[140px]" aria-label="도입 난이도 필터">
+          <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="도입 난이도 필터">
             <SelectValue placeholder="도입 난이도" />
           </SelectTrigger>
           <SelectContent>
@@ -128,7 +146,7 @@ export default function SkillsListPage({
         </Select>
 
         <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger className="w-[160px]" aria-label="업무 도메인 필터">
+          <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="업무 도메인 필터">
             <SelectValue placeholder="업무 도메인" />
           </SelectTrigger>
           <SelectContent>
@@ -141,35 +159,19 @@ export default function SkillsListPage({
           </SelectContent>
         </Select>
 
-        <Select
-          value={sort}
-          onValueChange={(v) =>
-            setSort(v as "recommended" | "latest" | "helpful")
-          }
-        >
-          <SelectTrigger className="w-[130px]" aria-label="정렬 기준">
-            <SelectValue placeholder="정렬" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="recommended">추천순</SelectItem>
-            <SelectItem value="latest">최신순</SelectItem>
-            <SelectItem value="helpful">도움됨순</SelectItem>
-          </SelectContent>
-        </Select>
-
-        <Label className="flex min-h-10 cursor-pointer items-center gap-2 px-2 text-xs font-medium">
+        <Label className="flex min-h-11 cursor-pointer items-center gap-2 font-normal sm:min-h-9">
           <Checkbox
             checked={validOnly}
             onCheckedChange={(checked) => setValidOnly(Boolean(checked))}
           />
-          <span>유효 정보만</span>
+          <span>유효만 보기</span>
         </Label>
 
         {!isDefaultFilter ? (
           <Button
             type="button"
             variant="ghost"
-            size="sm"
+            className="h-11 sm:h-9"
             onClick={() => {
               setSkillKind("ALL");
               setAgent("ALL");

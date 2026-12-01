@@ -493,7 +493,8 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           }}
           placeholder="예: 회의록 정리, 보고서 초안, 무료 PDF 요약"
           aria-label="카탈로그 실시간 검색"
-          className="min-h-11 pr-16"
+          className="pr-16"
+          wrapperClassName="h-11 sm:h-9"
           startIcon={
             <Search
               className="h-4 w-4"
@@ -531,7 +532,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         <div
           role="tablist"
           aria-label="콘텐츠 유형"
-          className="flex flex-wrap items-center gap-1.5"
+          className="flex max-w-full items-center gap-1.5 overflow-x-auto p-1"
         >
           {tabItems.map((tab) => {
             const selected = activeTab === tab.id;
@@ -543,7 +544,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                 aria-selected={selected}
                 onClick={() => updateParams({ tab: tab.id, use: null })}
                 className={cn(
-                  "inline-flex min-h-11 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-9",
+                  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-9",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card text-muted-foreground hover:bg-surface-sunken hover:text-foreground",
@@ -573,7 +574,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           >
             <SelectTrigger
               aria-label="업무 분야 필터"
-              className="h-11 w-40 text-xs sm:h-9"
+              className="h-11 w-40 sm:h-9"
             >
               <SelectValue />
             </SelectTrigger>
@@ -596,7 +597,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           >
             <SelectTrigger
               aria-label="세부 조건 필터"
-              className="h-11 w-36 text-xs sm:h-9"
+              className="h-11 w-40 sm:h-9"
             >
               <SelectValue />
             </SelectTrigger>
