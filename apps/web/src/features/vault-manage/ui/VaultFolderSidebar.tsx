@@ -120,7 +120,7 @@ export const VaultFolderSidebar = ({
             aria-describedby={
               createForm.formState.errors.name ? "vault-folder-create-error" : undefined
             }
-            wrapperClassName="flex-1"
+            className="min-w-0 flex-1"
             {...createForm.register("name")}
           />
           <Button

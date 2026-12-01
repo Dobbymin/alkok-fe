@@ -130,7 +130,7 @@ export const SettingsForms = () => {
               <div className="flex gap-2">
                 <Input
                   id="settings-nickname"
-                  wrapperClassName="flex-1"
+                  className="min-w-0 flex-1"
                   aria-invalid={Boolean(profileForm.formState.errors.nickname)}
                   aria-describedby={
                     profileForm.formState.errors.nickname
@@ -141,6 +141,7 @@ export const SettingsForms = () => {
                 />
                 <Button
                   type="submit"
+                  className="shrink-0"
                   disabled={profileForm.formState.isSubmitting}
                 >
                   저장

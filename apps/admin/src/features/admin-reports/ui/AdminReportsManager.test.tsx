@@ -61,6 +61,9 @@ describe("AdminReportsManager", () => {
 
     expect(screen.getByText("Claude Pro 요금 가이드")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "상태 변경" }));
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription(
+      "처리 상태를 선택하고 메모를 남겨 주세요.",
+    );
 
     fireEvent.change(screen.getByLabelText("처리 메모"), {
       target: { value: "요금표 반영 완료" },
