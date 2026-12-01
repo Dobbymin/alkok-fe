@@ -77,7 +77,8 @@
   --destructive-foreground: oklch(0.985 0 0);
 
   --border: var(--alkok-slate-200);
-  --input: oklch(0.605 0.022 257);
+  --input: var(--alkok-slate-300);
+  --input-hover: var(--alkok-slate-400);
   --ring: var(--alkok-blue-600);
   --radius: 0.5rem;
 
@@ -156,7 +157,8 @@
   --destructive-foreground: oklch(0.985 0 0);
 
   --border: oklch(1 0 0 / 12%);
-  --input: oklch(0.515 0.025 259);
+  --input: oklch(1 0 0 / 18%);
+  --input-hover: oklch(1 0 0 / 30%);
   --ring: var(--alkok-blue-400);
 
   --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.08);
@@ -196,6 +198,7 @@
     --muted-foreground: var(--alkok-slate-700);
     --border: var(--alkok-slate-400);
     --input: var(--alkok-slate-700);
+    --input-hover: var(--alkok-slate-900);
     --primary: var(--alkok-blue-700);
   }
 
@@ -203,6 +206,7 @@
     --muted-foreground: var(--alkok-slate-300);
     --border: oklch(1 0 0 / 28%);
     --input: var(--alkok-slate-300);
+    --input-hover: var(--alkok-slate-50);
     --primary: var(--alkok-blue-400);
     --primary-foreground: var(--alkok-slate-950);
   }

@@ -92,6 +92,26 @@ describe("Design System OKLCH tokens", () => {
     }
   });
 
+  it("keeps form control borders at 3:1 under prefers-contrast: more", () => {
+    const more = css.slice(css.indexOf("@media (prefers-contrast: more)"));
+    const moreRoot = parseBlockTokens(/:root\s*\{([^}]*)\}/.exec(more)?.[1] ?? "");
+    const moreDark = parseBlockTokens(/\.dark\s*\{([^}]*)\}/.exec(more)?.[1] ?? "");
+    const themes = {
+      light: { ...lightVars, ...moreRoot },
+      dark: { ...darkVars, ...moreDark },
+    };
+
+    for (const [theme, vars] of Object.entries(themes)) {
+      for (const key of ["--input", "--input-hover"]) {
+        const ratio = contrastRatio(
+          resolveOklch(vars[key], vars),
+          resolveOklch(vars["--card"], vars),
+        );
+        expect(ratio, `${theme} more ${key}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
   it("passes WCAG 2.2 AA contrast for light and dark semantic pairs", () => {
     const textPairs: Array<[string, string, number]> = [
       ["--foreground", "--background", 4.5],
@@ -107,7 +127,6 @@ describe("Design System OKLCH tokens", () => {
       ["--status-valid-fg", "--status-valid-bg", 4.5],
       ["--status-review-fg", "--status-review-bg", 4.5],
       ["--status-expired-fg", "--status-expired-bg", 4.5],
-      ["--input", "--card", 3.0],
       ["--ring", "--card", 3.0],
     ];
 
