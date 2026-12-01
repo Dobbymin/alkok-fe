@@ -1,6 +1,6 @@
 "use client";
 
-import { ThumbsUp } from "lucide-react";
+import { Search, ThumbsUp } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { VerificationBadge } from "@/entities/content";
@@ -31,19 +31,19 @@ export default function NewsListPage({ initialNews = [] }: NewsListPageProps) {
       <FilterBar
         actions={
           tag ? (
-            <Button variant="ghost" size="sm" onClick={() => setTag("")}>
+            <Button variant="ghost" className="h-11 sm:h-9" onClick={() => setTag("")}>
               초기화
             </Button>
           ) : null
         }
       >
         <Input
-          inputSize="sm"
           value={tag}
           onChange={(e) => setTag(e.target.value)}
-          placeholder="태그 필터 (예: openai, gemini)"
+          placeholder="태그 검색 (예: openai, gemini)"
           aria-label="소식 태그 필터"
-          wrapperClassName="w-full sm:w-64"
+          wrapperClassName="h-11 w-full sm:h-9 sm:w-80"
+          startIcon={<Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
         />
       </FilterBar>
 

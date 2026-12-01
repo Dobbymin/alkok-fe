@@ -112,10 +112,10 @@ export default function ToolsListPage({
         value={toolKind}
         onValueChange={(v) => setToolKind(v as ToolKind | "ALL")}
       >
-        <TabsList>
-          <TabsTrigger value="ALL">전체</TabsTrigger>
-          <TabsTrigger value="TOOL">AI 서비스·도구</TabsTrigger>
-          <TabsTrigger value="MODEL">AI 모델</TabsTrigger>
+        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">AI 서비스·도구</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="MODEL">AI 모델</TabsTrigger>
         </TabsList>
       </Tabs>
 
@@ -127,7 +127,7 @@ export default function ToolsListPage({
               setSort(v as "recommended" | "latest" | "helpful")
             }
           >
-            <SelectTrigger aria-label="정렬 기준" className="h-11 w-36 text-xs sm:h-9">
+            <SelectTrigger aria-label="정렬 기준" className="h-11 w-40 sm:h-9">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -145,7 +145,7 @@ export default function ToolsListPage({
             checked={hasFreePlan}
             onCheckedChange={(v) => setHasFreePlan(v === true)}
           />
-          <Label htmlFor="tool-free-plan" className="text-xs font-normal">
+          <Label htmlFor="tool-free-plan" className="flex min-h-11 items-center font-normal sm:min-h-9">
             무료 플랜 있음
           </Label>
         </div>
@@ -157,7 +157,7 @@ export default function ToolsListPage({
             checked={koreanFull}
             onCheckedChange={(v) => setKoreanFull(v === true)}
           />
-          <Label htmlFor="tool-korean-full" className="text-xs font-normal">
+          <Label htmlFor="tool-korean-full" className="flex min-h-11 items-center font-normal sm:min-h-9">
             한국어 지원
           </Label>
         </div>
@@ -169,13 +169,13 @@ export default function ToolsListPage({
             checked={validOnly}
             onCheckedChange={(v) => setValidOnly(v === true)}
           />
-          <Label htmlFor="tool-valid-only" className="text-xs font-normal">
+          <Label htmlFor="tool-valid-only" className="flex min-h-11 items-center font-normal sm:min-h-9">
             유효만 보기
           </Label>
         </div>
 
         <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-36 text-xs sm:h-9">
+          <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-40 sm:h-9">
             <SelectValue placeholder="업무 도메인" />
           </SelectTrigger>
           <SelectContent>
@@ -189,7 +189,7 @@ export default function ToolsListPage({
         </Select>
 
         <Select value={aiUse} onValueChange={setAiUse}>
-          <SelectTrigger aria-label="AI 용도 필터" className="h-11 w-36 text-xs sm:h-9">
+          <SelectTrigger aria-label="AI 용도 필터" className="h-11 w-40 sm:h-9">
             <SelectValue placeholder="AI 용도" />
           </SelectTrigger>
           <SelectContent>
@@ -219,6 +219,7 @@ export default function ToolsListPage({
       ) : tools.length === 0 ? (
         <EmptyState
           title="조건에 맞는 도구·모델이 없습니다."
+          description="필터를 초기화해 전체 도구·모델을 확인해 보세요."
           action={
             <Button
               variant="outline"

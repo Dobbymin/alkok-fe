@@ -150,8 +150,8 @@ export default function ToolComparePage({
             aria-label="추가 가능한 도구 불러오는 중"
             className="flex items-center gap-2"
           >
-            <Skeleton className="min-h-11 w-36 rounded-md sm:min-h-8" />
-            <Skeleton className="min-h-11 w-24 rounded-md sm:min-h-8" />
+            <Skeleton className="h-11 w-40 rounded-md sm:h-9" />
+            <Skeleton className="h-11 w-24 rounded-md sm:h-9" />
           </div>
         ) : slugs.length < 4 && availableToAdd.length > 0 ? (
           <div className="flex items-center gap-2">
@@ -161,7 +161,7 @@ export default function ToolComparePage({
             >
               <SelectTrigger
                 aria-label="비교에 추가할 도구 선택"
-                className="h-11 w-36 bg-background text-xs sm:h-8"
+                className="h-11 w-40 sm:h-9"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -178,7 +178,7 @@ export default function ToolComparePage({
               size="sm"
               variant="outline"
               onClick={handleAddTool}
-              className="min-h-11 sm:min-h-8"
+              className="h-11 sm:h-9"
             >
               <Plus className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               도구 추가

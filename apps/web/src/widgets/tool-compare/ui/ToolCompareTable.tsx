@@ -387,16 +387,17 @@ export const ToolCompareTable = ({
             checked={diffOnly}
             onCheckedChange={(v) => setDiffOnly(v === true)}
           />
-          <Label htmlFor="compare-diff-only" className="text-xs font-medium">
+          <Label htmlFor="compare-diff-only" className="flex min-h-11 items-center font-medium sm:min-h-9">
             차이점만 보기
           </Label>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1 md:hidden">
             <Button
               variant={mobileMode === "cards" ? "default" : "outline"}
               size="sm"
+              className="min-h-11 sm:min-h-9"
               onClick={() => setMobileMode("cards")}
             >
               카드 보기
@@ -404,12 +405,13 @@ export const ToolCompareTable = ({
             <Button
               variant={mobileMode === "horizontal" ? "default" : "outline"}
               size="sm"
+              className="min-h-11 sm:min-h-9"
               onClick={() => setMobileMode("horizontal")}
             >
               횡비교
             </Button>
           </div>
-          <Button variant="outline" size="sm" onClick={handleCopySummary}>
+          <Button variant="outline" size="sm" className="min-h-11 sm:min-h-9" onClick={handleCopySummary}>
             {copiedSummary ? (
               <Check className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
             ) : (
@@ -417,7 +419,7 @@ export const ToolCompareTable = ({
             )}
             요약 복사
           </Button>
-          <Button variant="outline" size="sm" onClick={handleCopyUrl}>
+          <Button variant="outline" size="sm" className="min-h-11 sm:min-h-9" onClick={handleCopyUrl}>
             <Share2 className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
             URL 공유
           </Button>

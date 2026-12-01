@@ -196,11 +196,11 @@ export default function VaultPage({
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="저장한 항목 제목 또는 요약 검색"
             aria-label="로컬 보관함 검색"
-            wrapperClassName="min-w-48 flex-1"
+            wrapperClassName="h-11 min-w-48 flex-1 sm:h-9"
             startIcon={<Search className="h-4 w-4" />}
           />
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex max-w-full items-center gap-2 overflow-x-auto p-1">
             {(
               [
                 { value: "", label: "전체" },
@@ -216,7 +216,7 @@ export default function VaultPage({
                 size="sm"
                 variant={guestContentType === opt.value ? "default" : "outline"}
                 onClick={() => setGuestContentType(opt.value)}
-                className="min-h-11 sm:min-h-8"
+                className="h-11 shrink-0 sm:h-9"
               >
                 {opt.label}
               </Button>
@@ -322,8 +322,8 @@ export default function VaultPage({
             </h2>
             {tagsQuery.isLoading ? (
               <div className="flex flex-wrap gap-2" aria-hidden="true">
-                <Skeleton className="h-6 w-16 rounded-full" />
-                <Skeleton className="h-6 w-20 rounded-full" />
+                <Skeleton className="h-6 w-16 rounded-sm" />
+                <Skeleton className="h-6 w-20 rounded-sm" />
               </div>
             ) : tags.length > 0 ? (
               <div className="flex flex-wrap gap-2">
@@ -372,7 +372,7 @@ export default function VaultPage({
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="제목 또는 메모 검색"
               aria-label="보관함 검색"
-              wrapperClassName="min-w-48 flex-1"
+              wrapperClassName="h-11 min-w-48 flex-1 sm:h-9"
               startIcon={<Search className="h-4 w-4" />}
             />
 
@@ -390,6 +390,7 @@ export default function VaultPage({
                   size="sm"
                   variant={itemType === opt.value ? "default" : "outline"}
                   onClick={() => setItemType(opt.value)}
+                  className="h-11 sm:h-9"
                 >
                   {opt.label}
                 </Button>

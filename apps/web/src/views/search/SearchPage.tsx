@@ -74,28 +74,30 @@ export default function SearchPage() {
           onChange={(e) => setInputQ(e.target.value)}
           placeholder="검색어를 입력하세요"
           aria-label="통합 검색어"
-          wrapperClassName="flex-1"
+          wrapperClassName="h-11 flex-1 sm:h-9"
           startIcon={<Search className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />}
         />
-        <Button type="submit">검색</Button>
+        <Button type="submit" className="h-11 sm:h-9">
+          검색
+        </Button>
       </form>
 
       <Tabs value={activeTab} onValueChange={(v) => setTab(v as SearchTab)}>
-        <TabsList className="flex-wrap">
-          <TabsTrigger value="ALL">전체</TabsTrigger>
-          <TabsTrigger value="GUIDE">업무 가이드</TabsTrigger>
-          <TabsTrigger value="TOOL">도구·모델</TabsTrigger>
-          <TabsTrigger value="SKILL">스킬·플러그인</TabsTrigger>
-          <TabsTrigger value="NEWS">AI 소식</TabsTrigger>
+        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="GUIDE">업무 가이드</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">도구·모델</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="SKILL">스킬·플러그인</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="NEWS">AI 소식</TabsTrigger>
           {isAuthenticated ? (
-            <TabsTrigger value="VAULT">내 보관함</TabsTrigger>
+            <TabsTrigger className="h-11 shrink-0 sm:h-8" value="VAULT">내 보관함</TabsTrigger>
           ) : null}
         </TabsList>
       </Tabs>
 
       <FilterBar>
         <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-44 text-xs sm:h-9">
+          <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-40 sm:h-9">
             <SelectValue placeholder="업무 도메인" />
           </SelectTrigger>
           <SelectContent>
@@ -114,7 +116,7 @@ export default function SearchPage() {
             checked={validOnly}
             onCheckedChange={(v) => setValidOnly(v === true)}
           />
-          <Label htmlFor="search-valid-only" className="text-xs font-normal">
+          <Label htmlFor="search-valid-only" className="flex min-h-11 items-center font-normal sm:min-h-9">
             유효만 보기
           </Label>
         </div>

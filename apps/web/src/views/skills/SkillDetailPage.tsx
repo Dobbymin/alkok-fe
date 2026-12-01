@@ -4,7 +4,6 @@ import {
   ExternalLink,
   FolderTree,
   Lightbulb,
-  Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -200,11 +199,6 @@ export default function SkillDetailPage({
             {promptSpec ? (
               <Button className="self-start" asChild>
                 <a href="#prompt-generator">
-                  <Sparkles
-                    className="h-4 w-4"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
                   맞춤 프롬프트 만들기
                 </a>
               </Button>
@@ -298,7 +292,7 @@ export default function SkillDetailPage({
                   key={step.step}
                   className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground tabular-nums">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-surface-sunken text-xs font-bold text-foreground tabular-nums">
                     {step.step}
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -526,13 +520,8 @@ export default function SkillDetailPage({
           >
             <Card variant="surface">
               <CardHeader>
-                <CardTitle as="h2" className="flex items-center gap-2 text-lg">
-                  <Sparkles
-                    className="h-4 w-4 text-primary"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>{skill.webAlternative.title}</span>
+                <CardTitle as="h2" className="text-lg">
+                  {skill.webAlternative.title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-3">

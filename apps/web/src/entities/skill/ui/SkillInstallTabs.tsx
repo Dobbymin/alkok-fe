@@ -36,9 +36,9 @@ export const SkillInstallTabs = ({
 
       {safeGuides.length > 0 ? (
         <Tabs defaultValue={defaultEnv} className="w-full">
-          <TabsList className="h-auto w-full flex-wrap justify-start gap-1">
+          <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
             {safeGuides.map((g) => (
-              <TabsTrigger key={g.environment} value={g.environment}>
+              <TabsTrigger className="h-11 shrink-0 sm:h-8" key={g.environment} value={g.environment}>
                 {g.label}
               </TabsTrigger>
             ))}

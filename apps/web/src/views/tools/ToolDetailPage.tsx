@@ -215,7 +215,7 @@ export default function ToolDetailPage({
                 key={step.step}
                 className="flex items-start gap-3 rounded-xl border border-border bg-card p-4"
               >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground tabular-nums">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-surface-sunken text-xs font-bold text-foreground tabular-nums">
                   {step.step}
                 </span>
                 <div className="flex flex-col gap-1">
