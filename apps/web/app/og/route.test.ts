@@ -7,9 +7,9 @@ vi.mock("./compare/og-font", () => ({
   loadKoreanOgFonts: vi.fn().mockResolvedValue([]),
 }));
 
-describe("GET /api/og", () => {
+describe("GET /og", () => {
   it("renders default branded PNG image with cache headers", async () => {
-    const req = new NextRequest("https://alkok.dobbymin.cloud/api/og");
+    const req = new NextRequest("https://alkok.dobbymin.cloud/og");
     const res = await GET(req);
 
     expect(res.status).toBe(200);
@@ -23,7 +23,7 @@ describe("GET /api/og", () => {
 
   it("renders dynamic PNG image with title, category, and description params", async () => {
     const req = new NextRequest(
-      "https://alkok.dobbymin.cloud/api/og?title=MCP+%EC%8B%A4%EB%AC%B4+%EA%B0%80%EC%9D%B4%EB%93%9C&category=%EC%97%85%EB%AC%B4+%ED%99%9C%EC%9A%A9+%EA%B0%80%EC%9D%B4%EB%93%9C&description=%EC%9A%94%EC%95%BD+%ED%85%8C%EC%8A%A4%ED%8A%B8",
+      "https://alkok.dobbymin.cloud/og?title=MCP+%EC%8B%A4%EB%AC%B4+%EA%B0%80%EC%9D%B4%EB%93%9C&category=%EC%97%85%EB%AC%B4+%ED%99%9C%EC%9A%A9+%EA%B0%80%EC%9D%B4%EB%93%9C&description=%EC%9A%94%EC%95%BD+%ED%85%8C%EC%8A%A4%ED%8A%B8",
     );
     const res = await GET(req);
 
