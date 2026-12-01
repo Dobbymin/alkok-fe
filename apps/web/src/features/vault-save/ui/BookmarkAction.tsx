@@ -234,7 +234,9 @@ export const BookmarkAction = ({
                     aria-hidden="true"
                   />
                   <span className="truncate">
-                    <SelectValue />
+                    <SelectValue>
+                      {field.value ? folders.find((f) => f.id === field.value)?.name : "미분류"}
+                    </SelectValue>
                   </span>
                 </span>
               </SelectTrigger>

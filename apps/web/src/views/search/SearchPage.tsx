@@ -83,7 +83,7 @@ export default function SearchPage() {
       </form>
 
       <Tabs value={activeTab} onValueChange={(v) => setTab(v as SearchTab)}>
-        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
+        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="GUIDE">업무 가이드</TabsTrigger>
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">도구·모델</TabsTrigger>
@@ -98,7 +98,9 @@ export default function SearchPage() {
       <FilterBar>
         <Select value={workDomain} onValueChange={setWorkDomain}>
           <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="업무 도메인" />
+            <SelectValue placeholder="업무 도메인">
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무 도메인"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 업무 도메인</SelectItem>

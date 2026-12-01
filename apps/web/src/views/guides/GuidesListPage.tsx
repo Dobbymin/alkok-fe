@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ContentCard, ContentCardSkeleton } from "@/entities/content";
 import { useGuidesList } from "@/entities/guide";
-import { AI_USES, WORK_DOMAINS } from "@/entities/taxonomy";
+import { AI_USES, DIFFICULTY_LABELS, WORK_DOMAINS } from "@/entities/taxonomy";
 import { BookmarkAction } from "@/features/vault-save";
 import type { ContentSummary, DifficultyLevel, PricingModel } from "@alkok/core";
 import {
@@ -17,6 +17,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@alkok/ui";
+
+const SORT_LABELS = {
+  recommended: "추천순",
+  latest: "최신순",
+  helpful: "도움됨순",
+};
+
+const PRICING_LABELS: Record<PricingModel, string> = {
+  FREE: "무료",
+  FREEMIUM: "무료+유료",
+  PAID: "유료",
+};
 
 export interface GuidesListPageProps {
   initialGuides?: ContentSummary[];
@@ -74,20 +86,27 @@ export default function GuidesListPage({
               setSort(v as "recommended" | "latest" | "helpful")
             }
           >
-            <SelectTrigger aria-label="정렬 기준" className="h-11 w-40 sm:h-9">
-              <SelectValue />
+            <SelectTrigger aria-label="정렬 기준" className="h-11 w-full sm:h-9 sm:w-40">
+              <SelectValue>{SORT_LABELS[sort]}</SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="recommended">추천순</SelectItem>
-              <SelectItem value="latest">최신순</SelectItem>
-              <SelectItem value="helpful">도움됨순</SelectItem>
+              {Object.entries(SORT_LABELS).map(([value, label]) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         }
       >
         <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="업무 도메인" />
+          <SelectTrigger
+            aria-label="업무 도메인 필터"
+            className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
+          >
+            <SelectValue placeholder="업무 도메인">
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 업무</SelectItem>
@@ -100,8 +119,13 @@ export default function GuidesListPage({
         </Select>
 
         <Select value={aiUse} onValueChange={setAiUse}>
-          <SelectTrigger aria-label="AI 용도 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="AI 용도" />
+          <SelectTrigger
+            aria-label="AI 용도 필터"
+            className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
+          >
+            <SelectValue placeholder="AI 용도">
+              {AI_USES.find((u) => u.slug === aiUse)?.name ?? "전체 용도"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 용도</SelectItem>
@@ -117,14 +141,21 @@ export default function GuidesListPage({
           value={difficulty}
           onValueChange={(v) => setDifficulty(v as DifficultyLevel | "ALL")}
         >
-          <SelectTrigger aria-label="난이도 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="난이도" />
+          <SelectTrigger
+            aria-label="난이도 필터"
+            className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
+          >
+            <SelectValue placeholder="난이도">
+              {difficulty === "ALL" ? "전체 난이도" : DIFFICULTY_LABELS[difficulty]}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 난이도</SelectItem>
-            <SelectItem value="BEGINNER">입문</SelectItem>
-            <SelectItem value="PRACTICAL">실무</SelectItem>
-            <SelectItem value="ADVANCED">응용</SelectItem>
+            {Object.entries(DIFFICULTY_LABELS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
 
@@ -132,14 +163,21 @@ export default function GuidesListPage({
           value={pricingModel}
           onValueChange={(v) => setPricingModel(v as PricingModel | "ALL")}
         >
-          <SelectTrigger aria-label="가격 조건 필터" className="h-11 w-40 sm:h-9">
-            <SelectValue placeholder="무료/유료" />
+          <SelectTrigger
+            aria-label="가격 조건 필터"
+            className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
+          >
+            <SelectValue placeholder="무료/유료">
+              {pricingModel === "ALL" ? "전체 가격" : PRICING_LABELS[pricingModel]}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 가격</SelectItem>
-            <SelectItem value="FREE">무료</SelectItem>
-            <SelectItem value="FREEMIUM">무료+유료</SelectItem>
-            <SelectItem value="PAID">유료</SelectItem>
+            {Object.entries(PRICING_LABELS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </FilterBar>

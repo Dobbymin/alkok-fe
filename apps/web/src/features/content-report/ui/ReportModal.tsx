@@ -131,7 +131,9 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
                         : undefined
                     }
                   >
-                    <SelectValue />
+                    <SelectValue>
+                      {REASON_OPTIONS.find((opt) => opt.value === field.value)?.label}
+                    </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
                     {REASON_OPTIONS.map((opt) => (

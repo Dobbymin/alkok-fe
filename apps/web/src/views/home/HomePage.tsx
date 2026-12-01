@@ -293,6 +293,31 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
     ? WORK_DOMAINS.find((d) => d.slug === activeDomainSlug)
     : undefined;
 
+  const useFilterOptions: ReadonlyArray<readonly [string, string]> =
+    activeTab === "guides"
+      ? [
+          [ALL_FILTER_VALUE, "활용 목적 전체"],
+          ...AI_USES.map((use) => [use.slug, use.name] as const),
+        ]
+      : activeTab === "tools"
+        ? [
+            [ALL_FILTER_VALUE, "조건 전체"],
+            ["free", "무료 플랜 있음"],
+            ["korean", "한국어 완전 지원"],
+            ["free-korean", "무료 + 한국어 완전 지원"],
+          ]
+        : activeTab === "skills"
+          ? [
+              [ALL_FILTER_VALUE, "유형 전체"],
+              ["SKILL", "에이전트 스킬"],
+              ["PLUGIN", "플러그인"],
+              ["MCP", "MCP 서버"],
+            ]
+          : [
+              [ALL_FILTER_VALUE, "출처 전체"],
+              ...Object.entries(SOURCE_TYPE_LABELS),
+            ];
+
   const guidesTotal = initialCatalog?.guidesTotal ?? guides.length;
   const toolsTotal = initialCatalog?.toolsTotal ?? tools.length;
   const skillsTotal = initialCatalog?.skillsTotal ?? skills.length;
@@ -532,7 +557,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         <div
           role="tablist"
           aria-label="콘텐츠 유형"
-          className="flex max-w-full items-center gap-1.5 overflow-x-auto p-1"
+          className="scrollbar-hidden flex max-w-full items-center gap-1.5 overflow-x-auto p-1"
         >
           {tabItems.map((tab) => {
             const selected = activeTab === tab.id;
@@ -565,7 +590,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           <Select
             value={activeDomainSlug || ALL_FILTER_VALUE}
             onValueChange={(v) =>
@@ -574,9 +599,9 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           >
             <SelectTrigger
               aria-label="업무 분야 필터"
-              className="h-11 w-40 sm:h-9"
+              className="h-11 w-full sm:h-9 sm:w-40"
             >
-              <SelectValue />
+              <SelectValue>{activeDomain?.name ?? "업무 분야 전체"}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL_FILTER_VALUE}>업무 분야 전체</SelectItem>
@@ -597,50 +622,18 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           >
             <SelectTrigger
               aria-label="세부 조건 필터"
-              className="h-11 w-40 sm:h-9"
+              className="h-11 w-full sm:h-9 sm:w-40"
             >
-              <SelectValue />
+              <SelectValue>
+                {useFilterOptions.find(([value]) => value === (activeUseFilter || ALL_FILTER_VALUE))?.[1]}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              {activeTab === "guides" ? (
-                <>
-                  <SelectItem value={ALL_FILTER_VALUE}>활용 목적 전체</SelectItem>
-                  {AI_USES.map((use) => (
-                    <SelectItem key={use.slug} value={use.slug}>
-                      {use.name}
-                    </SelectItem>
-                  ))}
-                </>
-              ) : activeTab === "tools" ? (
-                <>
-                  <SelectItem value={ALL_FILTER_VALUE}>조건 전체</SelectItem>
-                  <SelectItem value="free">무료 플랜 있음</SelectItem>
-                  <SelectItem value="korean">한국어 완전 지원</SelectItem>
-                  <SelectItem value="free-korean">
-                    무료 + 한국어 완전 지원
-                  </SelectItem>
-                </>
-              ) : activeTab === "skills" ? (
-                <>
-                  <SelectItem value={ALL_FILTER_VALUE}>유형 전체</SelectItem>
-                  <SelectItem value="SKILL">에이전트 스킬</SelectItem>
-                  <SelectItem value="PLUGIN">플러그인</SelectItem>
-                  <SelectItem value="MCP">MCP 서버</SelectItem>
-                </>
-              ) : (
-                <>
-                  <SelectItem value={ALL_FILTER_VALUE}>출처 전체</SelectItem>
-                  <SelectItem value="OFFICIAL">
-                    {SOURCE_TYPE_LABELS.OFFICIAL}
-                  </SelectItem>
-                  <SelectItem value="MEDIA">
-                    {SOURCE_TYPE_LABELS.MEDIA}
-                  </SelectItem>
-                  <SelectItem value="COMMUNITY">
-                    {SOURCE_TYPE_LABELS.COMMUNITY}
-                  </SelectItem>
-                </>
-              )}
+              {useFilterOptions.map(([value, label]) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
 
@@ -649,7 +642,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
             aria-pressed={savedOnly}
             onClick={() => updateParams({ saved: savedOnly ? null : "1" })}
             className={cn(
-              "inline-flex min-h-11 min-w-[124px] items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors sm:min-h-9",
+              "col-span-2 inline-flex min-h-11 min-w-[124px] items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors sm:min-h-9",
               savedOnly
                 ? "border-primary bg-primary text-primary-foreground"
                 : "border-border bg-card text-foreground hover:bg-surface-sunken",
@@ -676,7 +669,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
               variant="ghost"
               size="sm"
               onClick={handleResetFilters}
-              className="min-h-11 gap-1 text-xs text-muted-foreground sm:min-h-9"
+              className="col-span-2 min-h-11 gap-1 text-xs text-muted-foreground sm:min-h-9"
             >
               <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               초기화

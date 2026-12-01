@@ -32,6 +32,13 @@ import {
 } from "../model/useAdminContents";
 import { AdminContentFormDialog } from "./AdminContentFormDialog";
 
+const VERIFICATION_FILTER_LABELS: Record<VerificationStatus | "ALL", string> = {
+  ALL: "전체 유효성",
+  VALID: "유효",
+  NEEDS_REVIEW: "확인 필요",
+  EXPIRED: "만료",
+};
+
 const VERIFICATION_LABEL: Record<
   VerificationStatus,
   { label: string; variant: "valid" | "review" | "expired" }
@@ -160,7 +167,9 @@ export const AdminContentsManager = () => {
           onValueChange={(v) => setTypeFilter(v as ContentType | "ALL")}
         >
           <SelectTrigger aria-label="유형 필터" className="h-9 w-32">
-            <SelectValue placeholder="유형" />
+            <SelectValue placeholder="유형">
+              {typeFilter === "ALL" ? "전체 유형" : typeFilter}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 유형</SelectItem>
@@ -176,7 +185,9 @@ export const AdminContentsManager = () => {
           onValueChange={(v) => setPublishFilter(v as PublishStatus | "ALL")}
         >
           <SelectTrigger aria-label="발행 상태 필터" className="h-9 w-36">
-            <SelectValue placeholder="발행 상태" />
+            <SelectValue placeholder="발행 상태">
+              {publishFilter === "ALL" ? "전체 발행 상태" : publishFilter}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 발행 상태</SelectItem>
@@ -194,13 +205,16 @@ export const AdminContentsManager = () => {
           }
         >
           <SelectTrigger aria-label="유효성 필터" className="h-9 w-36">
-            <SelectValue placeholder="유효성" />
+            <SelectValue placeholder="유효성">
+              {VERIFICATION_FILTER_LABELS[verificationFilter]}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">전체 유효성</SelectItem>
-            <SelectItem value="VALID">유효</SelectItem>
-            <SelectItem value="NEEDS_REVIEW">확인 필요</SelectItem>
-            <SelectItem value="EXPIRED">만료</SelectItem>
+            {Object.entries(VERIFICATION_FILTER_LABELS).map(([value, label]) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </FilterBar>

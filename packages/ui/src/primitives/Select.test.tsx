@@ -27,6 +27,8 @@ describe("Select", () => {
     expect(trigger.className).toContain("pl-3");
     expect(trigger.className).toContain("pr-2");
     expect(trigger.className).toContain("gap-2");
+    expect(trigger.className).toContain("text-sm");
+    expect(trigger.className).not.toContain("text-base");
     expect(trigger.className).toContain("[&>span]:truncate");
 
     const chevron = trigger.querySelector("svg");

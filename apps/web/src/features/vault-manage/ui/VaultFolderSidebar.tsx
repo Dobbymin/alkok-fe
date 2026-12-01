@@ -154,7 +154,9 @@ export const VaultFolderSidebar = ({
           }
         >
           <SelectTrigger aria-label="폴더 선택">
-            <SelectValue />
+            <SelectValue>
+              {selectedFolderId ? folders.find((f) => f.id === selectedFolderId)?.name : "전체 항목"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value={ALL_FOLDERS_VALUE}>전체 항목</SelectItem>

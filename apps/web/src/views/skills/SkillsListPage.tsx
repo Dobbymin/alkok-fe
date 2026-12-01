@@ -36,6 +36,12 @@ const COMPATIBLE_AGENT_OPTIONS = [
   "Antigravity",
 ] as const;
 
+const SORT_LABELS = {
+  recommended: "추천순",
+  latest: "최신순",
+  helpful: "도움됨순",
+};
+
 export interface SkillsListPageProps {
   initialSkills?: SkillDetailData[];
 }
@@ -87,7 +93,7 @@ export default function SkillsListPage({
         value={skillKind}
         onValueChange={(v) => setSkillKind(v as SkillKind | "ALL")}
       >
-        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto">
+        <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="SKILL">{SKILL_KIND_LABELS.SKILL}</TabsTrigger>
           <TabsTrigger className="h-11 shrink-0 sm:h-8" value="PLUGIN">{SKILL_KIND_LABELS.PLUGIN}</TabsTrigger>
@@ -103,20 +109,24 @@ export default function SkillsListPage({
               setSort(v as "recommended" | "latest" | "helpful")
             }
           >
-            <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="정렬 기준">
-              <SelectValue placeholder="정렬" />
+            <SelectTrigger className="h-11 w-full sm:h-9 sm:w-40" aria-label="정렬 기준">
+              <SelectValue placeholder="정렬">{SORT_LABELS[sort]}</SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="recommended">추천순</SelectItem>
-              <SelectItem value="latest">최신순</SelectItem>
-              <SelectItem value="helpful">도움됨순</SelectItem>
+              {Object.entries(SORT_LABELS).map(([value, label]) => (
+                <SelectItem key={value} value={value}>
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         }
       >
         <Select value={agent} onValueChange={setAgent}>
-          <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="호환 에이전트 필터">
-            <SelectValue placeholder="호환 에이전트" />
+          <SelectTrigger className="h-11 w-full sm:h-9 sm:w-40" aria-label="호환 에이전트 필터">
+            <SelectValue placeholder="호환 에이전트">
+              {agent === "ALL" ? "전체 에이전트" : agent}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 에이전트</SelectItem>
@@ -132,8 +142,10 @@ export default function SkillsListPage({
           value={difficulty}
           onValueChange={(v) => setDifficulty(v as DifficultyLevel | "ALL")}
         >
-          <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="도입 난이도 필터">
-            <SelectValue placeholder="도입 난이도" />
+          <SelectTrigger className="h-11 w-full sm:h-9 sm:w-40" aria-label="도입 난이도 필터">
+            <SelectValue placeholder="도입 난이도">
+              {difficulty === "ALL" ? "전체 난이도" : DIFFICULTY_LABELS[difficulty]}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 난이도</SelectItem>
@@ -146,8 +158,10 @@ export default function SkillsListPage({
         </Select>
 
         <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger className="h-11 w-40 sm:h-9" aria-label="업무 도메인 필터">
-            <SelectValue placeholder="업무 도메인" />
+          <SelectTrigger className="h-11 w-full sm:h-9 sm:w-40" aria-label="업무 도메인 필터">
+            <SelectValue placeholder="업무 도메인">
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무 도메인"}
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="ALL">전체 업무 도메인</SelectItem>

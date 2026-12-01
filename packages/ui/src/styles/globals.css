@@ -68,6 +68,14 @@
   --radius-xl: 16px;
 }
 
+/* 가로 스크롤 칩 행: 스크롤은 유지하고 스크롤바만 숨긴다 */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     scroll-padding-block-start: 4.5rem;
