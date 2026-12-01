@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { POPULAR_SEARCH_CHIPS } from "@/entities/taxonomy";
+import { trackEvent } from "@/shared/lib/analytics";
 import type { ContentType } from "@alkok/core";
 import {
   Badge,
@@ -63,6 +64,7 @@ export const QuickSearchModal = () => {
   const submitSearch = (term: string) => {
     const trimmed = term.trim();
     if (!trimmed) return;
+    trackEvent("search", { search_term: trimmed, source: "quick_search" });
     addRecentSearch(trimmed);
     setOpen(false);
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);

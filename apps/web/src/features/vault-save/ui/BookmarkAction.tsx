@@ -13,6 +13,7 @@ import {
   useVaultFoldersQuery,
   type VaultItem,
 } from "@/entities/vault";
+import { trackEvent } from "@/shared/lib/analytics";
 import {
   cn,
   parseCommaSeparated,
@@ -125,6 +126,11 @@ export const BookmarkAction = ({
         slug,
         summary,
       });
+      trackEvent("vault_save", {
+        content_type: contentType ?? "UNKNOWN",
+        content_id: contentId,
+        action: added ? "save" : "remove",
+      });
       if (added) {
         toast.success("브라우저 보관함에 콕 저장했어요.", {
           action: {
@@ -149,6 +155,11 @@ export const BookmarkAction = ({
       const res = await createBookmark.mutateAsync({ contentId });
       const created = res.data;
       setSavedItem(created);
+      trackEvent("vault_save", {
+        content_type: contentType ?? "UNKNOWN",
+        content_id: contentId,
+        action: "save",
+      });
       reset({
         folderId: created.folderId ?? "",
         memo: created.memo ?? "",
@@ -188,6 +199,11 @@ export const BookmarkAction = ({
     try {
       await deleteItem.mutateAsync(savedItem.id);
       setSavedItem(null);
+      trackEvent("vault_save", {
+        content_type: contentType ?? "UNKNOWN",
+        content_id: contentId,
+        action: "remove",
+      });
       reset({ folderId: "", memo: "", tagsText: "" });
       setEditorOpen(false);
       toast.success("보관함에서 제거했어요.");

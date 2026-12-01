@@ -5,6 +5,7 @@ import type {
   SkillPromptPreset,
   SkillPromptSpec,
 } from "@/entities/skill-prompt";
+import { trackEvent } from "@/shared/lib/analytics";
 import {
   createPromptStream,
   GeneratePromptError,
@@ -72,6 +73,7 @@ export const useSkillPromptGenerator = (spec: SkillPromptSpec) => {
         }
         if (message.event === "complete") {
           setState({ status: "success", prompt: message.data.prompt });
+          trackEvent("prompt_generate", { skill_slug: spec.skillId });
         } else if (message.event === "rejected") {
           setState({ status: "rejected", message: message.data.message });
         } else {

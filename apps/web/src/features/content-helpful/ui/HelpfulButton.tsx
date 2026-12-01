@@ -4,6 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { ThumbsUp } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { trackEvent } from "@/shared/lib/analytics";
 import { selectIsAuthenticated, useAuthStore } from "@alkok/core";
 import { Button, toast } from "@alkok/ui";
 import { helpfulApi } from "../api/helpful.api";
@@ -31,9 +32,14 @@ export const HelpfulButton = ({
       nextHelpful
         ? helpfulApi.markHelpful(contentId)
         : helpfulApi.unmarkHelpful(contentId),
-    onSuccess: (res) => {
+    onSuccess: (res, nextHelpful) => {
       setIsHelpful(res.data.isHelpful);
       setCount(res.data.helpfulCount);
+      trackEvent("content_helpful", {
+        content_type: "CONTENT",
+        content_id: contentId,
+        action: nextHelpful ? "like" : "unlike",
+      });
     },
     onError: (err, nextHelpful) => {
       setIsHelpful(!nextHelpful);

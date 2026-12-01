@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@alkok/core";
+import { notFound } from "next/navigation";
+import { buildPageMetadata, buildSkillJsonLd } from "@alkok/core";
+import { JsonLdScript } from "@alkok/ui";
 import { SkillDetailPage } from "@/views/skills";
 import { fetchSkillPromptSpec } from "../../../_lib/public-ai-spec";
 import { fetchSkillBySlug } from "../../../_lib/public-catalog";
@@ -12,7 +14,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const res = await fetchSkillBySlug(slug);
   if (!res?.data) {
-    return { title: "플러그인·스킬 상세" };
+    notFound();
   }
   return buildPageMetadata({
     title: res.data.title,
@@ -31,5 +33,13 @@ export default async function Page({
     fetchSkillBySlug(slug),
     fetchSkillPromptSpec(slug),
   ]);
-  return <SkillDetailPage skill={res?.data ?? null} promptSpec={promptSpec} />;
+  if (!res?.data) {
+    notFound();
+  }
+  return (
+    <>
+      <JsonLdScript data={buildSkillJsonLd(res.data)} />
+      <SkillDetailPage skill={res.data} promptSpec={promptSpec} />
+    </>
+  );
 }

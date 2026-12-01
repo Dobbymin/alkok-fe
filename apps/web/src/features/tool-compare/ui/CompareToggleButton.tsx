@@ -2,6 +2,7 @@
 
 import { Check, Scale } from "lucide-react";
 import { useEffect } from "react";
+import { trackEvent } from "@/shared/lib/analytics";
 import { Button, toast } from "@alkok/ui";
 import { getCompareMaxLimit, useCompareStore } from "../model/compare.store";
 
@@ -22,11 +23,17 @@ export const CompareToggleButton = ({
   }, []);
 
   const handleToggle = () => {
+    const wasSelected = isSelected;
     const ok = toggle({ slug, title });
-    if (!ok) {
-      const max = getCompareMaxLimit();
-      toast.info(`비교함에는 최대 ${max}개까지 담을 수 있어요.`);
+    if (ok) {
+      trackEvent("tool_compare_toggle", {
+        tool_slug: slug,
+        action: wasSelected ? "remove" : "add",
+      });
+      return;
     }
+    const max = getCompareMaxLimit();
+    toast.info(`비교함에는 최대 ${max}개까지 담을 수 있어요.`);
   };
 
   return (

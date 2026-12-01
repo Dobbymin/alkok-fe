@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { buildPageMetadata, buildWebsiteJsonLd } from "@alkok/core";
+import {
+  buildOrganizationJsonLd,
+  buildPageMetadata,
+  buildWebsiteJsonLd,
+} from "@alkok/core";
 import { JsonLdScript } from "@alkok/ui";
 import { HomePage } from "@/views/home";
 import { fetchHomeCatalog } from "../_lib/public-catalog";
@@ -13,11 +17,15 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
 });
 
-export default async function Page() {
-  const catalog = await fetchHomeCatalog();
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const [, catalog] = await Promise.all([searchParams, fetchHomeCatalog()]);
   return (
     <>
-      <JsonLdScript data={buildWebsiteJsonLd()} />
+      <JsonLdScript data={[buildOrganizationJsonLd(), buildWebsiteJsonLd()]} />
       <Suspense fallback={<PublicHomeLoading />}>
         <HomePage initialCatalog={catalog} />
       </Suspense>

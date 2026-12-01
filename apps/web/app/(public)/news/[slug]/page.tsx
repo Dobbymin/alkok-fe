@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { buildNewsJsonLd, buildPageMetadata } from "@alkok/core";
 import { JsonLdScript } from "@alkok/ui";
 import { NewsDetailPage } from "@/views/news";
@@ -12,12 +13,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const res = await fetchNewsBySlug(slug);
   if (!res?.data) {
-    return { title: "AI 소식" };
+    notFound();
   }
   return buildPageMetadata({
     title: res.data.title,
     description: res.data.summary,
     path: `/news/${slug}`,
+    type: "article",
   });
 }
 
@@ -28,10 +30,13 @@ export default async function Page({
 }) {
   const { slug } = await params;
   const res = await fetchNewsBySlug(slug);
+  if (!res?.data) {
+    notFound();
+  }
   return (
     <>
-      {res?.data ? <JsonLdScript data={buildNewsJsonLd(res.data)} /> : null}
-      <NewsDetailPage news={res?.data ?? null} />
+      <JsonLdScript data={buildNewsJsonLd(res.data)} />
+      <NewsDetailPage news={res.data} />
     </>
   );
 }

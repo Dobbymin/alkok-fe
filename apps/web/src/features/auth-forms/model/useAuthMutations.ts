@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { syncLocalVaultToServer, useLocalVaultStore } from "@/entities/vault";
+import { trackEvent } from "@/shared/lib/analytics";
 import { useAuthStore } from "@alkok/core";
 import { toast } from "@alkok/ui";
 import { authApi } from "../api/auth.api";
@@ -14,6 +15,7 @@ export function useLoginMutation() {
       authApi.login(payload),
     onSuccess: async (res) => {
       setSession(res.data.accessToken, res.data.user);
+      trackEvent("login", { method: "email" });
       toast.success("로그인했어요.");
 
       try {
@@ -38,6 +40,7 @@ export function useSignupMutation() {
     mutationFn: (payload: { email: string; password: string; nickname: string }) =>
       authApi.signup(payload),
     onSuccess: () => {
+      trackEvent("sign_up", { method: "email" });
       toast.success("인증 메일을 보냈어요.");
     },
     onError: (err) => {
