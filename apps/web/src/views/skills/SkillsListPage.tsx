@@ -75,7 +75,9 @@ export default function SkillsListPage({
     sort,
   });
 
-  const skills = query.data?.data ?? (isDefaultFilter ? initialSkills : []);
+  const skills =
+    query.data?.pages.flatMap((page) => page.data) ??
+    (isDefaultFilter ? initialSkills : []);
   const showSkeleton = query.isLoading && skills.length === 0;
 
   return (
@@ -247,6 +249,25 @@ export default function SkillsListPage({
           ))}
         </div>
       )}
+
+      {query.hasNextPage ? (
+        <div className="flex flex-col items-center gap-2">
+          {query.isFetchNextPageError ? (
+            <p role="alert" className="text-sm text-destructive">
+              다음 목록을 불러오지 못했습니다.
+            </p>
+          ) : null}
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 sm:h-9"
+            disabled={query.isFetchingNextPage}
+            onClick={() => query.fetchNextPage()}
+          >
+            {query.isFetchingNextPage ? "불러오는 중…" : "더 보기"}
+          </Button>
+        </div>
+      ) : null}
     </div>
   );
 }

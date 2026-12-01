@@ -33,6 +33,28 @@ export const fetchSkillsCatalog = cache(async () =>
   ),
 );
 
+// shortcut: 20페이지(1,000건) 상한, 그 이상이면 서버 필터·집계 API로 전환.
+const MAX_SKILL_PAGES = 20;
+
+// 홈 필터·도메인 카운트는 전체 목록이 필요하다. API limit 상한(50) 때문에 나눠 받는다.
+const fetchAllSkillsCatalog = cache(async () => {
+  const first = await fetchSkillsCatalog();
+  if (!first) return first;
+
+  const data = [...first.data];
+  let hasNext = first.meta?.hasNext;
+  for (let page = 2; hasNext && page <= MAX_SKILL_PAGES; page += 1) {
+    const res = await serverApiGet<ApiEnvelope<SkillDetailData[]>>(
+      `/api/v1/skills?limit=50&sort=recommended&page=${page}`,
+      { revalidate: 60 },
+    );
+    if (!res) break;
+    data.push(...res.data);
+    hasNext = res.meta?.hasNext;
+  }
+  return { ...first, data };
+});
+
 export const fetchNewsCatalog = cache(async () =>
   serverApiGet<ApiEnvelope<NewsDetailData[]>>("/api/v1/news?limit=50", {
     revalidate: 60,
@@ -68,7 +90,7 @@ export const fetchHomeCatalog = cache(
     const [guidesRes, toolsRes, skillsRes, newsRes] = await Promise.all([
       fetchGuidesCatalog(),
       fetchToolsCatalog(),
-      fetchSkillsCatalog(),
+      fetchAllSkillsCatalog(),
       fetchNewsCatalog(),
     ]);
 
