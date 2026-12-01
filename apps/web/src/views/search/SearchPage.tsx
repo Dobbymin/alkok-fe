@@ -7,6 +7,7 @@ import { useState, type FormEvent } from "react";
 import { ContentCard, ContentCardSkeleton } from "@/entities/content";
 import { POPULAR_SEARCH_CHIPS, WORK_DOMAINS } from "@/entities/taxonomy";
 import { useUnifiedSearch } from "@/features/quick-search";
+import { trackEvent } from "@/shared/lib/analytics";
 import { selectIsAuthenticated, useAuthStore } from "@alkok/core";
 import type { ContentType } from "@alkok/core";
 import {
@@ -53,6 +54,7 @@ export default function SearchPage() {
     e.preventDefault();
     const trimmed = inputQ.trim();
     if (!trimmed) return;
+    trackEvent("search", { search_term: trimmed, source: "search_page" });
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);
   };
 

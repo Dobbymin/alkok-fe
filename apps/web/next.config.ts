@@ -13,11 +13,25 @@ const ISR_PAGES = [
   "/tools",
 ];
 
+const indexNowKey = process.env.NEXT_PUBLIC_INDEXNOW_KEY?.trim() ?? "";
+const isValidIndexNowKey = /^[a-zA-Z0-9-]+$/.test(indexNowKey);
+
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../.."),
   transpilePackages: ["@alkok/ui", "@alkok/core"],
   poweredByHeader: false,
+  async rewrites() {
+    if (!isValidIndexNowKey) {
+      return [];
+    }
+    return [
+      {
+        source: `/${indexNowKey}.txt`,
+        destination: "/api/indexnow-key",
+      },
+    ];
+  },
   async headers() {
     return [
       ...ISR_PAGES.map((source) => ({
