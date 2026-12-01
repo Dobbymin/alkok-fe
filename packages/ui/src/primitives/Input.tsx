@@ -58,6 +58,7 @@ export const Input = ({
         fieldStateClassName,
         inputSize === "sm" ? "h-8 text-base sm:text-xs" : ["h-10", fieldTextClassName],
         className,
+        wrapperClassName,
       )}
       {...props}
     />

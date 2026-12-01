@@ -10,6 +10,7 @@ import {
   DataTable,
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -212,6 +213,9 @@ export const AdminReportsManager = () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>제보 상태 처리</DialogTitle>
+            <DialogDescription>
+              처리 상태를 선택하고 메모를 남겨 주세요.
+            </DialogDescription>
           </DialogHeader>
           <form
             noValidate
