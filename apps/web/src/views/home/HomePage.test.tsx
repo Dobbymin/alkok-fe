@@ -388,7 +388,7 @@ describe("HomePage", () => {
       "true",
     );
     expect(
-      screen.getByText("jobstack (한국 취업·이직 통합 코칭 플러그인)"),
+      screen.getByText("한국 취업·이직 통합 코칭 플러그인"),
     ).toBeInTheDocument();
   });
 });

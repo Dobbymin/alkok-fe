@@ -231,6 +231,7 @@ export default function SkillsListPage({
                   status={skill.verificationStatus}
                   verifiedAt={skill.verifiedAt}
                   sourceType={skill.sourceType}
+                  showDate={false}
                 />
               }
               bookmarkSlot={
