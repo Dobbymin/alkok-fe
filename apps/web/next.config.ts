@@ -9,7 +9,6 @@ const ISR_PAGES = [
   "/guides",
   "/news",
   "/search",
-  "/settings",
   "/skills",
   "/tools",
 ];
