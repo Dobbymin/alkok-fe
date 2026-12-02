@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@alkok/ui";
-import type { SkillPromptSpec } from "@/entities/skill-prompt";
+import { isChatPromptSpec, type SkillPromptSpec } from "@/entities/skill-prompt";
 import { useSkillPromptGenerator } from "../model/useSkillPromptGenerator";
 
 const STATIC_EXAMPLES_LINK = (
@@ -167,7 +167,10 @@ export const SkillPromptGenerator = ({
         ) : null}
 
         {state.status === "success" ? (
-          <CopyableCodeBlock title="맞춤 프롬프트" code={state.prompt} />
+          <CopyableCodeBlock
+            title={isChatPromptSpec(spec) ? "채팅 AI에 붙여 넣을 프롬프트" : "맞춤 프롬프트"}
+            code={state.prompt}
+          />
         ) : null}
 
         {state.status === "rejected" ? (
