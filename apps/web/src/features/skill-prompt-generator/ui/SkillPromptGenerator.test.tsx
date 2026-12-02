@@ -100,7 +100,38 @@ describe("SkillPromptGenerator", () => {
     });
     expect(await screen.findByText("완성 프롬프트")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "맞춤 프롬프트 복사" }),
+      screen.getByRole("button", { name: "채팅 AI에 붙여 넣을 프롬프트 복사" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the invocation result title for specs with an agent field", async () => {
+    const stream = mockStream();
+    const agentSpec: SkillPromptSpec = {
+      ...spec,
+      fields: [
+        ...spec.fields,
+        {
+          key: "agent",
+          label: "에이전트",
+          type: "select",
+          required: true,
+          default: "Claude Code",
+          options: ["Claude Code"],
+        },
+      ],
+    };
+    render(<SkillPromptGenerator spec={agentSpec} />);
+
+    submit();
+    await stream.send("complete", {
+      prompt: "호출 프롬프트",
+      cached: false,
+      model: "m",
+      latencyMs: 1,
+    });
+
+    expect(
+      await screen.findByRole("button", { name: "맞춤 프롬프트 복사" }),
     ).toBeInTheDocument();
   });
 

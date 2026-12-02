@@ -15,7 +15,7 @@ import {
   SkillMdPreview,
   SkillSpecCard,
 } from "@/entities/skill";
-import type { SkillPromptSpec } from "@/entities/skill-prompt";
+import { isChatPromptSpec, type SkillPromptSpec } from "@/entities/skill-prompt";
 import { DIFFICULTY_LABELS } from "@/entities/taxonomy";
 import { HelpfulButton } from "@/features/content-helpful";
 import { ReportModal } from "@/features/content-report";
@@ -90,6 +90,9 @@ export default function SkillDetailPage({
   const examplePrompts = skill.examplePrompts ?? [];
   const expectedOutputs = skill.expectedOutputs ?? [];
   const postRunChecklist = skill.postRunChecklist ?? [];
+  const hasInstallSection = Boolean(skill.installPrompt) || installGuides.length > 0;
+  const isChatPrompt = promptSpec ? isChatPromptSpec(promptSpec) : false;
+  const generatorLabel = isChatPrompt ? "채팅 AI용 프롬프트 만들기" : "맞춤 프롬프트 만들기";
   const tips = skill.tips ?? [];
   const faq = skill.faq ?? [];
   const fileStructure = skill.fileStructure ?? [];
@@ -129,7 +132,7 @@ export default function SkillDetailPage({
     tocHeadings = baseHeadings.toSpliced(
       examplesIndex < 0 ? baseHeadings.length : examplesIndex + 1,
       0,
-      { id: "prompt-generator", text: "맞춤 프롬프트 만들기", level: 2 },
+      { id: "prompt-generator", text: generatorLabel, level: 2 },
     );
   }
 
@@ -198,9 +201,7 @@ export default function SkillDetailPage({
             ) : null}
             {promptSpec ? (
               <Button className="self-start" asChild>
-                <a href="#prompt-generator">
-                  맞춤 프롬프트 만들기
-                </a>
+                <a href="#prompt-generator">{generatorLabel}</a>
               </Button>
             ) : null}
           </CardContent>
@@ -365,9 +366,23 @@ export default function SkillDetailPage({
             {promptSpec ? (
               <section
                 id="prompt-generator"
-                aria-label="맞춤 프롬프트 만들기"
-                className="scroll-mt-20"
+                aria-label={generatorLabel}
+                className="scroll-mt-20 flex flex-col gap-3"
               >
+                {isChatPrompt ? (
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    ChatGPT, Claude, Gemini 대화창에 붙여 넣어 쓰는 프롬프트를 만들어요.
+                    {hasInstallSection ? (
+                      <>
+                        {" "}에이전트에서 스킬로 쓰려면{" "}
+                        <a href="#install" className="font-medium text-primary underline underline-offset-4">
+                          설치 방법
+                        </a>
+                        을 확인하세요.
+                      </>
+                    ) : null}
+                  </p>
+                ) : null}
                 {/* 스킬이 바뀌면 다시 마운트해 입력값을 초기화하고 진행 중인 SSE를 끊는다 */}
                 <SkillPromptGenerator
                   key={`${promptSpec.skillId}:${promptSpec.version}`}

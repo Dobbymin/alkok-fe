@@ -134,6 +134,41 @@ describe("SkillDetailPage", () => {
     ).not.toBeNull();
   });
 
+  it("uses chat AI copy and links agent users to install for specs without an agent field", () => {
+    const { container } = renderPage({ promptSpec: MOCK_SPEC });
+
+    // Hero CTA + 모바일·데스크톱 TOC
+    expect(screen.getAllByText("채팅 AI용 프롬프트 만들기")).toHaveLength(3);
+    expect(screen.queryByText("맞춤 프롬프트 만들기")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("region", { name: "채팅 AI용 프롬프트 만들기" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/ChatGPT, Claude, Gemini 대화창에 붙여 넣어/),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector('#prompt-generator a[href="#install"]'),
+    ).not.toBeNull();
+  });
+
+  it("keeps the invocation copy for specs with an agent field", () => {
+    const { container } = renderPage({
+      promptSpec: {
+        ...MOCK_SPEC,
+        fields: [
+          { key: "agent", label: "에이전트", type: "select", required: true, options: ["Claude Code"] },
+        ],
+      },
+    });
+
+    expect(screen.getAllByText("맞춤 프롬프트 만들기")).toHaveLength(3);
+    expect(
+      screen.getByRole("region", { name: "맞춤 프롬프트 만들기" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/ChatGPT, Claude, Gemini/)).not.toBeInTheDocument();
+    expect(container.querySelector('#prompt-generator a[href="#install"]')).toBeNull();
+  });
+
   it("aborts the stream and resets inputs when the skill changes", async () => {
     // 응답이 끝나지 않는 요청
     const fetchMock = vi.fn(() => new Promise<Response>(() => {}));
