@@ -109,6 +109,12 @@ export default function SkillsListPage({
               key={d.slug}
               href={d.slug ? `/skills/category/${d.slug}` : "/skills"}
               aria-current={isActive ? "page" : undefined}
+              // 활성 칩이 가로 스크롤 밖에 있으면 현재 분류가 안 보이므로 첫 렌더에 보이게 한다.
+              ref={
+                isActive
+                  ? (el) => el?.scrollIntoView({ block: "nearest", inline: "center" })
+                  : undefined
+              }
               className={cn(
                 "flex h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors",
                 isActive
