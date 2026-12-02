@@ -45,6 +45,7 @@ describe("GET /llms.txt", () => {
     expect(body).toContain("[MCP 실무 가이드]");
     expect(body).toContain("/guides/mcp-guide): 실무 요약 테스트");
     expect(body).toContain("[ChatGPT]");
+    expect(body).toContain("/skills/category/career): 취업·이직 업무용");
   });
 
   it("handles empty catalog gracefully", async () => {

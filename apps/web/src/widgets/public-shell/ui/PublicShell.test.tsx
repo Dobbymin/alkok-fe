@@ -1,6 +1,6 @@
 import { TooltipProvider } from "@alkok/ui";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resetQuickSearchStore } from "@/features/quick-search";
@@ -123,6 +123,26 @@ describe("PublicShell, DesktopSidebar & MobileBottomTabs", () => {
     expect(collapsedAccountLink.className).toContain("h-9");
     expect(collapsedAccountLink.className).toContain("w-9");
     expect(collapsedAccountLink.className).not.toContain("bg-primary");
+  });
+
+  it("스킬 경로에서는 업무별 탐색 대신 스킬 업무 분류를 렌더하고 활성 도메인을 표시한다", () => {
+    renderShell("/skills/category/career");
+
+    const nav = screen.getByRole("navigation", { name: "스킬 업무 분류" });
+    expect(within(nav).getAllByRole("link")).toHaveLength(8);
+    expect(within(nav).getByRole("link", { name: "전체" })).toHaveAttribute("href", "/skills");
+    const career = within(nav).getByRole("link", { name: "취업·이직" });
+    expect(career).toHaveAttribute("href", "/skills/category/career");
+    expect(career).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getByRole("link", { name: "전체" })).not.toHaveAttribute("aria-current");
+    expect(screen.queryByText("업무별 탐색")).not.toBeInTheDocument();
+  });
+
+  it("스킬 외 경로는 기존 업무별 탐색을 유지한다", () => {
+    renderShell("/guides");
+
+    expect(screen.getByText("업무별 탐색")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "스킬 업무 분류" })).not.toBeInTheDocument();
   });
 
   it("applies pb-20 md:pb-8 safe bottom padding on main and Korean aria-labels on icon buttons", () => {

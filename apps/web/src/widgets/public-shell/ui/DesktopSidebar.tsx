@@ -216,6 +216,49 @@ function SidebarDomainSection({
   );
 }
 
+function SidebarSkillDomainSection({ pathname }: { pathname: string }) {
+  const items = [
+    { href: "/skills", name: "전체", isActive: pathname === "/skills" },
+    ...WORK_DOMAINS.map((d) => ({
+      href: `/skills/category/${d.slug}`,
+      name: d.name,
+      isActive: pathname === `/skills/category/${d.slug}`,
+    })),
+  ];
+
+  return (
+    <nav className="mt-6" aria-label="스킬 업무 분류">
+      <p className="whitespace-nowrap px-3 pb-2 text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
+        스킬 업무 분류
+      </p>
+      <div className="flex flex-col gap-0.5">
+        {items.map(({ href, name, isActive }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={isActive ? "page" : undefined}
+            className={cn(
+              "flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              isActive
+                ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
+                : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+            )}
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "h-3.5 w-1 shrink-0 rounded-full",
+                isActive ? "bg-primary" : "bg-transparent",
+              )}
+            />
+            <span className="truncate">{name}</span>
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 function SidebarDomainSectionSkeleton() {
   return (
     <div className="mt-6" aria-hidden="true">
@@ -434,9 +477,13 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
         </div>
 
         {!collapsed ? (
-          <Suspense fallback={<SidebarDomainSectionSkeleton />}>
-            <SidebarDomainSection pathname={pathname} counts={counts} />
-          </Suspense>
+          pathname.startsWith("/skills") ? (
+            <SidebarSkillDomainSection pathname={pathname} />
+          ) : (
+            <Suspense fallback={<SidebarDomainSectionSkeleton />}>
+              <SidebarDomainSection pathname={pathname} counts={counts} />
+            </Suspense>
+          )
         ) : null}
 
         {collapsed ? (

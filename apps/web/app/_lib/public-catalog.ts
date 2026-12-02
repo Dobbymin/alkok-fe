@@ -33,6 +33,13 @@ export const fetchSkillsCatalog = cache(async () =>
   ),
 );
 
+export const fetchSkillsCatalogByDomain = cache(async (domain: string) =>
+  serverApiGet<ApiEnvelope<SkillDetailData[]>>(
+    `/api/v1/skills?limit=50&sort=recommended&workDomain=${domain}`,
+    { revalidate: 60 },
+  ),
+);
+
 // shortcut: 20페이지(1,000건) 상한, 그 이상이면 서버 필터·집계 API로 전환.
 const MAX_SKILL_PAGES = 20;
 

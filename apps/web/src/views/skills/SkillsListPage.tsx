@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   SKILL_KIND_LABELS,
@@ -9,6 +10,7 @@ import {
 } from "@/entities/skill";
 import { DIFFICULTY_LABELS, WORK_DOMAINS } from "@/entities/taxonomy";
 import { BookmarkAction } from "@/features/vault-save";
+import { cn } from "@alkok/core";
 import type { DifficultyLevel, SkillDetailData, SkillKind } from "@alkok/core";
 import {
   Button,
@@ -46,15 +48,17 @@ const SORT_LABELS = {
 
 export interface SkillsListPageProps {
   initialSkills?: SkillDetailData[];
+  workDomain?: string;
 }
 
 export default function SkillsListPage({
   initialSkills = [],
+  workDomain = "",
 }: SkillsListPageProps) {
+  const domainName = WORK_DOMAINS.find((d) => d.slug === workDomain)?.name;
   const [skillKind, setSkillKind] = useState<SkillKind | "ALL">("ALL");
   const [agent, setAgent] = useState("ALL");
   const [difficulty, setDifficulty] = useState<DifficultyLevel | "ALL">("ALL");
-  const [workDomain, setWorkDomain] = useState("ALL");
   const [validOnly, setValidOnly] = useState(true);
   const [sort, setSort] = useState<"recommended" | "latest" | "helpful">(
     "recommended",
@@ -64,7 +68,6 @@ export default function SkillsListPage({
     skillKind === "ALL" &&
     agent === "ALL" &&
     difficulty === "ALL" &&
-    workDomain === "ALL" &&
     validOnly &&
     sort === "recommended";
 
@@ -72,7 +75,7 @@ export default function SkillsListPage({
     skillKind: skillKind === "ALL" ? "" : skillKind,
     agent: agent === "ALL" ? "" : agent,
     difficulty: difficulty === "ALL" ? "" : difficulty,
-    workDomain: workDomain === "ALL" ? "" : workDomain,
+    workDomain,
     validOnly,
     sort,
   });
@@ -86,12 +89,38 @@ export default function SkillsListPage({
     <div className="flex flex-col gap-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight">
-          플러그인 · 스킬 · MCP 디렉터리
+          {domainName ? `${domainName} 스킬` : "플러그인 · 스킬 · MCP 디렉터리"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          에이전트에 바로 연결해 쓰는 스킬·플러그인·MCP의 설치 방법, 예시 요청, 비개발자 웹 AI 대안을 확인하세요.
+          {domainName
+            ? `${domainName} 업무에 바로 쓰는 스킬·플러그인·MCP의 설치 방법과 예시 요청을 확인하세요.`
+            : "에이전트에 바로 연결해 쓰는 스킬·플러그인·MCP의 설치 방법, 예시 요청, 비개발자 웹 AI 대안을 확인하세요."}
         </p>
       </div>
+
+      <nav
+        aria-label="스킬 업무 분류"
+        className="-mt-2 flex gap-2 overflow-x-auto scrollbar-hidden md:hidden"
+      >
+        {[{ slug: "", name: "전체" }, ...WORK_DOMAINS].map((d) => {
+          const isActive = d.slug === workDomain;
+          return (
+            <Link
+              key={d.slug}
+              href={d.slug ? `/skills/category/${d.slug}` : "/skills"}
+              aria-current={isActive ? "page" : undefined}
+              className={cn(
+                "flex h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors",
+                isActive
+                  ? "border-transparent bg-primary text-primary-foreground"
+                  : "bg-card text-muted-foreground hover:bg-secondary hover:text-foreground",
+              )}
+            >
+              {d.name}
+            </Link>
+          );
+        })}
+      </nav>
 
       <Tabs
         value={skillKind}
@@ -164,22 +193,6 @@ export default function SkillsListPage({
           </SelectContent>
         </Select>
 
-        <Select value={workDomain} onValueChange={setWorkDomain}>
-          <SelectTrigger className="h-11 w-full sm:h-9 sm:w-40" aria-label="업무 도메인 필터">
-            <SelectValue placeholder="업무 도메인">
-              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무 도메인"}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="ALL">전체 업무 도메인</SelectItem>
-            {WORK_DOMAINS.map((d) => (
-              <SelectItem key={d.slug} value={d.slug}>
-                {d.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
         <Label className="flex min-h-11 cursor-pointer items-center gap-2 font-normal sm:min-h-9">
           <Checkbox
             checked={validOnly}
@@ -197,7 +210,6 @@ export default function SkillsListPage({
               setSkillKind("ALL");
               setAgent("ALL");
               setDifficulty("ALL");
-              setWorkDomain("ALL");
               setValidOnly(true);
               setSort("recommended");
             }}
