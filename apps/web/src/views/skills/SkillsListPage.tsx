@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { VerificationBadge } from "@/entities/content";
 import {
   SKILL_KIND_LABELS,
+  AgentLogoIcon,
   SkillSpecCard,
   useSkillsList,
 } from "@/entities/skill";
@@ -29,11 +29,13 @@ import {
 } from "@alkok/ui";
 
 const COMPATIBLE_AGENT_OPTIONS = [
-  "Claude Code",
-  "Claude.ai",
-  "Codex",
   "Cursor",
+  "Codex",
   "Antigravity",
+  "Claude.ai",
+  "Windsurf",
+  "GitHub Copilot",
+  "Gemini CLI",
 ] as const;
 
 const SORT_LABELS = {
@@ -134,7 +136,10 @@ export default function SkillsListPage({
             <SelectItem value="ALL">전체 에이전트</SelectItem>
             {COMPATIBLE_AGENT_OPTIONS.map((opt) => (
               <SelectItem key={opt} value={opt}>
-                {opt}
+                <span className="flex items-center gap-2">
+                  <AgentLogoIcon name={opt} />
+                  {opt}
+                </span>
               </SelectItem>
             ))}
           </SelectContent>
@@ -228,16 +233,9 @@ export default function SkillsListPage({
             <SkillSpecCard
               key={skill.id}
               skill={skill}
-              verificationSlot={
-                <VerificationBadge
-                  status={skill.verificationStatus}
-                  verifiedAt={skill.verifiedAt}
-                  sourceType={skill.sourceType}
-                  showDate={false}
-                />
-              }
               bookmarkSlot={
                 <BookmarkAction
+                  iconOnly
                   contentId={skill.id}
                   title={skill.title}
                   contentType={skill.type}

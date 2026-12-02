@@ -56,11 +56,10 @@ describe("formatSkillCardTitle", () => {
 });
 
 describe("SkillSpecCard", () => {
-  it("renders Korean title without license badge or verified date text, and places verification in footer", () => {
+  it("renders title link, slug/kind/difficulty line, and bookmark slot without footer", () => {
     render(
       <SkillSpecCard
         skill={mockSkill}
-        verificationSlot={<span>유효</span>}
         bookmarkSlot={<button type="button">북마크</button>}
       />,
     );
@@ -69,18 +68,51 @@ describe("SkillSpecCard", () => {
       name: "한국 취업·이직 통합 코칭 플러그인",
     });
     expect(titleLink).toHaveAttribute("href", "/skills/plugin-jobstack");
-    expect(screen.queryByText(/jobstack/i)).not.toBeInTheDocument();
-
-    expect(screen.getByText("플러그인")).toBeInTheDocument();
-    expect(screen.getByText("실무")).toBeInTheDocument();
-    expect(screen.queryByText("MIT")).not.toBeInTheDocument();
-    expect(screen.queryByText(/확인일/)).not.toBeInTheDocument();
-
-    const author = screen.getByText("thesun4sky");
-    const footer = author.parentElement;
-    expect(footer).not.toBeNull();
-    expect(footer).toHaveTextContent("유효");
-    expect(footer).not.toHaveTextContent("북마크");
+    expect(screen.getByText("jobstack")).toBeInTheDocument();
+    expect(screen.getByText(/플러그인 · 실무/)).toBeInTheDocument();
+    expect(screen.queryByText("thesun4sky")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "북마크" })).toBeInTheDocument();
+  });
+
+  it("shows first expected output, hides block when empty", () => {
+    const { rerender } = render(
+      <SkillSpecCard
+        skill={{
+          ...mockSkill,
+          expectedOutputs: [{ order: "1", title: "이력서 초안", description: "" }],
+        }}
+      />,
+    );
+    expect(screen.getByText("얻는 결과")).toBeInTheDocument();
+    expect(screen.getByText("이력서 초안")).toBeInTheDocument();
+
+    rerender(<SkillSpecCard skill={mockSkill} />);
+    expect(screen.queryByText("얻는 결과")).not.toBeInTheDocument();
+  });
+
+  it("dedupes logos, merges names, caps at 4 with +N, and keeps unmapped as text badge", () => {
+    render(
+      <SkillSpecCard
+        skill={{
+          ...mockSkill,
+          compatibleAgents: [
+            "Claude Code",
+            "claude.ai",
+            "Codex",
+            "Cursor",
+            "Antigravity",
+            "Windsurf",
+            "Unknown Agent",
+          ],
+        }}
+      />,
+    );
+    expect(screen.getAllByRole("img")).toHaveLength(4);
+    expect(screen.getByAltText("Claude Code, claude.ai")).toHaveAttribute(
+      "src",
+      "/agents/claude.svg",
+    );
+    expect(screen.getByText("+1")).toBeInTheDocument();
+    expect(screen.getByText("Unknown Agent")).toBeInTheDocument();
   });
 });

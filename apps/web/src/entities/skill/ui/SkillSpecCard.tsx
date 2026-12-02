@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { DifficultyLevel, SkillDetailData, SkillKind } from "@alkok/core";
-import { Badge, Card, CardContent, CardHeader } from "@alkok/ui";
+import { Card, CardContent, CardHeader } from "@alkok/ui";
+import { AgentLogoStack } from "./AgentLogoStack";
 
 export const SKILL_KIND_LABELS: Record<SkillKind, string> = {
   SKILL: "에이전트 스킬",
@@ -25,29 +26,27 @@ export const formatSkillCardTitle = (title: string): string => {
 
 export interface SkillSpecCardProps {
   skill: SkillDetailData;
-  verificationSlot?: ReactNode;
   bookmarkSlot?: ReactNode;
 }
 
-export const SkillSpecCard = ({
-  skill,
-  verificationSlot,
-  bookmarkSlot,
-}: SkillSpecCardProps) => {
+export const SkillSpecCard = ({ skill, bookmarkSlot }: SkillSpecCardProps) => {
   const agents = skill.compatibleAgents ?? [];
-  const visibleAgents = agents.slice(0, 3);
-  const extraCount = Math.max(0, agents.length - visibleAgents.length);
+  const result = skill.expectedOutputs?.[0]?.title;
 
   return (
     <Card
       variant="outline"
-      className="group flex h-full flex-col justify-between transition-colors duration-150 ease-out hover:border-primary/40 hover:bg-card"
+      className="group flex h-full flex-col transition-colors duration-150 ease-out hover:border-primary/40 hover:bg-card"
     >
-      <CardHeader className="gap-2 pb-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <Badge variant="secondary">{SKILL_KIND_LABELS[skill.skillKind]}</Badge>
-            <Badge variant="outline">{SKILL_DIFFICULTY_LABELS[skill.difficulty]}</Badge>
+      <CardHeader className="gap-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex min-w-0 flex-col gap-1.5">
+            {agents.length > 0 ? <AgentLogoStack agents={agents} /> : null}
+            <p className="truncate text-[11px] text-muted-foreground">
+              <span className="font-mono">{skill.skillSlug}</span>
+              {" · "}
+              {SKILL_KIND_LABELS[skill.skillKind]} · {SKILL_DIFFICULTY_LABELS[skill.difficulty]}
+            </p>
           </div>
           {bookmarkSlot ? (
             <div className="flex shrink-0 items-center">{bookmarkSlot}</div>
@@ -64,25 +63,16 @@ export const SkillSpecCard = ({
         <p className="break-keep line-clamp-2 text-xs leading-[1.55] text-muted-foreground">
           {skill.summary}
         </p>
-
-        {visibleAgents.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-1 pt-1">
-            {visibleAgents.map((agent) => (
-              <Badge key={agent} variant="outline" className="text-[11px]">
-                {agent}
-              </Badge>
-            ))}
-            {extraCount > 0 ? (
-              <span className="text-[11px] text-muted-foreground">+{extraCount}</span>
-            ) : null}
-          </div>
-        ) : null}
       </CardHeader>
 
-      <CardContent className="flex items-center justify-between gap-2 border-t border-separator pt-3 text-xs text-muted-foreground">
-        <span className="truncate">{skill.authorName}</span>
-        {verificationSlot ? <div className="shrink-0">{verificationSlot}</div> : null}
-      </CardContent>
+      {result ? (
+        <CardContent className="mt-auto border-t border-separator pt-3">
+          <p className="text-[11px] text-muted-foreground">얻는 결과</p>
+          <p className="break-keep line-clamp-2 text-xs font-medium leading-[1.5] text-foreground">
+            {result}
+          </p>
+        </CardContent>
+      ) : null}
     </Card>
   );
 };

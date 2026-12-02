@@ -775,14 +775,6 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
               <SkillSpecCard
                 key={skill.id}
                 skill={skill}
-                verificationSlot={
-                  <VerificationBadge
-                    status={skill.verificationStatus}
-                    verifiedAt={skill.verifiedAt}
-                    sourceType={skill.sourceType}
-                    showDate={false}
-                  />
-                }
                 bookmarkSlot={
                   <BookmarkAction
                     iconOnly
