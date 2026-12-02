@@ -52,4 +52,27 @@ describe("SkillsListPage", () => {
       expect(screen.queryByRole("button", { name: "더 보기" })).not.toBeInTheDocument(),
     );
   });
+
+  it("workDomain prop 을 API 로 고정 전달하고 도메인 제목·칩 활성 상태를 표시한다", async () => {
+    const list = vi.spyOn(skillApi, "list").mockResolvedValue({
+      data: [makeSkill(1)],
+      meta: { page: 1, limit: 50, total: 1, totalPages: 1, hasNext: false },
+    });
+
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <TooltipProvider>
+          <SkillsListPage workDomain="career" />
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    expect(screen.getByRole("heading", { name: "취업·이직 스킬" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "취업·이직" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "전체" })).toHaveAttribute("href", "/skills");
+    expect(screen.queryByLabelText("업무 도메인 필터")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(list).toHaveBeenCalledWith(expect.objectContaining({ workDomain: "career" })),
+    );
+  });
 });

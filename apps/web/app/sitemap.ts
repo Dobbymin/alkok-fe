@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { serverApiGet } from "@alkok/core/server";
+import { WORK_DOMAINS } from "@/entities/taxonomy";
 import { env } from "@alkok/core";
 import type { ApiEnvelope, ContentSummary } from "@alkok/core";
 
@@ -17,6 +18,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/guides`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/tools`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${siteUrl}/skills`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    ...WORK_DOMAINS.map((d) => ({
+      url: `${siteUrl}/skills/category/${d.slug}`,
+      lastModified: now,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
+    })),
     { url: `${siteUrl}/news`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
   ];
 

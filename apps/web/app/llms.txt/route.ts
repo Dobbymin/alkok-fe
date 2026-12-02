@@ -1,3 +1,4 @@
+import { WORK_DOMAINS } from "@/entities/taxonomy";
 import { getSiteUrl, type ContentSummary } from "@alkok/core";
 import { fetchSyndicationCatalog } from "../_lib/public-syndication";
 
@@ -34,6 +35,9 @@ export async function GET() {
     `- [AI 도구·모델 카탈로그](${siteUrl}/tools): 무료 한도·한국어 지원·요금제 기준 도구 상세`,
     `- [AI 도구 비교표](${siteUrl}/tools/compare): 주요 AI 도구·모델 나란히 비교`,
     `- [AI 플러그인·스킬](${siteUrl}/skills): 에이전트 스킬·플러그인·MCP 설치 및 실행 가이드`,
+    ...WORK_DOMAINS.map(
+      (d) => `- [${d.name} 스킬](${siteUrl}/skills/category/${d.slug}): ${d.name} 업무용 스킬·플러그인·MCP 모음`,
+    ),
     `- [최신 AI 소식](${siteUrl}/news): 실무 영향 중심 AI 뉴스 요약 및 원문 출처`,
     "",
     "## 데이터 및 인용 정책",
