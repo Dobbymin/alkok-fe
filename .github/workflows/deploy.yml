@@ -135,10 +135,28 @@ jobs:
               fi
               exit 1
             fi
+
+            if grep -q "^\${ENV_VAR}=" .env 2>/dev/null; then
+              sed -i "s/^\${ENV_VAR}=.*/\${ENV_VAR}=${NEW_TAG}/" .env
+            else
+              echo "\${ENV_VAR}=${NEW_TAG}" >> .env
+            fi
+
+            # Keep only the new and previously running tags locally; GHCR is untouched.
+            local IMAGE_REPO="ghcr.io/dobbymin/\${SERVICE}"
+            local TAG
+            for TAG in \$(docker images "\$IMAGE_REPO" --format '{{.Tag}}' || true); do
+              if [ "\$TAG" != "${NEW_TAG}" ] && [ "\$TAG" != "\$PREV_TAG" ]; then
+                docker rmi "\${IMAGE_REPO}:\${TAG}" || true
+              fi
+            done
           }
 
           deploy_service "alkok-fe-web" "FE_WEB_IMAGE_TAG" "http://127.0.0.1:18101/"
           deploy_service "alkok-fe-admin" "FE_ADMIN_IMAGE_TAG" "http://127.0.0.1:18103/login"
+
+          docker image prune -f || true
+          docker builder prune -f || true
 
           if [ -n "${DISCORD_WEBHOOK_URL}" ]; then
             curl -fsS -H "Content-Type: application/json" \
