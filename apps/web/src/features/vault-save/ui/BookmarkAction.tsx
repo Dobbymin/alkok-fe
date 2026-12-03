@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Bookmark, Check, Folder, Trash2 } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Bookmark, Check, Folder, Trash2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import {
   useCreateBookmarkMutation,
   useDeleteVaultItemMutation,
@@ -12,15 +12,15 @@ import {
   useUpdateVaultItemMutation,
   useVaultFoldersQuery,
   type VaultItem,
-} from "@/entities/vault";
-import { trackEvent } from "@/shared/lib/analytics";
+} from '@/entities/vault';
+import { trackEvent } from '@/shared/lib/analytics';
 import {
   cn,
   parseCommaSeparated,
   selectIsAuthenticated,
   useAuthStore,
   type ContentType,
-} from "@alkok/core";
+} from '@alkok/core';
 import {
   Button,
   FieldGroup,
@@ -40,13 +40,10 @@ import {
   SheetTitle,
   Textarea,
   toast,
-} from "@alkok/ui";
-import {
-  bookmarkMetaSchema,
-  type BookmarkMetaFormValues,
-} from "../model/vault-save.schema";
+} from '@alkok/ui';
+import { bookmarkMetaSchema, type BookmarkMetaFormValues } from '../model/vault-save.schema';
 
-const UNCLASSIFIED_FOLDER_VALUE = "__UNCLASSIFIED__";
+const UNCLASSIFIED_FOLDER_VALUE = '__UNCLASSIFIED__';
 
 export interface BookmarkActionProps {
   contentId: string;
@@ -55,15 +52,15 @@ export interface BookmarkActionProps {
   slug?: string;
   summary?: string;
   initialSavedItem?: VaultItem | null;
-  size?: "sm" | "default";
+  size?: 'sm' | 'default';
   iconOnly?: boolean;
   className?: string;
 }
 
 const isMobileViewport = () =>
-  typeof window !== "undefined" &&
-  typeof window.matchMedia === "function" &&
-  window.matchMedia("(max-width: 767px)").matches;
+  typeof window !== 'undefined' &&
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(max-width: 767px)').matches;
 
 export const BookmarkAction = ({
   contentId,
@@ -72,16 +69,14 @@ export const BookmarkAction = ({
   slug,
   summary,
   initialSavedItem = null,
-  size = "sm",
+  size = 'sm',
   iconOnly = false,
   className,
 }: BookmarkActionProps) => {
   const router = useRouter();
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
 
-  const localSaved = useLocalVaultStore((s) =>
-    s.items.some((i) => i.contentId === contentId),
-  );
+  const localSaved = useLocalVaultStore((s) => s.items.some((i) => i.contentId === contentId));
   const toggleLocalItem = useLocalVaultStore((s) => s.toggleItem);
 
   useEffect(() => {
@@ -105,12 +100,12 @@ export const BookmarkAction = ({
     formState: { errors },
   } = useForm<BookmarkMetaFormValues>({
     resolver: zodResolver(bookmarkMetaSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      folderId: initialSavedItem?.folderId ?? "",
-      memo: initialSavedItem?.memo ?? "",
-      tagsText: initialSavedItem?.tags.map((t) => t.name).join(", ") ?? "",
+      folderId: initialSavedItem?.folderId ?? '',
+      memo: initialSavedItem?.memo ?? '',
+      tagsText: initialSavedItem?.tags.map((t) => t.name).join(', ') ?? '',
     },
   });
 
@@ -121,25 +116,25 @@ export const BookmarkAction = ({
     if (!isAuthenticated) {
       const added = toggleLocalItem({
         contentId,
-        title: title ?? "저장한 자료",
+        title: title ?? '저장한 자료',
         contentType,
         slug,
         summary,
       });
-      trackEvent("vault_save", {
-        content_type: contentType ?? "UNKNOWN",
+      trackEvent('vault_save', {
+        content_type: contentType ?? 'UNKNOWN',
         content_id: contentId,
-        action: added ? "save" : "remove",
+        action: added ? 'save' : 'remove',
       });
       if (added) {
-        toast.success("브라우저 보관함에 콕 저장했어요.", {
+        toast.success('브라우저 보관함에 콕 저장했어요.', {
           action: {
-            label: "보관함 보기",
-            onClick: () => router.push("/vault"),
+            label: '보관함 보기',
+            onClick: () => router.push('/vault'),
           },
         });
       } else {
-        toast.success("브라우저 보관함에서 제거했어요.");
+        toast.success('브라우저 보관함에서 제거했어요.');
       }
       return;
     }
@@ -155,22 +150,20 @@ export const BookmarkAction = ({
       const res = await createBookmark.mutateAsync({ contentId });
       const created = res.data;
       setSavedItem(created);
-      trackEvent("vault_save", {
-        content_type: contentType ?? "UNKNOWN",
+      trackEvent('vault_save', {
+        content_type: contentType ?? 'UNKNOWN',
         content_id: contentId,
-        action: "save",
+        action: 'save',
       });
       reset({
-        folderId: created.folderId ?? "",
-        memo: created.memo ?? "",
-        tagsText: created.tags.map((t) => t.name).join(", "),
+        folderId: created.folderId ?? '',
+        memo: created.memo ?? '',
+        tagsText: created.tags.map((t) => t.name).join(', '),
       });
       setEditorOpen(true);
-      toast.success("내 보관함에 저장했어요.");
+      toast.success('내 보관함에 저장했어요.');
     } catch (err) {
-      toast.error(
-        err instanceof Error ? err.message : "보관함 저장에 실패했어요.",
-      );
+      toast.error(err instanceof Error ? err.message : '보관함 저장에 실패했어요.');
     }
   };
 
@@ -188,9 +181,9 @@ export const BookmarkAction = ({
       });
       setSavedItem(res.data);
       setEditorOpen(false);
-      toast.success("보관함 정보를 업데이트했어요.");
+      toast.success('보관함 정보를 업데이트했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "저장에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '저장에 실패했어요.');
     }
   };
 
@@ -199,35 +192,27 @@ export const BookmarkAction = ({
     try {
       await deleteItem.mutateAsync(savedItem.id);
       setSavedItem(null);
-      trackEvent("vault_save", {
-        content_type: contentType ?? "UNKNOWN",
+      trackEvent('vault_save', {
+        content_type: contentType ?? 'UNKNOWN',
         content_id: contentId,
-        action: "remove",
+        action: 'remove',
       });
-      reset({ folderId: "", memo: "", tagsText: "" });
+      reset({ folderId: '', memo: '', tagsText: '' });
       setEditorOpen(false);
-      toast.success("보관함에서 제거했어요.");
+      toast.success('보관함에서 제거했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "삭제에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '삭제에 실패했어요.');
     }
   };
 
   const formBody = (
-    <form
-      noValidate
-      onSubmit={handleSubmit(handleSaveMeta)}
-      className="flex flex-col gap-4"
-    >
+    <form noValidate onSubmit={handleSubmit(handleSaveMeta)} className="flex flex-col gap-4">
       {/* Sheet already has its own title. */}
       {!useSheet ? (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-sm font-semibold text-foreground">
-            보관함 빠른 정리
-          </span>
+          <span className="text-sm font-semibold text-foreground">보관함 빠른 정리</span>
           {title ? (
-            <span className="max-w-44 truncate text-xs text-muted-foreground">
-              {title}
-            </span>
+            <span className="max-w-44 truncate text-xs text-muted-foreground">{title}</span>
           ) : null}
         </div>
       ) : null}
@@ -239,9 +224,7 @@ export const BookmarkAction = ({
           render={({ field }) => (
             <Select
               value={field.value || UNCLASSIFIED_FOLDER_VALUE}
-              onValueChange={(v) =>
-                field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? "" : v)
-              }
+              onValueChange={(v) => field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? '' : v)}
             >
               <SelectTrigger id={`bm-folder-${contentId}`}>
                 <span className="flex min-w-0 items-center gap-2">
@@ -251,7 +234,7 @@ export const BookmarkAction = ({
                   />
                   <span className="truncate">
                     <SelectValue>
-                      {field.value ? folders.find((f) => f.id === field.value)?.name : "미분류"}
+                      {field.value ? folders.find((f) => f.id === field.value)?.name : '미분류'}
                     </SelectValue>
                   </span>
                 </span>
@@ -279,10 +262,8 @@ export const BookmarkAction = ({
           id={`bm-tags-${contentId}`}
           placeholder="예: 보고서, 주간업무"
           aria-invalid={Boolean(errors.tagsText)}
-          aria-describedby={
-            errors.tagsText ? `bm-tags-error-${contentId}` : undefined
-          }
-          {...register("tagsText")}
+          aria-describedby={errors.tagsText ? `bm-tags-error-${contentId}` : undefined}
+          {...register('tagsText')}
         />
       </FieldGroup>
 
@@ -297,10 +278,8 @@ export const BookmarkAction = ({
           rows={2}
           placeholder="활용 팁이나 참고 메모"
           aria-invalid={Boolean(errors.memo)}
-          aria-describedby={
-            errors.memo ? `bm-memo-error-${contentId}` : undefined
-          }
-          {...register("memo")}
+          aria-describedby={errors.memo ? `bm-memo-error-${contentId}` : undefined}
+          {...register('memo')}
         />
       </FieldGroup>
 
@@ -316,7 +295,7 @@ export const BookmarkAction = ({
           저장 해제
         </Button>
         <Button type="submit" disabled={updateItem.isPending}>
-          {updateItem.isPending ? "저장 중..." : "적용"}
+          {updateItem.isPending ? '저장 중...' : '적용'}
         </Button>
       </div>
     </form>
@@ -324,9 +303,9 @@ export const BookmarkAction = ({
 
   const ariaLabel = isSaved
     ? isAuthenticated
-      ? "보관함 저장됨 (편집)"
-      : "보관함에 저장됨 (해제)"
-    : "보관함에 콕 담기";
+      ? '보관함 저장됨 (편집)'
+      : '보관함에 저장됨 (해제)'
+    : '보관함에 콕 담기';
 
   const triggerButton = iconOnly ? (
     <Button
@@ -339,13 +318,13 @@ export const BookmarkAction = ({
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(
-        "size-11 shrink-0 text-muted-foreground hover:text-foreground md:size-8",
-        isSaved && "text-primary hover:text-primary",
+        'size-11 shrink-0 text-muted-foreground hover:text-foreground md:size-8',
+        isSaved && 'text-primary hover:text-primary',
         className,
       )}
     >
       <Bookmark
-        className={cn("h-4 w-4", isSaved && "fill-current")}
+        className={cn('h-4 w-4', isSaved && 'fill-current')}
         strokeWidth={1.75}
         aria-hidden="true"
       />
@@ -353,7 +332,7 @@ export const BookmarkAction = ({
   ) : (
     <Button
       type="button"
-      variant={isSaved ? "secondary" : "outline"}
+      variant={isSaved ? 'secondary' : 'outline'}
       size={size}
       onClick={handleToggle}
       disabled={createBookmark.isPending}
@@ -366,7 +345,7 @@ export const BookmarkAction = ({
       ) : (
         <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
       )}
-      <span>{isSaved ? "저장됨" : "보관함에 콕 담기"}</span>
+      <span>{isSaved ? '저장됨' : '보관함에 콕 담기'}</span>
     </Button>
   );
 
@@ -382,9 +361,7 @@ export const BookmarkAction = ({
           <SheetContent side="bottom">
             <SheetHeader>
               <SheetTitle>보관함 빠른 정리</SheetTitle>
-              <SheetDescription>
-                저장한 항목의 폴더, 태그, 메모를 설정해요.
-              </SheetDescription>
+              <SheetDescription>저장한 항목의 폴더, 태그, 메모를 설정해요.</SheetDescription>
             </SheetHeader>
             <div className="mt-4">{formBody}</div>
           </SheetContent>

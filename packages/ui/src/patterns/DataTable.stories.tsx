@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Badge } from "../primitives/Badge";
-import { DataTable, type DataTableColumn } from "./DataTable";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Badge } from '../primitives/Badge';
+import { DataTable, type DataTableColumn } from './DataTable';
 
 interface SampleRow {
   id: string;
@@ -9,18 +9,18 @@ interface SampleRow {
 }
 
 const columns: DataTableColumn<SampleRow>[] = [
-  { key: "title", header: "제목", cell: (r) => r.title },
+  { key: 'title', header: '제목', cell: (r) => r.title },
   {
-    key: "status",
-    header: "상태",
+    key: 'status',
+    header: '상태',
     cell: (r) => <Badge variant="valid">{r.status}</Badge>,
   },
 ];
 
 const meta: Meta<typeof DataTable<SampleRow>> = {
-  title: "Shared/Patterns/DataTable",
+  title: 'Shared/Patterns/DataTable',
   component: DataTable,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
 };
 
 export default meta;
@@ -30,8 +30,8 @@ export const Default: Story = {
   args: {
     columns,
     rows: [
-      { id: "1", title: "주간 보고서 초안 프롬프트", status: "유효함" },
-      { id: "2", title: "Claude 4 요금표 비교", status: "유효함" },
+      { id: '1', title: '주간 보고서 초안 프롬프트', status: '유효함' },
+      { id: '2', title: 'Claude 4 요금표 비교', status: '유효함' },
     ],
     getRowKey: (r) => r.id,
   },

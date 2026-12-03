@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { AlertTriangle, Link2 } from "lucide-react";
-import { useState } from "react";
+import { AlertTriangle, Link2 } from 'lucide-react';
+import { useState } from 'react';
 import {
   ManualUrlIngestDialog,
   useAdminInboxDetail,
@@ -10,7 +10,7 @@ import {
   useManualUrlIngest,
   useRejectInboxItem,
   useSaveInboxDraft,
-} from "@/features/admin-inbox";
+} from '@/features/admin-inbox';
 import {
   Badge,
   Button,
@@ -19,9 +19,9 @@ import {
   ErrorState,
   Skeleton,
   type DataTableColumn,
-} from "@alkok/ui";
-import { AdminReviewSplitView } from "@/widgets/admin-review";
-import type { InboxQueueItem } from "@/features/admin-inbox";
+} from '@alkok/ui';
+import { AdminReviewSplitView } from '@/widgets/admin-review';
+import type { InboxQueueItem } from '@/features/admin-inbox';
 
 export default function AdminInboxPage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -38,13 +38,13 @@ export default function AdminInboxPage() {
 
   const columns: DataTableColumn<InboxQueueItem>[] = [
     {
-      key: "type",
-      header: "유형",
+      key: 'type',
+      header: '유형',
       cell: (row) => <Badge variant="secondary">{row.type}</Badge>,
     },
     {
-      key: "title",
-      header: "초안 제목",
+      key: 'title',
+      header: '초안 제목',
       cell: (row) => (
         <div className="flex items-center gap-2">
           <span className="font-medium text-foreground">{row.title}</span>
@@ -58,20 +58,20 @@ export default function AdminInboxPage() {
       ),
     },
     {
-      key: "status",
-      header: "상태",
+      key: 'status',
+      header: '상태',
       cell: (row) => <Badge variant="outline">{row.publishStatus}</Badge>,
     },
     {
-      key: "action",
-      header: "검수",
+      key: 'action',
+      header: '검수',
       cell: (row) => (
         <Button
           size="sm"
-          variant={selectedId === row.id ? "default" : "outline"}
+          variant={selectedId === row.id ? 'default' : 'outline'}
           onClick={() => setSelectedId(row.id)}
         >
-          {selectedId === row.id ? "검수 중" : "검수하기"}
+          {selectedId === row.id ? '검수 중' : '검수하기'}
         </Button>
       ),
     },
@@ -125,14 +125,10 @@ export default function AdminInboxPage() {
       <AdminReviewSplitView
         item={detailQuery.data?.data ?? null}
         isLoading={Boolean(selectedId) && detailQuery.isLoading}
-        error={
-          detailQuery.isError ? "상세 초안을 불러오지 못했습니다." : null
-        }
+        error={detailQuery.isError ? '상세 초안을 불러오지 못했습니다.' : null}
         onRetry={() => detailQuery.refetch()}
         isSubmitting={
-          approveMutation.isPending ||
-          saveDraftMutation.isPending ||
-          rejectMutation.isPending
+          approveMutation.isPending || saveDraftMutation.isPending || rejectMutation.isPending
         }
         onApprove={async (payload) => {
           if (!selectedId) return;

@@ -1,1 +1,1 @@
-export * from "./content.api";
+export * from './content.api';

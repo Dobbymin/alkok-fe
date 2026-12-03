@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ADMIN_QUERY_KEYS } from "@alkok/core";
-import type { ReportStatus } from "@alkok/core";
-import { adminReportsApi } from "../api/admin-reports.api";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ADMIN_QUERY_KEYS } from '@alkok/core';
+import type { ReportStatus } from '@alkok/core';
+import { adminReportsApi } from '../api/admin-reports.api';
 
 export const useAdminReportsQuery = (status?: ReportStatus) =>
   useQuery({
-    queryKey: ADMIN_QUERY_KEYS.list("reports", { status }),
+    queryKey: ADMIN_QUERY_KEYS.list('reports', { status }),
     queryFn: () => adminReportsApi.listReports(status),
   });
 

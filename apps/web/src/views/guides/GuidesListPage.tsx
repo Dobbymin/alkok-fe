@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { ContentCard, ContentCardSkeleton } from "@/entities/content";
-import { useGuidesList } from "@/entities/guide";
-import { AI_USES, DIFFICULTY_LABELS, WORK_DOMAINS } from "@/entities/taxonomy";
-import { BookmarkAction } from "@/features/vault-save";
-import type { ContentSummary, DifficultyLevel, PricingModel } from "@alkok/core";
+import { useState } from 'react';
+import { ContentCard, ContentCardSkeleton } from '@/entities/content';
+import { useGuidesList } from '@/entities/guide';
+import { AI_USES, DIFFICULTY_LABELS, WORK_DOMAINS } from '@/entities/taxonomy';
+import { BookmarkAction } from '@/features/vault-save';
+import type { ContentSummary, DifficultyLevel, PricingModel } from '@alkok/core';
 import {
   Button,
   EmptyState,
@@ -16,45 +16,43 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
 const SORT_LABELS = {
-  recommended: "추천순",
-  latest: "최신순",
-  helpful: "도움됨순",
+  recommended: '추천순',
+  latest: '최신순',
+  helpful: '도움됨순',
 };
 
 const PRICING_LABELS: Record<PricingModel, string> = {
-  FREE: "무료",
-  FREEMIUM: "무료+유료",
-  PAID: "유료",
+  FREE: '무료',
+  FREEMIUM: '무료+유료',
+  PAID: '유료',
 };
 
 export interface GuidesListPageProps {
   initialGuides?: ContentSummary[];
 }
 
-export default function GuidesListPage({
-  initialGuides = [],
-}: GuidesListPageProps) {
-  const [workDomain, setWorkDomain] = useState("ALL");
-  const [aiUse, setAiUse] = useState("ALL");
-  const [difficulty, setDifficulty] = useState<DifficultyLevel | "ALL">("ALL");
-  const [pricingModel, setPricingModel] = useState<PricingModel | "ALL">("ALL");
-  const [sort, setSort] = useState<"recommended" | "latest" | "helpful">("recommended");
+export default function GuidesListPage({ initialGuides = [] }: GuidesListPageProps) {
+  const [workDomain, setWorkDomain] = useState('ALL');
+  const [aiUse, setAiUse] = useState('ALL');
+  const [difficulty, setDifficulty] = useState<DifficultyLevel | 'ALL'>('ALL');
+  const [pricingModel, setPricingModel] = useState<PricingModel | 'ALL'>('ALL');
+  const [sort, setSort] = useState<'recommended' | 'latest' | 'helpful'>('recommended');
 
   const isDefaultFilter =
-    workDomain === "ALL" &&
-    aiUse === "ALL" &&
-    difficulty === "ALL" &&
-    pricingModel === "ALL" &&
-    sort === "recommended";
+    workDomain === 'ALL' &&
+    aiUse === 'ALL' &&
+    difficulty === 'ALL' &&
+    pricingModel === 'ALL' &&
+    sort === 'recommended';
 
   const query = useGuidesList({
-    workDomain: workDomain === "ALL" ? "" : workDomain,
-    aiUse: aiUse === "ALL" ? "" : aiUse,
-    difficulty: difficulty === "ALL" ? "" : difficulty,
-    pricingModel: pricingModel === "ALL" ? "" : pricingModel,
+    workDomain: workDomain === 'ALL' ? '' : workDomain,
+    aiUse: aiUse === 'ALL' ? '' : aiUse,
+    difficulty: difficulty === 'ALL' ? '' : difficulty,
+    pricingModel: pricingModel === 'ALL' ? '' : pricingModel,
     sort,
   });
 
@@ -62,11 +60,11 @@ export default function GuidesListPage({
   const showSkeleton = query.isLoading && guides.length === 0;
 
   const resetFilters = () => {
-    setWorkDomain("ALL");
-    setAiUse("ALL");
-    setDifficulty("ALL");
-    setPricingModel("ALL");
-    setSort("recommended");
+    setWorkDomain('ALL');
+    setAiUse('ALL');
+    setDifficulty('ALL');
+    setPricingModel('ALL');
+    setSort('recommended');
   };
 
   return (
@@ -82,9 +80,7 @@ export default function GuidesListPage({
         actions={
           <Select
             value={sort}
-            onValueChange={(v) =>
-              setSort(v as "recommended" | "latest" | "helpful")
-            }
+            onValueChange={(v) => setSort(v as 'recommended' | 'latest' | 'helpful')}
           >
             <SelectTrigger aria-label="정렬 기준" className="h-11 w-full sm:h-9 sm:w-40">
               <SelectValue>{SORT_LABELS[sort]}</SelectValue>
@@ -105,7 +101,7 @@ export default function GuidesListPage({
             className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
           >
             <SelectValue placeholder="업무 도메인">
-              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무"}
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? '전체 업무'}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -124,7 +120,7 @@ export default function GuidesListPage({
             className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
           >
             <SelectValue placeholder="AI 용도">
-              {AI_USES.find((u) => u.slug === aiUse)?.name ?? "전체 용도"}
+              {AI_USES.find((u) => u.slug === aiUse)?.name ?? '전체 용도'}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -139,14 +135,14 @@ export default function GuidesListPage({
 
         <Select
           value={difficulty}
-          onValueChange={(v) => setDifficulty(v as DifficultyLevel | "ALL")}
+          onValueChange={(v) => setDifficulty(v as DifficultyLevel | 'ALL')}
         >
           <SelectTrigger
             aria-label="난이도 필터"
             className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
           >
             <SelectValue placeholder="난이도">
-              {difficulty === "ALL" ? "전체 난이도" : DIFFICULTY_LABELS[difficulty]}
+              {difficulty === 'ALL' ? '전체 난이도' : DIFFICULTY_LABELS[difficulty]}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -161,14 +157,14 @@ export default function GuidesListPage({
 
         <Select
           value={pricingModel}
-          onValueChange={(v) => setPricingModel(v as PricingModel | "ALL")}
+          onValueChange={(v) => setPricingModel(v as PricingModel | 'ALL')}
         >
           <SelectTrigger
             aria-label="가격 조건 필터"
             className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
           >
             <SelectValue placeholder="무료/유료">
-              {pricingModel === "ALL" ? "전체 가격" : PRICING_LABELS[pricingModel]}
+              {pricingModel === 'ALL' ? '전체 가격' : PRICING_LABELS[pricingModel]}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>

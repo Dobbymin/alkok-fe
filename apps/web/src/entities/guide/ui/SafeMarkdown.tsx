@@ -1,13 +1,13 @@
-import ReactMarkdown from "react-markdown";
-import rehypeSanitize from "rehype-sanitize";
-import remarkGfm from "remark-gfm";
+import ReactMarkdown from 'react-markdown';
+import rehypeSanitize from 'rehype-sanitize';
+import remarkGfm from 'remark-gfm';
 
 function slugifyHeading(text: string): string {
   return text
     .toLowerCase()
     .trim()
-    .replace(/[^\w\s가-힣-]/g, "")
-    .replace(/\s+/g, "-");
+    .replace(/[^\w\s가-힣-]/g, '')
+    .replace(/\s+/g, '-');
 }
 
 export const SafeMarkdown = ({ content }: { content: string }) => {
@@ -40,16 +40,10 @@ export const SafeMarkdown = ({ content }: { content: string }) => {
             );
           },
           p: ({ children }) => (
-            <p className="text-pretty text-base leading-[1.7] text-foreground">
-              {children}
-            </p>
+            <p className="text-pretty text-base leading-[1.7] text-foreground">{children}</p>
           ),
-          ul: ({ children }) => (
-            <ul className="list-disc space-y-2 ps-5">{children}</ul>
-          ),
-          ol: ({ children }) => (
-            <ol className="list-decimal space-y-2 ps-5">{children}</ol>
-          ),
+          ul: ({ children }) => <ul className="list-disc space-y-2 ps-5">{children}</ul>,
+          ol: ({ children }) => <ol className="list-decimal space-y-2 ps-5">{children}</ol>,
           code: ({ children }) => (
             <code className="rounded-sm bg-muted px-2 py-1 font-mono text-[13px] text-foreground">
               {children}

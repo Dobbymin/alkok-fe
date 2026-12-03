@@ -1,15 +1,10 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, Check, ExternalLink, Save, XCircle } from "lucide-react";
-import { useForm } from "react-hook-form";
-import {
-  cn,
-  parseCommaSeparated,
-  type ContentType,
-  type SourceType,
-} from "@alkok/core";
+import { useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertTriangle, Check, ExternalLink, Save, XCircle } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { cn, parseCommaSeparated, type ContentType, type SourceType } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -22,11 +17,11 @@ import {
   TabsList,
   TabsTrigger,
   Textarea,
-} from "@alkok/ui";
+} from '@alkok/ui';
 import {
   adminReviewDraftSchema,
   type AdminReviewDraftFormValues,
-} from "../model/admin-review.schema";
+} from '../model/admin-review.schema';
 
 export interface AdminReviewItem {
   id: string;
@@ -78,7 +73,7 @@ const SourcePanel = ({ item }: { item: AdminReviewItem }) => (
       <div className="flex items-center gap-2">
         <Badge variant="official">{item.sourceType}</Badge>
         <span className="text-xs font-medium text-muted-foreground">
-          {item.sourceName ?? "외부 출처"}
+          {item.sourceName ?? '외부 출처'}
         </span>
       </div>
       <a
@@ -130,9 +125,7 @@ const SourcePanel = ({ item }: { item: AdminReviewItem }) => (
   </div>
 );
 
-const buildPayload = (
-  values: AdminReviewDraftFormValues,
-): AdminReviewDraftPayload => ({
+const buildPayload = (values: AdminReviewDraftFormValues): AdminReviewDraftPayload => ({
   title: values.title.trim(),
   summary: values.summary.trim(),
   tags: parseCommaSeparated(values.tagsRaw, true),
@@ -163,18 +156,18 @@ const DraftEditorPanel = ({
     formState: { errors },
   } = useForm<AdminReviewDraftFormValues>({
     resolver: zodResolver(adminReviewDraftSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
       title: item.title,
       summary: item.summary,
-      tagsRaw: item.tags.join(", "),
-      workImpact: item.workImpact ?? "",
-      markdownBody: item.markdownBody ?? "",
-      pricingSummary: item.pricingSummary ?? "",
-      overview: item.overview ?? "",
-      installPrompt: item.installPrompt ?? "",
-      skillMdPreview: item.skillMdPreview ?? "",
+      tagsRaw: item.tags.join(', '),
+      workImpact: item.workImpact ?? '',
+      markdownBody: item.markdownBody ?? '',
+      pricingSummary: item.pricingSummary ?? '',
+      overview: item.overview ?? '',
+      installPrompt: item.installPrompt ?? '',
+      skillMdPreview: item.skillMdPreview ?? '',
     },
   });
 
@@ -185,9 +178,7 @@ const DraftEditorPanel = ({
       className="flex flex-col gap-3"
     >
       <div className="flex items-center justify-between border-b border-border pb-3">
-        <span className="text-xs font-semibold text-foreground">
-          AI 한국어 초안 편집
-        </span>
+        <span className="text-xs font-semibold text-foreground">AI 한국어 초안 편집</span>
         <Badge variant="secondary">{item.type}</Badge>
       </div>
 
@@ -202,10 +193,8 @@ const DraftEditorPanel = ({
           id={`review-title-${item.id}`}
           className="h-9"
           aria-invalid={Boolean(errors.title)}
-          aria-describedby={
-            errors.title ? `review-title-error-${item.id}` : undefined
-          }
-          {...register("title")}
+          aria-describedby={errors.title ? `review-title-error-${item.id}` : undefined}
+          {...register('title')}
         />
       </FieldGroup>
 
@@ -220,50 +209,42 @@ const DraftEditorPanel = ({
           id={`review-summary-${item.id}`}
           className="min-h-20"
           aria-invalid={Boolean(errors.summary)}
-          aria-describedby={
-            errors.summary ? `review-summary-error-${item.id}` : undefined
-          }
-          {...register("summary")}
+          aria-describedby={errors.summary ? `review-summary-error-${item.id}` : undefined}
+          {...register('summary')}
         />
       </FieldGroup>
 
-      {item.type === "NEWS" ? (
+      {item.type === 'NEWS' ? (
         <FieldGroup htmlFor={`review-impact-${item.id}`} label="실무 영향">
           <Textarea
             id={`review-impact-${item.id}`}
             className="min-h-20"
-            {...register("workImpact")}
+            {...register('workImpact')}
           />
         </FieldGroup>
       ) : null}
 
-      {item.type === "GUIDE" ? (
+      {item.type === 'GUIDE' ? (
         <FieldGroup htmlFor={`review-md-${item.id}`} label="가이드 본문 (Markdown)">
           <Textarea
             id={`review-md-${item.id}`}
             className="min-h-28 font-mono"
-            {...register("markdownBody")}
+            {...register('markdownBody')}
           />
         </FieldGroup>
       ) : null}
 
-      {item.type === "TOOL" ? (
+      {item.type === 'TOOL' ? (
         <FieldGroup htmlFor={`review-pricing-${item.id}`} label="요금·무료 한도">
-          <Input
-            id={`review-pricing-${item.id}`}
-            className="h-9"
-            {...register("pricingSummary")}
-          />
+          <Input id={`review-pricing-${item.id}`} className="h-9" {...register('pricingSummary')} />
         </FieldGroup>
       ) : null}
 
-      {item.type === "SKILL" ? (
+      {item.type === 'SKILL' ? (
         <div className="flex flex-col gap-3">
           {item.compatibleAgents && item.compatibleAgents.length > 0 ? (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-medium text-muted-foreground">
-                호환 에이전트:
-              </span>
+              <span className="text-xs font-medium text-muted-foreground">호환 에이전트:</span>
               {item.compatibleAgents.map((agent) => (
                 <Badge key={agent} variant="outline">
                   {agent}
@@ -275,32 +256,28 @@ const DraftEditorPanel = ({
             <Textarea
               id={`review-overview-${item.id}`}
               className="min-h-20"
-              {...register("overview")}
+              {...register('overview')}
             />
           </FieldGroup>
           <FieldGroup htmlFor={`review-install-${item.id}`} label="자연어 설치 요청">
             <Textarea
               id={`review-install-${item.id}`}
               className="min-h-16 font-mono"
-              {...register("installPrompt")}
+              {...register('installPrompt')}
             />
           </FieldGroup>
           <FieldGroup htmlFor={`review-skillmd-${item.id}`} label="SKILL.md 미리보기">
             <Textarea
               id={`review-skillmd-${item.id}`}
               className="min-h-24 font-mono"
-              {...register("skillMdPreview")}
+              {...register('skillMdPreview')}
             />
           </FieldGroup>
         </div>
       ) : null}
 
       <FieldGroup htmlFor={`review-tags-${item.id}`} label="태그 (쉼표 구분)">
-        <Input
-          id={`review-tags-${item.id}`}
-          className="h-9"
-          {...register("tagsRaw")}
-        />
+        <Input id={`review-tags-${item.id}`} className="h-9" {...register('tagsRaw')} />
       </FieldGroup>
 
       <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-3">
@@ -343,7 +320,7 @@ export const AdminReviewSplitView = ({
   onSaveDraft,
   onReject,
 }: AdminReviewSplitViewProps) => {
-  const [mobileTab, setMobileTab] = useState<"source" | "draft">("draft");
+  const [mobileTab, setMobileTab] = useState<'source' | 'draft'>('draft');
 
   if (isLoading) {
     return (
@@ -373,12 +350,16 @@ export const AdminReviewSplitView = ({
       <div className="mb-3 lg:hidden">
         <Tabs
           value={mobileTab}
-          onValueChange={(value) => setMobileTab(value as "source" | "draft")}
+          onValueChange={(value) => setMobileTab(value as 'source' | 'draft')}
           className="w-full"
         >
           <TabsList className="grid h-auto w-full grid-cols-2">
-            <TabsTrigger value="source" className="h-11">원문</TabsTrigger>
-            <TabsTrigger value="draft" className="h-11">초안 편집</TabsTrigger>
+            <TabsTrigger value="source" className="h-11">
+              원문
+            </TabsTrigger>
+            <TabsTrigger value="draft" className="h-11">
+              초안 편집
+            </TabsTrigger>
           </TabsList>
         </Tabs>
       </div>
@@ -386,16 +367,16 @@ export const AdminReviewSplitView = ({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
         <section
           className={cn(
-            "rounded-lg border border-border bg-card p-4",
-            mobileTab === "source" ? "block" : "hidden lg:block",
+            'rounded-lg border border-border bg-card p-4',
+            mobileTab === 'source' ? 'block' : 'hidden lg:block',
           )}
         >
           <SourcePanel item={item} />
         </section>
         <section
           className={cn(
-            "rounded-lg border border-border bg-card p-4",
-            mobileTab === "draft" ? "block" : "hidden lg:block",
+            'rounded-lg border border-border bg-card p-4',
+            mobileTab === 'draft' ? 'block' : 'hidden lg:block',
           )}
         >
           <DraftEditorPanel

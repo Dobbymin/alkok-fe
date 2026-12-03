@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Badge } from "./Badge";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Badge } from './Badge';
 
 const meta: Meta<typeof Badge> = {
-  title: "Shared/Primitives/Badge",
+  title: 'Shared/Primitives/Badge',
   component: Badge,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
-    children: "확인됨",
+    children: '확인됨',
   },
 };
 

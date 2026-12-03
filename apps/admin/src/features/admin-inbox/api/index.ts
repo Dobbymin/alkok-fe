@@ -1,1 +1,1 @@
-export * from "./admin-inbox.api";
+export * from './admin-inbox.api';

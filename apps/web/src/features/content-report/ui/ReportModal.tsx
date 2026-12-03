@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { Flag } from "lucide-react";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import type { ReportReason } from "@alkok/core";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation } from '@tanstack/react-query';
+import { Flag } from 'lucide-react';
+import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import type { ReportReason } from '@alkok/core';
 import {
   Button,
   Dialog,
@@ -24,15 +24,15 @@ import {
   SelectValue,
   Textarea,
   toast,
-} from "@alkok/ui";
-import { reportApi } from "../api/report.api";
-import { reportSchema, type ReportFormValues } from "../model/report.schema";
+} from '@alkok/ui';
+import { reportApi } from '../api/report.api';
+import { reportSchema, type ReportFormValues } from '../model/report.schema';
 
 const REASON_OPTIONS: Array<{ value: ReportReason; label: string }> = [
-  { value: "PRICING_CHANGED", label: "요금·무료 한도 변경" },
-  { value: "BROKEN_LINK", label: "링크 깨짐 / 페이지 이동 불가" },
-  { value: "CONTENT_ERROR", label: "기능·내용 오류" },
-  { value: "OUTDATED_OTHER", label: "오래된 정보 / 기타" },
+  { value: 'PRICING_CHANGED', label: '요금·무료 한도 변경' },
+  { value: 'BROKEN_LINK', label: '링크 깨짐 / 페이지 이동 불가' },
+  { value: 'CONTENT_ERROR', label: '기능·내용 오류' },
+  { value: 'OUTDATED_OTHER', label: '오래된 정보 / 기타' },
 ];
 
 export interface ReportModalProps {
@@ -51,13 +51,13 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
     formState: { errors },
   } = useForm<ReportFormValues>({
     resolver: zodResolver(reportSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      reason: "PRICING_CHANGED",
-      detail: "",
-      reporterEmail: "",
-      website: "",
+      reason: 'PRICING_CHANGED',
+      detail: '',
+      reporterEmail: '',
+      website: '',
     },
   });
 
@@ -70,14 +70,12 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
         website: values.website || undefined,
       }),
     onSuccess: () => {
-      toast.success("오류·최신화 제보를 접수했어요. 고마워요.");
+      toast.success('오류·최신화 제보를 접수했어요. 고마워요.');
       setOpen(false);
       reset();
     },
     onError: (err) => {
-      toast.error(
-        err instanceof Error ? err.message : "제보 접수에 실패했어요.",
-      );
+      toast.error(err instanceof Error ? err.message : '제보 접수에 실패했어요.');
     },
   });
 
@@ -105,7 +103,7 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
           <DialogDescription>
             {contentTitle
               ? `"${contentTitle}"의 변경된 정보나 오류를 알려주세요.`
-              : "변경된 요금·링크 오류·잘못된 정보를 알려주세요."}
+              : '변경된 요금·링크 오류·잘못된 정보를 알려주세요.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -126,9 +124,7 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
                     id={`report-reason-${contentId}`}
                     aria-invalid={Boolean(errors.reason)}
                     aria-describedby={
-                      errors.reason
-                        ? `report-reason-error-${contentId}`
-                        : undefined
+                      errors.reason ? `report-reason-error-${contentId}` : undefined
                     }
                   >
                     <SelectValue>
@@ -159,10 +155,8 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
               rows={3}
               placeholder="예: 무료 플랜이 월 10회로 바뀌었어요."
               aria-invalid={Boolean(errors.detail)}
-              aria-describedby={
-                errors.detail ? `report-detail-error-${contentId}` : undefined
-              }
-              {...register("detail")}
+              aria-describedby={errors.detail ? `report-detail-error-${contentId}` : undefined}
+              {...register('detail')}
             />
           </FieldGroup>
 
@@ -178,11 +172,9 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
               placeholder="name@example.com"
               aria-invalid={Boolean(errors.reporterEmail)}
               aria-describedby={
-                errors.reporterEmail
-                  ? `report-email-error-${contentId}`
-                  : undefined
+                errors.reporterEmail ? `report-email-error-${contentId}` : undefined
               }
-              {...register("reporterEmail")}
+              {...register('reporterEmail')}
             />
           </FieldGroup>
 
@@ -194,23 +186,16 @@ export const ReportModal = ({ contentId, contentTitle }: ReportModalProps) => {
               type="text"
               tabIndex={-1}
               autoComplete="off"
-              {...register("website")}
+              {...register('website')}
             />
           </div>
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setOpen(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               취소
             </Button>
-            <Button
-              type="submit"
-              disabled={mutation.isPending}
-            >
-              {mutation.isPending ? "접수 중..." : "제보 제출"}
+            <Button type="submit" disabled={mutation.isPending}>
+              {mutation.isPending ? '접수 중...' : '제보 제출'}
             </Button>
           </DialogFooter>
         </form>

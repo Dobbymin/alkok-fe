@@ -1,2 +1,2 @@
-export * from "./ContentCard";
-export * from "./VerificationBadge";
+export * from './ContentCard';
+export * from './VerificationBadge';

@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope, ReportReason } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope, ReportReason } from '@alkok/core';
 
 export interface SubmitReportInput {
   reason: ReportReason;
@@ -10,8 +10,5 @@ export interface SubmitReportInput {
 
 export const reportApi = {
   submitReport: (contentId: string, input: SubmitReportInput) =>
-    apiClient.post<ApiEnvelope<{ id: string }>>(
-      `/api/v1/contents/${contentId}/reports`,
-      input,
-    ),
+    apiClient.post<ApiEnvelope<{ id: string }>>(`/api/v1/contents/${contentId}/reports`, input),
 };

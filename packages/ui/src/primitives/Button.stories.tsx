@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Button } from "./Button";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from './Button';
 
 const meta: Meta<typeof Button> = {
-  title: "Shared/Primitives/Button",
+  title: 'Shared/Primitives/Button',
   component: Button,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
-    children: "보관함에 저장",
+    children: '보관함에 저장',
   },
 };
 
@@ -30,7 +30,7 @@ export const Variants: Story = {
 export const DisabledLoading: Story = {
   args: {
     disabled: true,
-    children: "처리 중...",
+    children: '처리 중...',
   },
 };
 

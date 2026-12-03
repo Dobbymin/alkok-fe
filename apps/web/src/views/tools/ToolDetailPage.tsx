@@ -1,13 +1,13 @@
-import { ExternalLink } from "lucide-react";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { ContentCard, VerificationBadge } from "@/entities/content";
-import { SkillSpecCard } from "@/entities/skill";
-import { HelpfulButton } from "@/features/content-helpful";
-import { ReportModal } from "@/features/content-report";
-import { CompareToggleButton } from "@/features/tool-compare";
-import { BookmarkAction } from "@/features/vault-save";
-import type { KoreanSupportLevel, ToolDetailData } from "@alkok/core";
+import { ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { ContentCard, VerificationBadge } from '@/entities/content';
+import { SkillSpecCard } from '@/entities/skill';
+import { HelpfulButton } from '@/features/content-helpful';
+import { ReportModal } from '@/features/content-report';
+import { CompareToggleButton } from '@/features/tool-compare';
+import { BookmarkAction } from '@/features/vault-save';
+import type { KoreanSupportLevel, ToolDetailData } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -17,12 +17,12 @@ import {
   CardTitle,
   CopyableCodeBlock,
   ErrorState,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
 const KOREAN_LABEL: Record<KoreanSupportLevel, string> = {
-  FULL: "완전 지원",
-  PARTIAL: "부분 지원",
-  NONE: "미지원",
+  FULL: '완전 지원',
+  PARTIAL: '부분 지원',
+  NONE: '미지원',
 };
 
 export interface ToolDetailPageProps {
@@ -56,9 +56,7 @@ export default function ToolDetailPage({
         <CardHeader className="gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary">
-                {tool.toolKind === "MODEL" ? "AI 모델" : "AI 도구"}
-              </Badge>
+              <Badge variant="secondary">{tool.toolKind === 'MODEL' ? 'AI 모델' : 'AI 도구'}</Badge>
               <VerificationBadge
                 status={tool.verificationStatus}
                 verifiedAt={tool.verifiedAt}
@@ -66,9 +64,7 @@ export default function ToolDetailPage({
                 sourceName={tool.sourceName}
                 showSourceBadge
               />
-              {tool.isAffiliate ? (
-                <Badge variant="affiliate">제휴 링크</Badge>
-              ) : null}
+              {tool.isAffiliate ? <Badge variant="affiliate">제휴 링크</Badge> : null}
             </div>
             <div className="flex items-center gap-2">
               <CompareToggleButton slug={tool.slug} title={tool.title} />
@@ -84,16 +80,12 @@ export default function ToolDetailPage({
             </div>
           </div>
 
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {tool.title}
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tool.title}</h1>
           <p className="text-base text-muted-foreground">{tool.summary}</p>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-2 text-xs">
           <Badge variant="outline">제공사: {tool.providerName}</Badge>
-          <Badge variant="outline">
-            한국어: {KOREAN_LABEL[tool.koreanSupport]}
-          </Badge>
+          <Badge variant="outline">한국어: {KOREAN_LABEL[tool.koreanSupport]}</Badge>
           {tool.platforms.map((p) => (
             <Badge key={p} variant="secondary">
               {p}
@@ -110,8 +102,8 @@ export default function ToolDetailPage({
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant={tool.hasFreePlan ? "valid" : "outline"}>
-              {tool.hasFreePlan ? "무료 플랜 있음" : "유료 전용"}
+            <Badge variant={tool.hasFreePlan ? 'valid' : 'outline'}>
+              {tool.hasFreePlan ? '무료 플랜 있음' : '유료 전용'}
             </Badge>
             <span className="tabular-nums text-sm font-medium text-foreground">
               {tool.pricingSummary}
@@ -132,18 +124,10 @@ export default function ToolDetailPage({
                 <tbody className="divide-y divide-border">
                   {tool.pricingPlans.map((plan, idx) => (
                     <tr key={idx}>
-                      <td className="px-3 py-2.5 font-semibold text-foreground">
-                        {plan.name}
-                      </td>
-                      <td className="px-3 py-2.5 tabular-nums text-foreground">
-                        {plan.price}
-                      </td>
-                      <td className="px-3 py-2.5 text-muted-foreground">
-                        {plan.target}
-                      </td>
-                      <td className="px-3 py-2.5 text-foreground">
-                        {plan.highlights}
-                      </td>
+                      <td className="px-3 py-2.5 font-semibold text-foreground">{plan.name}</td>
+                      <td className="px-3 py-2.5 tabular-nums text-foreground">{plan.price}</td>
+                      <td className="px-3 py-2.5 text-muted-foreground">{plan.target}</td>
+                      <td className="px-3 py-2.5 text-foreground">{plan.highlights}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -206,9 +190,7 @@ export default function ToolDetailPage({
 
       {tool.gettingStartedSteps && tool.gettingStartedSteps.length > 0 ? (
         <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-bold tracking-tight">
-            빠르게 시작하기 (단계별 가이드)
-          </h2>
+          <h2 className="text-lg font-bold tracking-tight">빠르게 시작하기 (단계별 가이드)</h2>
           <ol className="flex flex-col gap-2.5">
             {tool.gettingStartedSteps.map((step) => (
               <li
@@ -219,12 +201,8 @@ export default function ToolDetailPage({
                   {step.step}
                 </span>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-sm font-semibold text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs leading-[1.6] text-muted-foreground">
-                    {step.description}
-                  </p>
+                  <h3 className="text-sm font-semibold text-foreground">{step.title}</h3>
+                  <p className="text-xs leading-[1.6] text-muted-foreground">{step.description}</p>
                 </div>
               </li>
             ))}
@@ -234,9 +212,7 @@ export default function ToolDetailPage({
 
       {tool.examplePrompts && tool.examplePrompts.length > 0 ? (
         <section className="flex flex-col gap-3">
-          <h2 className="text-lg font-bold tracking-tight">
-            첫 요청 예시 프롬프트
-          </h2>
+          <h2 className="text-lg font-bold tracking-tight">첫 요청 예시 프롬프트</h2>
           {tool.examplePrompts.map((ex, idx) => (
             <CopyableCodeBlock
               key={idx}
@@ -250,21 +226,14 @@ export default function ToolDetailPage({
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-transparent bg-surface-sunken p-4 dark:border-border">
         <Button asChild>
-          <a
-            href={tool.officialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={tool.officialUrl} target="_blank" rel="noopener noreferrer">
             공식 사이트에서 바로 쓰기
             <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </Button>
         {engagementSlot ?? (
           <div className="flex flex-wrap items-center gap-2">
-            <HelpfulButton
-              contentId={tool.id}
-              initialCount={tool.helpfulCount}
-            />
+            <HelpfulButton contentId={tool.id} initialCount={tool.helpfulCount} />
             <ReportModal contentId={tool.id} contentTitle={tool.title} />
           </div>
         )}
@@ -272,9 +241,7 @@ export default function ToolDetailPage({
 
       {tool.compatibleSkills && tool.compatibleSkills.length > 0 ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-bold tracking-tight">
-            함께 쓰면 좋은 플러그인·스킬
-          </h2>
+          <h2 className="text-lg font-bold tracking-tight">함께 쓰면 좋은 플러그인·스킬</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {tool.compatibleSkills.map((skill) => (
               <SkillSpecCard key={skill.id} skill={skill} />
@@ -294,9 +261,7 @@ export default function ToolDetailPage({
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm leading-[1.6] text-muted-foreground">
-                  {item.answer}
-                </p>
+                <p className="text-sm leading-[1.6] text-muted-foreground">{item.answer}</p>
               </CardContent>
             </Card>
           ))}
@@ -305,9 +270,7 @@ export default function ToolDetailPage({
 
       {tool.relatedGuides && tool.relatedGuides.length > 0 ? (
         <section className="flex flex-col gap-4">
-          <h2 className="text-lg font-bold tracking-tight">
-            이 도구를 활용하는 업무 가이드
-          </h2>
+          <h2 className="text-lg font-bold tracking-tight">이 도구를 활용하는 업무 가이드</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {tool.relatedGuides.map((g) => (
               <ContentCard key={g.id} item={g} />

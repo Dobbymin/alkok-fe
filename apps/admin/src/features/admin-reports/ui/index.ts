@@ -1,1 +1,1 @@
-export * from "./AdminReportsManager";
+export * from './AdminReportsManager';

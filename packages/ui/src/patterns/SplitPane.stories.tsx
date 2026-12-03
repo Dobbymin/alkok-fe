@@ -1,20 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { SplitPane } from "./SplitPane";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { SplitPane } from './SplitPane';
 
 const meta: Meta<typeof SplitPane> = {
-  title: "Shared/Patterns/SplitPane",
+  title: 'Shared/Patterns/SplitPane',
   component: SplitPane,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
-    left: (
-      <div className="rounded-lg border border-border bg-card p-4 text-sm">
-        원문 근거 영역
-      </div>
-    ),
+    left: <div className="rounded-lg border border-border bg-card p-4 text-sm">원문 근거 영역</div>,
     right: (
-      <div className="rounded-lg border border-border bg-card p-4 text-sm">
-        초안 편집 영역
-      </div>
+      <div className="rounded-lg border border-border bg-card p-4 text-sm">초안 편집 영역</div>
     ),
   },
 };
@@ -26,6 +20,6 @@ export const Default: Story = {};
 
 export const Mobile390: Story = {
   globals: {
-    viewport: { value: "mobile390", isRotated: false },
+    viewport: { value: 'mobile390', isRotated: false },
   },
 };

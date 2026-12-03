@@ -1,4 +1,4 @@
-import { AdminDashboardOverview } from "@/features/admin-dashboard";
+import { AdminDashboardOverview } from '@/features/admin-dashboard';
 
 export default function AdminDashboardPage() {
   return (

@@ -1,4 +1,4 @@
-import { apiClient } from "@alkok/core";
+import { apiClient } from '@alkok/core';
 import type {
   ApiEnvelope,
   ContentSummary,
@@ -11,12 +11,12 @@ import type {
   SourceType,
   ToolKind,
   VerificationStatus,
-} from "@alkok/core";
+} from '@alkok/core';
 
 export interface AdminContentListParams {
-  type?: ContentType | "";
-  publishStatus?: PublishStatus | "";
-  verificationStatus?: VerificationStatus | "";
+  type?: ContentType | '';
+  publishStatus?: PublishStatus | '';
+  verificationStatus?: VerificationStatus | '';
   page?: number;
   limit?: number;
 }
@@ -67,7 +67,7 @@ export interface AdminContentCreatePayload {
 
 export const adminContentsApi = {
   list(params: AdminContentListParams = {}) {
-    return apiClient.get<ApiEnvelope<ContentSummary[]>>("/api/v1/admin/contents", {
+    return apiClient.get<ApiEnvelope<ContentSummary[]>>('/api/v1/admin/contents', {
       params: {
         type: params.type || undefined,
         publishStatus: params.publishStatus || undefined,
@@ -78,26 +78,16 @@ export const adminContentsApi = {
     });
   },
   create(payload: AdminContentCreatePayload) {
-    return apiClient.post<ApiEnvelope<ContentSummary>>(
-      "/api/v1/admin/contents",
-      payload,
-    );
+    return apiClient.post<ApiEnvelope<ContentSummary>>('/api/v1/admin/contents', payload);
   },
   update(id: string, payload: Partial<AdminContentCreatePayload>) {
-    return apiClient.patch<ApiEnvelope<ContentSummary>>(
-      `/api/v1/admin/contents/${id}`,
-      payload,
-    );
+    return apiClient.patch<ApiEnvelope<ContentSummary>>(`/api/v1/admin/contents/${id}`, payload);
   },
   verify(id: string) {
-    return apiClient.post<ApiEnvelope<ContentSummary>>(
-      `/api/v1/admin/contents/${id}/verify`,
-    );
+    return apiClient.post<ApiEnvelope<ContentSummary>>(`/api/v1/admin/contents/${id}/verify`);
   },
   archive(id: string) {
-    return apiClient.post<ApiEnvelope<ContentSummary>>(
-      `/api/v1/admin/contents/${id}/archive`,
-    );
+    return apiClient.post<ApiEnvelope<ContentSummary>>(`/api/v1/admin/contents/${id}/archive`);
   },
   remove(id: string) {
     return apiClient.delete<void>(`/api/v1/admin/contents/${id}`);

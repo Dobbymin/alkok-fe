@@ -1,15 +1,10 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import {
-  getWebUrl,
-  sanitizeNextPath,
-  selectIsAuthenticated,
-  useAuthStore,
-} from "@alkok/core";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { getWebUrl, sanitizeNextPath, selectIsAuthenticated, useAuthStore } from '@alkok/core';
 import {
   Button,
   Card,
@@ -20,21 +15,17 @@ import {
   FieldGroup,
   Input,
   toast,
-} from "@alkok/ui";
-import {
-  adminLoginSchema,
-  type AdminLoginFormValues,
-  useAdminLoginMutation,
-} from "../model";
+} from '@alkok/ui';
+import { adminLoginSchema, type AdminLoginFormValues, useAdminLoginMutation } from '../model';
 
 function resolveSafeAdminNextPath(rawNext: string | null): string {
   const sanitized = sanitizeNextPath(rawNext);
   if (
-    sanitized === "/login" ||
-    sanitized.startsWith("/login/") ||
-    sanitized.startsWith("/login?")
+    sanitized === '/login' ||
+    sanitized.startsWith('/login/') ||
+    sanitized.startsWith('/login?')
   ) {
-    return "/";
+    return '/';
   }
   return sanitized;
 }
@@ -42,7 +33,7 @@ function resolveSafeAdminNextPath(rawNext: string | null): string {
 export const AdminLoginForm = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const nextPath = resolveSafeAdminNextPath(searchParams.get("next"));
+  const nextPath = resolveSafeAdminNextPath(searchParams.get('next'));
 
   const user = useAuthStore((s) => s.user);
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
@@ -57,16 +48,16 @@ export const AdminLoginForm = () => {
     formState: { errors },
   } = useForm<AdminLoginFormValues>({
     resolver: zodResolver(adminLoginSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
   });
 
   useEffect(() => {
-    if (!isLoading && isAuthenticated && user?.role === "ADMIN") {
+    if (!isLoading && isAuthenticated && user?.role === 'ADMIN') {
       router.replace(nextPath);
     }
   }, [isAuthenticated, isLoading, nextPath, router, user?.role]);
@@ -80,8 +71,7 @@ export const AdminLoginForm = () => {
       });
       router.replace(nextPath);
     } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "로그인에 실패했습니다.";
+      const message = err instanceof Error ? err.message : '로그인에 실패했습니다.';
       setServerError(message);
       toast.error(message);
     }
@@ -98,11 +88,7 @@ export const AdminLoginForm = () => {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form
-          noValidate
-          onSubmit={handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
-        >
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <FieldGroup
             htmlFor="admin-login-email"
             label="이메일"
@@ -115,10 +101,8 @@ export const AdminLoginForm = () => {
               type="email"
               autoComplete="email"
               aria-invalid={Boolean(errors.email)}
-              aria-describedby={
-                errors.email ? "admin-login-email-error" : undefined
-              }
-              {...register("email")}
+              aria-describedby={errors.email ? 'admin-login-email-error' : undefined}
+              {...register('email')}
             />
           </FieldGroup>
 
@@ -134,10 +118,8 @@ export const AdminLoginForm = () => {
               type="password"
               autoComplete="current-password"
               aria-invalid={Boolean(errors.password)}
-              aria-describedby={
-                errors.password ? "admin-login-password-error" : undefined
-              }
-              {...register("password")}
+              aria-describedby={errors.password ? 'admin-login-password-error' : undefined}
+              {...register('password')}
             />
           </FieldGroup>
 
@@ -151,7 +133,7 @@ export const AdminLoginForm = () => {
           ) : null}
 
           <Button type="submit" disabled={loginMutation.isPending}>
-            {loginMutation.isPending ? "로그인 중..." : "로그인"}
+            {loginMutation.isPending ? '로그인 중...' : '로그인'}
           </Button>
 
           <div className="flex items-center justify-end text-xs text-muted-foreground">

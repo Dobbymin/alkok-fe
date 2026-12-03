@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
-import { QuickSearchModal } from "@/features/quick-search";
-import type { PublicShellCounts } from "../model/shell-counts.types";
-import { DesktopSidebar } from "./DesktopSidebar";
-import { MobileBottomTabs } from "./MobileBottomTabs";
-import { MobileHeader } from "./MobileHeader";
+import type { ReactNode } from 'react';
+import { QuickSearchModal } from '@/features/quick-search';
+import type { PublicShellCounts } from '../model/shell-counts.types';
+import { DesktopSidebar } from './DesktopSidebar';
+import { MobileBottomTabs } from './MobileBottomTabs';
+import { MobileHeader } from './MobileHeader';
 
 export interface PublicShellProps {
   children: ReactNode;

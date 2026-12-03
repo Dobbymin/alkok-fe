@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useId, type FormEvent } from "react";
+import { useId, type FormEvent } from 'react';
 import {
   Button,
   Card,
@@ -17,9 +17,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@alkok/ui";
-import { isChatPromptSpec, type SkillPromptSpec } from "@/entities/skill-prompt";
-import { useSkillPromptGenerator } from "../model/useSkillPromptGenerator";
+} from '@alkok/ui';
+import { isChatPromptSpec, type SkillPromptSpec } from '@/entities/skill-prompt';
+import { useSkillPromptGenerator } from '../model/useSkillPromptGenerator';
 
 const STATIC_EXAMPLES_LINK = (
   <Button asChild variant="link" size="sm" className="h-11 sm:h-8">
@@ -35,16 +35,9 @@ export const SkillPromptGenerator = ({
   hasStaticExamples?: boolean;
 }) => {
   const idPrefix = useId();
-  const {
-    values,
-    fieldErrors,
-    state,
-    setValue,
-    generate,
-    applyPreset,
-    cancel,
-  } = useSkillPromptGenerator(spec);
-  const isStreaming = state.status === "streaming";
+  const { values, fieldErrors, state, setValue, generate, applyPreset, cancel } =
+    useSkillPromptGenerator(spec);
+  const isStreaming = state.status === 'streaming';
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -59,11 +52,7 @@ export const SkillPromptGenerator = ({
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {spec.presets.length > 0 ? (
-          <div
-            role="group"
-            aria-label="프리셋으로 바로 생성"
-            className="flex flex-wrap gap-2"
-          >
+          <div role="group" aria-label="프리셋으로 바로 생성" className="flex flex-wrap gap-2">
             {spec.presets.map((preset, index) => (
               <Button
                 key={`${preset.label}-${index}`}
@@ -87,9 +76,9 @@ export const SkillPromptGenerator = ({
               const errorId = `${id}-error`;
               const a11yProps = {
                 id,
-                "aria-required": field.required,
-                "aria-invalid": Boolean(error),
-                "aria-describedby": error ? errorId : undefined,
+                'aria-required': field.required,
+                'aria-invalid': Boolean(error),
+                'aria-describedby': error ? errorId : undefined,
               };
               return (
                 <FieldGroup
@@ -99,16 +88,20 @@ export const SkillPromptGenerator = ({
                   required={field.required}
                   error={error}
                   errorId={errorId}
-                  className={field.type === "text" ? "sm:col-span-2" : "min-w-0"}
+                  className={field.type === 'text' ? 'sm:col-span-2' : 'min-w-0'}
                 >
-                  {field.type === "select" ? (
+                  {field.type === 'select' ? (
                     <Select
                       value={values[field.key]}
                       onValueChange={(value) => setValue(field.key, value)}
                       disabled={isStreaming}
                     >
-                      <SelectTrigger {...a11yProps} aria-labelledby={`${id}-label`} className="h-11 sm:h-10">
-                        <SelectValue placeholder={field.placeholder ?? "선택해 주세요"}>
+                      <SelectTrigger
+                        {...a11yProps}
+                        aria-labelledby={`${id}-label`}
+                        className="h-11 sm:h-10"
+                      >
+                        <SelectValue placeholder={field.placeholder ?? '선택해 주세요'}>
                           {values[field.key] || undefined}
                         </SelectValue>
                       </SelectTrigger>
@@ -141,14 +134,10 @@ export const SkillPromptGenerator = ({
               className="h-11 flex-1 sm:h-10 sm:flex-none"
               disabled={isStreaming}
             >
-              {isStreaming ? "생성 중..." : "프롬프트 생성"}
+              {isStreaming ? '생성 중...' : '프롬프트 생성'}
             </Button>
             {isStreaming ? (
-              <Button
-                variant="outline"
-                className="h-11 sm:h-10"
-                onClick={cancel}
-              >
+              <Button variant="outline" className="h-11 sm:h-10" onClick={cancel}>
                 생성 취소
               </Button>
             ) : null}
@@ -156,24 +145,24 @@ export const SkillPromptGenerator = ({
         </form>
 
         <p className="sr-only" role="status">
-          {isStreaming ? "프롬프트를 생성하고 있어요." : ""}
-          {state.status === "success" ? "프롬프트 생성이 끝났어요." : ""}
+          {isStreaming ? '프롬프트를 생성하고 있어요.' : ''}
+          {state.status === 'success' ? '프롬프트 생성이 끝났어요.' : ''}
         </p>
 
-        {state.status === "streaming" && state.text ? (
+        {state.status === 'streaming' && state.text ? (
           <pre className="whitespace-pre-wrap break-words rounded-xl border border-prompt-border bg-prompt-surface p-4 font-mono text-[13px] leading-relaxed text-foreground">
             <code>{state.text}</code>
           </pre>
         ) : null}
 
-        {state.status === "success" ? (
+        {state.status === 'success' ? (
           <CopyableCodeBlock
-            title={isChatPromptSpec(spec) ? "채팅 AI에 붙여 넣을 프롬프트" : "맞춤 프롬프트"}
+            title={isChatPromptSpec(spec) ? '채팅 AI에 붙여 넣을 프롬프트' : '맞춤 프롬프트'}
             code={state.prompt}
           />
         ) : null}
 
-        {state.status === "rejected" ? (
+        {state.status === 'rejected' ? (
           <div
             role="alert"
             className="rounded-xl border border-status-review-border bg-status-review-bg px-4 py-3 text-sm text-status-review-fg"
@@ -183,7 +172,7 @@ export const SkillPromptGenerator = ({
           </div>
         ) : null}
 
-        {state.status === "error" ? (
+        {state.status === 'error' ? (
           <ErrorState
             title="프롬프트를 생성하지 못했어요."
             description={state.message}
@@ -192,13 +181,13 @@ export const SkillPromptGenerator = ({
           />
         ) : null}
 
-        {state.status === "rate-limited" ? (
+        {state.status === 'rate-limited' ? (
           <ErrorState
             title="요청이 많아요."
             description={
               state.retryAfterSec
                 ? `약 ${state.retryAfterSec}초 후에 다시 시도해 주세요.`
-                : "잠시 후 다시 시도해 주세요."
+                : '잠시 후 다시 시도해 주세요.'
             }
             onRetry={() => void generate()}
             action={hasStaticExamples ? STATIC_EXAMPLES_LINK : undefined}

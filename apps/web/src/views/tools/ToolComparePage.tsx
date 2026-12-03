@@ -1,18 +1,18 @@
-"use client";
+'use client';
 
-import { Plus, X } from "lucide-react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { Plus, X } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
 import {
   findMatchingComparePreset,
   normalizeCompareSlugs,
   POPULAR_COMPARE_PRESETS,
-} from "@/entities/taxonomy";
-import { useToolCompare, useToolsList } from "@/entities/tool";
-import { useCompareStore } from "@/features/tool-compare";
-import { ToolCompareSummary, ToolCompareTable } from "@/widgets/tool-compare";
-import type { ToolDetailData } from "@alkok/core";
+} from '@/entities/taxonomy';
+import { useToolCompare, useToolsList } from '@/entities/tool';
+import { useCompareStore } from '@/features/tool-compare';
+import { ToolCompareSummary, ToolCompareTable } from '@/widgets/tool-compare';
+import type { ToolDetailData } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -22,7 +22,7 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
 export interface ToolComparePageProps {
   initialAllTools?: ToolDetailData[];
@@ -37,26 +37,23 @@ export default function ToolComparePage({
 }: ToolComparePageProps = {}) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const slugsRaw = searchParams.get("slugs") ?? "";
+  const slugsRaw = searchParams.get('slugs') ?? '';
   const slugs = useMemo(() => normalizeCompareSlugs(slugsRaw), [slugsRaw]);
 
-  const [selectedCandidate, setSelectedCandidate] = useState("");
+  const [selectedCandidate, setSelectedCandidate] = useState('');
 
   const query = useToolCompare(slugs);
   const allToolsQuery = useToolsList({ limit: 50, validOnly: false });
 
-  const matchesInitialSlugs = initialSlugs.join(",") === slugs.join(",");
+  const matchesInitialSlugs = initialSlugs.join(',') === slugs.join(',');
   const tools =
-    slugs.length > 0
-      ? (query.data?.data ?? (matchesInitialSlugs ? initialCompareTools : []))
-      : [];
+    slugs.length > 0 ? (query.data?.data ?? (matchesInitialSlugs ? initialCompareTools : [])) : [];
   const allTools = useMemo(
     () => allToolsQuery.data?.data ?? initialAllTools,
     [allToolsQuery.data?.data, initialAllTools],
   );
   const showCompareLoading = query.isLoading && tools.length === 0;
-  const showAllToolsLoading =
-    allToolsQuery.isLoading && allTools.length === 0;
+  const showAllToolsLoading = allToolsQuery.isLoading && allTools.length === 0;
   const matchedPreset = useMemo(() => findMatchingComparePreset(slugs), [slugs]);
 
   const availableToAdd = useMemo(() => {
@@ -72,7 +69,7 @@ export default function ToolComparePage({
         useCompareStore.getState().selectedItems.map((i) => i.slug),
       );
       if (stored.length > 0) {
-        router.replace(`/tools/compare?slugs=${stored.join(",")}`);
+        router.replace(`/tools/compare?slugs=${stored.join(',')}`);
       }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- 최초 진입 시 1회만 복원
@@ -90,17 +87,17 @@ export default function ToolComparePage({
       })),
     });
     if (normalized.length === 0) {
-      router.push("/tools/compare");
+      router.push('/tools/compare');
       return;
     }
-    router.push(`/tools/compare?slugs=${normalized.join(",")}`);
+    router.push(`/tools/compare?slugs=${normalized.join(',')}`);
   };
 
   const handleAddTool = () => {
     const targetSlug = selectedCandidate || availableToAdd[0]?.slug;
     if (!targetSlug || slugs.length >= 4) return;
     updateCompareSlugs([...slugs, targetSlug]);
-    setSelectedCandidate("");
+    setSelectedCandidate('');
   };
 
   const handleRemoveTool = (slugToRemove: string) => {
@@ -118,20 +115,18 @@ export default function ToolComparePage({
 
       {/* Preset Quick Switcher */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-medium text-muted-foreground">
-          업무 목적별 프리셋:
-        </span>
+        <span className="text-xs font-medium text-muted-foreground">업무 목적별 프리셋:</span>
         {POPULAR_COMPARE_PRESETS.map((preset) => {
           const isActive = matchedPreset?.id === preset.id;
           return (
             <Button
               key={preset.id}
-              variant={isActive ? "default" : "outline"}
+              variant={isActive ? 'default' : 'outline'}
               size="sm"
               asChild
               className="min-h-11 sm:min-h-8"
             >
-              <Link href={`/tools/compare?slugs=${preset.slugs.join(",")}`}>
+              <Link href={`/tools/compare?slugs=${preset.slugs.join(',')}`}>
                 {preset.shortLabel}
               </Link>
             </Button>
@@ -149,7 +144,8 @@ export default function ToolComparePage({
             <span className="text-xs text-muted-foreground">선택된 도구가 없습니다.</span>
           ) : (
             slugs.map((slug) => {
-              const matchedTool = tools.find((t) => t.slug === slug) ?? allTools.find((t) => t.slug === slug);
+              const matchedTool =
+                tools.find((t) => t.slug === slug) ?? allTools.find((t) => t.slug === slug);
               const label = matchedTool?.title ?? slug;
               return (
                 <Badge key={slug} variant="secondary" className="gap-1 pe-1">
@@ -180,15 +176,15 @@ export default function ToolComparePage({
         ) : slugs.length < 4 && availableToAdd.length > 0 ? (
           <div className="flex items-center gap-2">
             <Select
-              value={selectedCandidate || availableToAdd[0]?.slug || ""}
+              value={selectedCandidate || availableToAdd[0]?.slug || ''}
               onValueChange={setSelectedCandidate}
             >
-              <SelectTrigger
-                aria-label="비교에 추가할 도구 선택"
-                className="h-11 w-40 sm:h-9"
-              >
+              <SelectTrigger aria-label="비교에 추가할 도구 선택" className="h-11 w-40 sm:h-9">
                 <SelectValue>
-                  {(availableToAdd.find((t) => t.slug === selectedCandidate) ?? availableToAdd[0])?.title}
+                  {
+                    (availableToAdd.find((t) => t.slug === selectedCandidate) ?? availableToAdd[0])
+                      ?.title
+                  }
                 </SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -218,20 +214,14 @@ export default function ToolComparePage({
           {POPULAR_COMPARE_PRESETS.map((preset) => (
             <Link
               key={preset.id}
-              href={`/tools/compare?slugs=${preset.slugs.join(",")}`}
+              href={`/tools/compare?slugs=${preset.slugs.join(',')}`}
               className="flex flex-col justify-between gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-surface-sunken"
             >
               <div className="flex flex-col gap-1">
-                <span className="text-sm font-semibold text-foreground">
-                  {preset.shortLabel}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {preset.purpose}
-                </span>
+                <span className="text-sm font-semibold text-foreground">{preset.shortLabel}</span>
+                <span className="text-xs text-muted-foreground">{preset.purpose}</span>
               </div>
-              <span className="text-xs font-medium text-primary">
-                비교표 열기
-              </span>
+              <span className="text-xs font-medium text-primary">비교표 열기</span>
             </Link>
           ))}
         </section>
@@ -247,7 +237,7 @@ export default function ToolComparePage({
             tools={tools}
             isLoading={showCompareLoading}
             toolCount={slugs.length}
-            error={query.isError ? "비교 데이터를 불러오지 못했습니다." : null}
+            error={query.isError ? '비교 데이터를 불러오지 못했습니다.' : null}
             onRetry={() => query.refetch()}
           />
         </>

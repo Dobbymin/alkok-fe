@@ -1,19 +1,16 @@
-"use client";
+'use client';
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { VAULT_QUERY_KEYS } from "@alkok/core";
-import { vaultApi } from "../api/vault.api";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { VAULT_QUERY_KEYS } from '@alkok/core';
+import { vaultApi } from '../api/vault.api';
 import type {
   CreateBookmarkInput,
   CreateExternalUrlInput,
   UpdateVaultItemInput,
   VaultItemsFilter,
-} from "./vault.types";
+} from './vault.types';
 
-export const useVaultItemsQuery = (
-  filters: VaultItemsFilter = {},
-  enabled = true,
-) =>
+export const useVaultItemsQuery = (filters: VaultItemsFilter = {}, enabled = true) =>
   useQuery({
     queryKey: VAULT_QUERY_KEYS.list(filters as Record<string, unknown>),
     queryFn: () => vaultApi.listItems(filters),
@@ -93,8 +90,7 @@ export const useCreateVaultFolderMutation = () => {
 export const useRenameVaultFolderMutation = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, name }: { id: string; name: string }) =>
-      vaultApi.updateFolder(id, name),
+    mutationFn: ({ id, name }: { id: string; name: string }) => vaultApi.updateFolder(id, name),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: VAULT_QUERY_KEYS.all() });
     },

@@ -1,78 +1,55 @@
-"use client";
+'use client';
 
-import {
-  FileText,
-  Flag,
-  Inbox,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Rss,
-  Users,
-} from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
-import { cn, getWebUrl, useAuthStore } from "@alkok/core";
-import {
-  Button,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@alkok/ui";
-import { AdminBrandLogo } from "./AdminBrandLogo";
+import { FileText, Flag, Inbox, LayoutDashboard, LogOut, Menu, Rss, Users } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useState, type ReactNode } from 'react';
+import { cn, getWebUrl, useAuthStore } from '@alkok/core';
+import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@alkok/ui';
+import { AdminBrandLogo } from './AdminBrandLogo';
 
 export const ADMIN_NAV_ITEMS = [
-  { href: "/", label: "운영 대시보드", icon: LayoutDashboard },
-  { href: "/inbox", label: "수집함 & 검수", icon: Inbox },
-  { href: "/contents", label: "콘텐츠 관리", icon: FileText },
-  { href: "/sources", label: "출처 관리", icon: Rss },
-  { href: "/reports", label: "오류 제보함", icon: Flag },
-  { href: "/users", label: "회원·권한 관리", icon: Users },
+  { href: '/', label: '운영 대시보드', icon: LayoutDashboard },
+  { href: '/inbox', label: '수집함 & 검수', icon: Inbox },
+  { href: '/contents', label: '콘텐츠 관리', icon: FileText },
+  { href: '/sources', label: '출처 관리', icon: Rss },
+  { href: '/reports', label: '오류 제보함', icon: Flag },
+  { href: '/users', label: '회원·권한 관리', icon: Users },
 ] as const;
 
 function getCurrentPageLabel(pathname: string): string {
   const exact = ADMIN_NAV_ITEMS.find((item) => item.href === pathname);
   if (exact) return exact.label;
   const prefix = ADMIN_NAV_ITEMS.find(
-    (item) => item.href !== "/" && pathname.startsWith(item.href),
+    (item) => item.href !== '/' && pathname.startsWith(item.href),
   );
-  return prefix?.label ?? "운영 대시보드";
+  return prefix?.label ?? '운영 대시보드';
 }
 
-const AdminNavLinks = ({
-  pathname,
-  onNavigate,
-}: {
-  pathname: string;
-  onNavigate?: () => void;
-}) => (
+const AdminNavLinks = ({ pathname, onNavigate }: { pathname: string; onNavigate?: () => void }) => (
   <nav aria-label="관리자 메뉴" className="flex flex-col gap-1">
     {ADMIN_NAV_ITEMS.map((item) => {
       const Icon = item.icon;
-      const isActive =
-        item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+      const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
 
       return (
         <Link
           key={item.href}
           href={item.href}
           onClick={onNavigate}
-          aria-current={isActive ? "page" : undefined}
+          aria-current={isActive ? 'page' : undefined}
           className={cn(
-            "flex h-11 items-center gap-3 rounded-md px-3 text-sm [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-9",
+            'flex h-11 items-center gap-3 rounded-md px-3 text-sm [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:h-9',
             isActive
-              ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-              : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+              ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+              : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
           )}
         >
           <span
             aria-hidden="true"
             className={cn(
-              "h-5 w-1 shrink-0 rounded-full",
-              isActive ? "bg-primary" : "bg-transparent",
+              'h-5 w-1 shrink-0 rounded-full',
+              isActive ? 'bg-primary' : 'bg-transparent',
             )}
           />
           <Icon
@@ -89,7 +66,7 @@ const AdminNavLinks = ({
 );
 
 export const AdminShell = ({ children }: { children: ReactNode }) => {
-  const pathname = usePathname() || "/";
+  const pathname = usePathname() || '/';
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
@@ -100,7 +77,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
   const handleLogout = async () => {
     setMobileOpen(false);
     await logout();
-    router.replace("/login");
+    router.replace('/login');
   };
 
   return (
@@ -158,10 +135,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
                       <AdminBrandLogo onClick={() => setMobileOpen(false)} />
                     </SheetTitle>
                   </SheetHeader>
-                  <AdminNavLinks
-                    pathname={pathname}
-                    onNavigate={() => setMobileOpen(false)}
-                  />
+                  <AdminNavLinks pathname={pathname} onNavigate={() => setMobileOpen(false)} />
                   <div className="mt-6 flex flex-col gap-3 border-t border-separator pt-4">
                     <a
                       href={webUrl}

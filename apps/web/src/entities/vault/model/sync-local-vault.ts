@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import type { QueryClient } from "@tanstack/react-query";
-import { ApiError, VAULT_QUERY_KEYS } from "@alkok/core";
-import { vaultApi } from "../api/vault.api";
-import { useLocalVaultStore } from "./local-vault.store";
+import type { QueryClient } from '@tanstack/react-query';
+import { ApiError, VAULT_QUERY_KEYS } from '@alkok/core';
+import { vaultApi } from '../api/vault.api';
+import { useLocalVaultStore } from './local-vault.store';
 
 export interface SyncLocalVaultResult {
   syncedCount: number;
@@ -20,23 +20,20 @@ export async function syncLocalVaultToServer(
   }
 
   const outcomes = await Promise.all(
-    [...items].map(async (item): Promise<"synced" | "skipped" | "failed"> => {
+    [...items].map(async (item): Promise<'synced' | 'skipped' | 'failed'> => {
       try {
         await vaultApi.createBookmark({
           contentId: item.contentId,
           ...(item.memo ? { memo: item.memo } : {}),
         });
         removeItem(item.contentId);
-        return "synced";
+        return 'synced';
       } catch (err) {
-        if (
-          err instanceof ApiError &&
-          (err.statusCode === 409 || err.statusCode === 404)
-        ) {
+        if (err instanceof ApiError && (err.statusCode === 409 || err.statusCode === 404)) {
           removeItem(item.contentId);
-          return "skipped";
+          return 'skipped';
         }
-        return "failed";
+        return 'failed';
       }
     }),
   );
@@ -45,8 +42,8 @@ export async function syncLocalVaultToServer(
   let skippedCount = 0;
   let failedCount = 0;
   for (const outcome of outcomes) {
-    if (outcome === "synced") syncedCount += 1;
-    else if (outcome === "skipped") skippedCount += 1;
+    if (outcome === 'synced') syncedCount += 1;
+    else if (outcome === 'skipped') skippedCount += 1;
     else failedCount += 1;
   }
 

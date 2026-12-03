@@ -1,9 +1,9 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { AdminDashboardOverview } from "./AdminDashboardOverview";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { AdminDashboardOverview } from './AdminDashboardOverview';
 
-vi.mock("../model/useAdminDashboard", () => ({
+vi.mock('../model/useAdminDashboard', () => ({
   useAdminDashboardQuery: () => ({
     isLoading: false,
     isError: false,
@@ -18,8 +18,8 @@ vi.mock("../model/useAdminDashboard", () => ({
   }),
 }));
 
-describe("AdminDashboardOverview", () => {
-  it("renders 4 KPI cards with links", () => {
+describe('AdminDashboardOverview', () => {
+  it('renders 4 KPI cards with links', () => {
     const qc = new QueryClient();
     render(
       <QueryClientProvider client={qc}>
@@ -27,9 +27,9 @@ describe("AdminDashboardOverview", () => {
       </QueryClientProvider>,
     );
 
-    expect(screen.getByText("12")).toBeInTheDocument();
-    expect(screen.getByText("3")).toBeInTheDocument();
-    expect(screen.getByText("5")).toBeInTheDocument();
-    expect(screen.getByText("1")).toBeInTheDocument();
+    expect(screen.getByText('12')).toBeInTheDocument();
+    expect(screen.getByText('3')).toBeInTheDocument();
+    expect(screen.getByText('5')).toBeInTheDocument();
+    expect(screen.getByText('1')).toBeInTheDocument();
   });
 });

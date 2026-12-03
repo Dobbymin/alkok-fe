@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, type ReactNode } from "react";
-import { AUTH_QUERY_KEYS, subscribeAuthUnauthorized } from "../api";
-import { registerAuthCacheClearListener, useAuthStore } from "./auth.store";
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, type ReactNode } from 'react';
+import { AUTH_QUERY_KEYS, subscribeAuthUnauthorized } from '../api';
+import { registerAuthCacheClearListener, useAuthStore } from './auth.store';
 
 function hasSessionCookieHint(): boolean {
-  if (typeof document === "undefined") {
+  if (typeof document === 'undefined') {
     return false;
   }
   return /(?:^|;\s*)alkok_logged_in=1(?:;|$)/.test(document.cookie);

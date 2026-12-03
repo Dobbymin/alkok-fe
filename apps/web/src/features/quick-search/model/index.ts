@@ -1,2 +1,2 @@
-export * from "./quick-search.store";
-export * from "./useQuickSearch";
+export * from './quick-search.store';
+export * from './useQuickSearch';

@@ -1,16 +1,12 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { useState } from "react";
-import { ContentCard, ContentCardSkeleton } from "@/entities/content";
-import {
-  AI_USES,
-  POPULAR_COMPARE_PRESETS,
-  WORK_DOMAINS,
-} from "@/entities/taxonomy";
-import { useToolsList } from "@/entities/tool";
-import { CompareToggleButton, CompareTray } from "@/features/tool-compare";
-import type { ToolDetailData, ToolKind } from "@alkok/core";
+import Link from 'next/link';
+import { useState } from 'react';
+import { ContentCard, ContentCardSkeleton } from '@/entities/content';
+import { AI_USES, POPULAR_COMPARE_PRESETS, WORK_DOMAINS } from '@/entities/taxonomy';
+import { useToolsList } from '@/entities/tool';
+import { CompareToggleButton, CompareTray } from '@/features/tool-compare';
+import type { ToolDetailData, ToolKind } from '@alkok/core';
 import {
   Button,
   Checkbox,
@@ -26,45 +22,43 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
 const SORT_LABELS = {
-  recommended: "추천순",
-  latest: "최신 업데이트순",
-  helpful: "도움됨순",
+  recommended: '추천순',
+  latest: '최신 업데이트순',
+  helpful: '도움됨순',
 };
 
 export interface ToolsListPageProps {
   initialTools?: ToolDetailData[];
 }
 
-export default function ToolsListPage({
-  initialTools = [],
-}: ToolsListPageProps) {
-  const [toolKind, setToolKind] = useState<ToolKind | "ALL">("ALL");
+export default function ToolsListPage({ initialTools = [] }: ToolsListPageProps) {
+  const [toolKind, setToolKind] = useState<ToolKind | 'ALL'>('ALL');
   const [hasFreePlan, setHasFreePlan] = useState(false);
   const [koreanFull, setKoreanFull] = useState(false);
   const [validOnly, setValidOnly] = useState(true);
-  const [workDomain, setWorkDomain] = useState("ALL");
-  const [aiUse, setAiUse] = useState("ALL");
-  const [sort, setSort] = useState<"recommended" | "latest" | "helpful">("recommended");
+  const [workDomain, setWorkDomain] = useState('ALL');
+  const [aiUse, setAiUse] = useState('ALL');
+  const [sort, setSort] = useState<'recommended' | 'latest' | 'helpful'>('recommended');
 
   const isDefaultFilter =
-    toolKind === "ALL" &&
+    toolKind === 'ALL' &&
     !hasFreePlan &&
     !koreanFull &&
     validOnly &&
-    workDomain === "ALL" &&
-    aiUse === "ALL" &&
-    sort === "recommended";
+    workDomain === 'ALL' &&
+    aiUse === 'ALL' &&
+    sort === 'recommended';
 
   const query = useToolsList({
-    toolKind: toolKind === "ALL" ? "" : toolKind,
+    toolKind: toolKind === 'ALL' ? '' : toolKind,
     hasFreePlan,
     koreanFull,
     validOnly,
-    workDomain: workDomain === "ALL" ? "" : workDomain,
-    aiUse: aiUse === "ALL" ? "" : aiUse,
+    workDomain: workDomain === 'ALL' ? '' : workDomain,
+    aiUse: aiUse === 'ALL' ? '' : aiUse,
     sort,
   });
 
@@ -86,9 +80,7 @@ export default function ToolsListPage({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-foreground">
-              업무 목적별 원클릭 도구 비교
-            </h2>
+            <h2 className="text-sm font-semibold text-foreground">업무 목적별 원클릭 도구 비교</h2>
             <p className="text-xs text-muted-foreground">
               자주 비교하는 조합을 바로 열어 무료 한도와 한국어 지원을 확인하세요.
             </p>
@@ -106,7 +98,7 @@ export default function ToolsListPage({
               asChild
               className="min-h-11 sm:min-h-8"
             >
-              <Link href={`/tools/compare?slugs=${preset.slugs.join(",")}`}>
+              <Link href={`/tools/compare?slugs=${preset.slugs.join(',')}`}>
                 {preset.shortLabel}
               </Link>
             </Button>
@@ -114,14 +106,17 @@ export default function ToolsListPage({
         </div>
       </section>
 
-      <Tabs
-        value={toolKind}
-        onValueChange={(v) => setToolKind(v as ToolKind | "ALL")}
-      >
+      <Tabs value={toolKind} onValueChange={(v) => setToolKind(v as ToolKind | 'ALL')}>
         <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">AI 서비스·도구</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="MODEL">AI 모델</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">
+            전체
+          </TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">
+            AI 서비스·도구
+          </TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="MODEL">
+            AI 모델
+          </TabsTrigger>
         </TabsList>
       </Tabs>
 
@@ -129,9 +124,7 @@ export default function ToolsListPage({
         actions={
           <Select
             value={sort}
-            onValueChange={(v) =>
-              setSort(v as "recommended" | "latest" | "helpful")
-            }
+            onValueChange={(v) => setSort(v as 'recommended' | 'latest' | 'helpful')}
           >
             <SelectTrigger aria-label="정렬 기준" className="h-11 w-full sm:h-9 sm:w-40">
               <SelectValue>{SORT_LABELS[sort]}</SelectValue>
@@ -153,7 +146,10 @@ export default function ToolsListPage({
             checked={hasFreePlan}
             onCheckedChange={(v) => setHasFreePlan(v === true)}
           />
-          <Label htmlFor="tool-free-plan" className="flex min-h-11 items-center font-normal sm:min-h-9">
+          <Label
+            htmlFor="tool-free-plan"
+            className="flex min-h-11 items-center font-normal sm:min-h-9"
+          >
             무료 플랜 있음
           </Label>
         </div>
@@ -165,7 +161,10 @@ export default function ToolsListPage({
             checked={koreanFull}
             onCheckedChange={(v) => setKoreanFull(v === true)}
           />
-          <Label htmlFor="tool-korean-full" className="flex min-h-11 items-center font-normal sm:min-h-9">
+          <Label
+            htmlFor="tool-korean-full"
+            className="flex min-h-11 items-center font-normal sm:min-h-9"
+          >
             한국어 지원
           </Label>
         </div>
@@ -177,7 +176,10 @@ export default function ToolsListPage({
             checked={validOnly}
             onCheckedChange={(v) => setValidOnly(v === true)}
           />
-          <Label htmlFor="tool-valid-only" className="flex min-h-11 items-center font-normal sm:min-h-9">
+          <Label
+            htmlFor="tool-valid-only"
+            className="flex min-h-11 items-center font-normal sm:min-h-9"
+          >
             유효만 보기
           </Label>
         </div>
@@ -188,7 +190,7 @@ export default function ToolsListPage({
             className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
           >
             <SelectValue placeholder="업무 도메인">
-              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무"}
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? '전체 업무'}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -207,7 +209,7 @@ export default function ToolsListPage({
             className="h-11 w-[calc(50%-0.25rem)] sm:h-9 sm:w-40"
           >
             <SelectValue placeholder="AI 용도">
-              {AI_USES.find((u) => u.slug === aiUse)?.name ?? "전체 용도"}
+              {AI_USES.find((u) => u.slug === aiUse)?.name ?? '전체 용도'}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -243,12 +245,12 @@ export default function ToolsListPage({
               variant="outline"
               size="sm"
               onClick={() => {
-                setToolKind("ALL");
+                setToolKind('ALL');
                 setHasFreePlan(false);
                 setKoreanFull(false);
                 setValidOnly(false);
-                setWorkDomain("ALL");
-                setAiUse("ALL");
+                setWorkDomain('ALL');
+                setAiUse('ALL');
               }}
             >
               필터 초기화
@@ -261,9 +263,7 @@ export default function ToolsListPage({
             <ContentCard
               key={tool.id}
               item={tool}
-              footerSlot={
-                <CompareToggleButton slug={tool.slug} title={tool.title} />
-              }
+              footerSlot={<CompareToggleButton slug={tool.slug} title={tool.title} />}
             />
           ))}
         </div>

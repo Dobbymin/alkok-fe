@@ -1,4 +1,4 @@
-import type { ContentSummary, VaultItemType } from "@alkok/core";
+import type { ContentSummary, VaultItemType } from '@alkok/core';
 
 export interface VaultFolder {
   id: string;

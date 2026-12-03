@@ -1,1 +1,1 @@
-export * from "./AdminReviewSplitView";
+export * from './AdminReviewSplitView';

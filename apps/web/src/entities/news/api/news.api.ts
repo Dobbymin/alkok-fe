@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope, NewsDetailData } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope, NewsDetailData } from '@alkok/core';
 
 export interface NewsListParams {
   tag?: string;
@@ -9,7 +9,7 @@ export interface NewsListParams {
 
 export const newsApi = {
   list(params: NewsListParams = {}) {
-    return apiClient.get<ApiEnvelope<NewsDetailData[]>>("/api/v1/news", {
+    return apiClient.get<ApiEnvelope<NewsDetailData[]>>('/api/v1/news', {
       params: {
         tag: params.tag || undefined,
         page: params.page ?? 1,

@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope, JobStatus, JobType, SourceType } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope, JobStatus, JobType, SourceType } from '@alkok/core';
 
 export interface SourceItem {
   id: string;
@@ -35,27 +35,22 @@ export interface SourcePayload {
 
 export const adminSourcesApi = {
   list() {
-    return apiClient.get<ApiEnvelope<SourceItem[]>>("/api/v1/admin/sources");
+    return apiClient.get<ApiEnvelope<SourceItem[]>>('/api/v1/admin/sources');
   },
   create(payload: SourcePayload) {
-    return apiClient.post<ApiEnvelope<SourceItem>>("/api/v1/admin/sources", payload);
+    return apiClient.post<ApiEnvelope<SourceItem>>('/api/v1/admin/sources', payload);
   },
   update(id: string, payload: Partial<SourcePayload>) {
-    return apiClient.patch<ApiEnvelope<SourceItem>>(
-      `/api/v1/admin/sources/${id}`,
-      payload,
-    );
+    return apiClient.patch<ApiEnvelope<SourceItem>>(`/api/v1/admin/sources/${id}`, payload);
   },
   remove(id: string) {
     return apiClient.delete<void>(`/api/v1/admin/sources/${id}`);
   },
   triggerFetch(id: string) {
-    return apiClient.post<ApiEnvelope<{ jobId: string }>>(
-      `/api/v1/admin/sources/${id}/fetch`,
-    );
+    return apiClient.post<ApiEnvelope<{ jobId: string }>>(`/api/v1/admin/sources/${id}/fetch`);
   },
   listJobs() {
-    return apiClient.get<ApiEnvelope<JobRunItem[]>>("/api/v1/admin/jobs", {
+    return apiClient.get<ApiEnvelope<JobRunItem[]>>('/api/v1/admin/jobs', {
       params: { limit: 15 },
     });
   },

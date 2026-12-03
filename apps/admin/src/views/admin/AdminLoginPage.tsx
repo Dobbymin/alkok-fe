@@ -1,7 +1,7 @@
-import { Suspense } from "react";
-import { AdminLoginForm } from "@/features/admin-auth";
-import { Skeleton } from "@alkok/ui";
-import { AdminBrandLogo } from "@/widgets/admin-shell";
+import { Suspense } from 'react';
+import { AdminLoginForm } from '@/features/admin-auth';
+import { Skeleton } from '@alkok/ui';
+import { AdminBrandLogo } from '@/widgets/admin-shell';
 
 function AdminLoginSkeleton() {
   return (

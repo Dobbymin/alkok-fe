@@ -1,13 +1,9 @@
-import { ContentCardSkeleton } from "@/entities/content";
-import { Skeleton } from "@alkok/ui";
+import { ContentCardSkeleton } from '@/entities/content';
+import { Skeleton } from '@alkok/ui';
 
 export default function PublicHomeLoading() {
   return (
-    <div
-      role="status"
-      aria-label="알콕 홈 불러오는 중"
-      className="flex flex-col gap-6"
-    >
+    <div role="status" aria-label="알콕 홈 불러오는 중" className="flex flex-col gap-6">
       <div className="rounded-2xl border border-border bg-surface-sunken/70 p-6 sm:p-8">
         <div className="@container flex flex-col gap-4">
           <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 @[500px]:grid-cols-[minmax(0,42rem)_minmax(148px,1fr)] @[500px]:gap-x-0 @[500px]:gap-y-4 @[640px]:grid-cols-[minmax(0,42rem)_minmax(172px,1fr)] @[820px]:grid-cols-[minmax(0,42rem)_minmax(200px,1fr)]">
@@ -40,10 +36,7 @@ export default function PublicHomeLoading() {
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="flex flex-col gap-2 rounded-xl border border-border bg-card p-5"
-          >
+          <div key={i} className="flex flex-col gap-2 rounded-xl border border-border bg-card p-5">
             <Skeleton className="h-3.5 w-8" />
             <Skeleton className="h-5 w-36" />
             <Skeleton className="h-4 w-full" />

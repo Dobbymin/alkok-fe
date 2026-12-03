@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { cn } from "@alkok/core";
+import type { ReactNode } from 'react';
+import { cn } from '@alkok/core';
 
 export interface SplitPaneProps {
   left: ReactNode;
@@ -8,12 +8,7 @@ export interface SplitPaneProps {
 }
 
 export const SplitPane = ({ left, right, className }: SplitPaneProps) => (
-  <div
-    className={cn(
-      "grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start",
-      className,
-    )}
-  >
+  <div className={cn('grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start', className)}>
     <section className="rounded-xl border border-transparent bg-card p-4 shadow-border">
       {left}
     </section>

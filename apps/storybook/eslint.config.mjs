@@ -1,6 +1,3 @@
-import { baseEslintConfig } from "@alkok/config/eslint/base.mjs";
+import { baseEslintConfig } from '@alkok/config/eslint/base.mjs';
 
-export default [
-  { ignores: ["storybook-static/**"] },
-  ...baseEslintConfig,
-];
+export default [{ ignores: ['storybook-static/**'] }, ...baseEslintConfig];

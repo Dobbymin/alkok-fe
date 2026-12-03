@@ -1,25 +1,25 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-import { AdminContentsManager } from "./AdminContentsManager";
-import { adminContentsApi } from "../api/admin-contents.api";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { AdminContentsManager } from './AdminContentsManager';
+import { adminContentsApi } from '../api/admin-contents.api';
 
-vi.mock("../api/admin-contents.api", () => ({
+vi.mock('../api/admin-contents.api', () => ({
   adminContentsApi: {
     list: vi.fn().mockResolvedValue({
       data: [
         {
-          id: "c1",
-          type: "GUIDE",
-          slug: "meeting-notes",
-          title: "회의록 자동 요약 가이드",
-          summary: "요약",
-          publishStatus: "PUBLISHED",
-          verificationStatus: "NEEDS_REVIEW",
-          verifiedAt: "2026-10-01T00:00:00.000Z",
-          sourceType: "OFFICIAL",
-          sourceUrl: "https://openai.com",
+          id: 'c1',
+          type: 'GUIDE',
+          slug: 'meeting-notes',
+          title: '회의록 자동 요약 가이드',
+          summary: '요약',
+          publishStatus: 'PUBLISHED',
+          verificationStatus: 'NEEDS_REVIEW',
+          verifiedAt: '2026-10-01T00:00:00.000Z',
+          sourceType: 'OFFICIAL',
+          sourceUrl: 'https://openai.com',
           helpfulCount: 3,
         },
       ],
@@ -33,8 +33,8 @@ vi.mock("../api/admin-contents.api", () => ({
   },
 }));
 
-describe("AdminContentsManager", () => {
-  it("lists contents and calls verify when clicking 확인 완료", async () => {
+describe('AdminContentsManager', () => {
+  it('lists contents and calls verify when clicking 확인 완료', async () => {
     const user = userEvent.setup();
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -44,15 +44,13 @@ describe("AdminContentsManager", () => {
       </QueryClientProvider>,
     );
 
-    expect(
-      await screen.findByText("회의록 자동 요약 가이드"),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('회의록 자동 요약 가이드')).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "확인 완료" }));
-    expect(adminContentsApi.verify).toHaveBeenCalledWith("c1");
+    await user.click(screen.getByRole('button', { name: '확인 완료' }));
+    expect(adminContentsApi.verify).toHaveBeenCalledWith('c1');
   });
 
-  it("requests the next page when clicking 다음", async () => {
+  it('requests the next page when clicking 다음', async () => {
     const user = userEvent.setup();
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -62,9 +60,7 @@ describe("AdminContentsManager", () => {
       </QueryClientProvider>,
     );
 
-    await user.click(await screen.findByRole("button", { name: "다음" }));
-    expect(adminContentsApi.list).toHaveBeenLastCalledWith(
-      expect.objectContaining({ page: 2 }),
-    );
+    await user.click(await screen.findByRole('button', { name: '다음' }));
+    expect(adminContentsApi.list).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2 }));
   });
 });

@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { ExternalLink, Folder, Pencil, Trash2 } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { ExternalLink, Folder, Pencil, Trash2 } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import {
   useDeleteVaultItemMutation,
   useUpdateVaultItemMutation,
   type VaultFolder,
   type VaultItem,
-} from "@/entities/vault";
-import { parseCommaSeparated } from "@alkok/core";
+} from '@/entities/vault';
+import { parseCommaSeparated } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -34,13 +34,13 @@ import {
   SelectValue,
   Textarea,
   toast,
-} from "@alkok/ui";
+} from '@alkok/ui';
 import {
   createVaultItemEditSchema,
   type VaultItemEditFormValues,
-} from "../model/vault-manage.schema";
+} from '../model/vault-manage.schema';
 
-const UNCLASSIFIED_FOLDER_VALUE = "__UNCLASSIFIED__";
+const UNCLASSIFIED_FOLDER_VALUE = '__UNCLASSIFIED__';
 
 export interface VaultItemCardProps {
   item: VaultItem;
@@ -49,11 +49,11 @@ export interface VaultItemCardProps {
 
 const getInternalHref = (item: VaultItem) => {
   const slug = item.content?.slug;
-  if (!slug) return "/";
+  if (!slug) return '/';
   const type = item.content?.type;
-  if (type === "TOOL") return `/tools/${slug}`;
-  if (type === "SKILL") return `/skills/${slug}`;
-  if (type === "NEWS") return `/news/${slug}`;
+  if (type === 'TOOL') return `/tools/${slug}`;
+  if (type === 'SKILL') return `/skills/${slug}`;
+  if (type === 'NEWS') return `/news/${slug}`;
   return `/guides/${slug}`;
 };
 
@@ -63,12 +63,9 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
   const updateMutation = useUpdateVaultItemMutation();
   const deleteMutation = useDeleteVaultItemMutation();
 
-  const isExternal = item.itemType === "EXTERNAL_URL";
-  const href = isExternal ? item.externalUrl ?? "#" : getInternalHref(item);
-  const schema = useMemo(
-    () => createVaultItemEditSchema(isExternal),
-    [isExternal],
-  );
+  const isExternal = item.itemType === 'EXTERNAL_URL';
+  const href = isExternal ? (item.externalUrl ?? '#') : getInternalHref(item);
+  const schema = useMemo(() => createVaultItemEditSchema(isExternal), [isExternal]);
 
   const {
     register,
@@ -78,13 +75,13 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
     formState: { errors },
   } = useForm<VaultItemEditFormValues>({
     resolver: zodResolver(schema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
       title: item.title,
-      folderId: item.folderId ?? "",
-      memo: item.memo ?? "",
-      tagsText: item.tags.map((t) => t.name).join(", "),
+      folderId: item.folderId ?? '',
+      memo: item.memo ?? '',
+      tagsText: item.tags.map((t) => t.name).join(', '),
     },
   });
 
@@ -92,9 +89,9 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
     if (!editOpen) return;
     reset({
       title: item.title,
-      folderId: item.folderId ?? "",
-      memo: item.memo ?? "",
-      tagsText: item.tags.map((t) => t.name).join(", "),
+      folderId: item.folderId ?? '',
+      memo: item.memo ?? '',
+      tagsText: item.tags.map((t) => t.name).join(', '),
     });
   }, [editOpen, item, reset]);
 
@@ -111,18 +108,18 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
         },
       });
       setEditOpen(false);
-      toast.success("보관함 항목을 수정했어요.");
+      toast.success('보관함 항목을 수정했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "수정에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '수정에 실패했어요.');
     }
   };
 
   const handleDelete = async () => {
     try {
       await deleteMutation.mutateAsync(item.id);
-      toast.success("보관함에서 삭제했어요.");
+      toast.success('보관함에서 삭제했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "삭제에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '삭제에 실패했어요.');
     }
   };
 
@@ -130,8 +127,8 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
     <Card className="flex flex-col justify-between transition-colors duration-150 ease-out hover:bg-surface-sunken">
       <CardHeader className="gap-2">
         <div className="flex items-center justify-between gap-2">
-          <Badge variant={isExternal ? "outline" : "secondary"}>
-            {isExternal ? "외부 링크" : "알콕 콘텐츠"}
+          <Badge variant={isExternal ? 'outline' : 'secondary'}>
+            {isExternal ? '외부 링크' : '알콕 콘텐츠'}
           </Badge>
           {item.folderName ? (
             <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
@@ -161,9 +158,7 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
 
       <CardContent className="flex flex-col gap-3">
         {item.summary ? (
-          <p className="line-clamp-2 text-xs text-muted-foreground">
-            {item.summary}
-          </p>
+          <p className="line-clamp-2 text-xs text-muted-foreground">{item.summary}</p>
         ) : null}
 
         {item.memo ? (
@@ -214,15 +209,11 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
             <DialogTitle>보관함 항목 편집</DialogTitle>
             <DialogDescription>
               {isExternal
-                ? "제목, 폴더, 태그, 메모를 바꿀 수 있어요."
-                : "폴더, 태그, 메모를 바꿀 수 있어요."}
+                ? '제목, 폴더, 태그, 메모를 바꿀 수 있어요.'
+                : '폴더, 태그, 메모를 바꿀 수 있어요.'}
             </DialogDescription>
           </DialogHeader>
-          <form
-            noValidate
-            onSubmit={handleSubmit(handleSave)}
-            className="flex flex-col gap-4"
-          >
+          <form noValidate onSubmit={handleSubmit(handleSave)} className="flex flex-col gap-4">
             {isExternal ? (
               <FieldGroup
                 htmlFor={`edit-title-${item.id}`}
@@ -234,10 +225,8 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
                 <Input
                   id={`edit-title-${item.id}`}
                   aria-invalid={Boolean(errors.title)}
-                  aria-describedby={
-                    errors.title ? `edit-title-error-${item.id}` : undefined
-                  }
-                  {...register("title")}
+                  aria-describedby={errors.title ? `edit-title-error-${item.id}` : undefined}
+                  {...register('title')}
                 />
               </FieldGroup>
             ) : null}
@@ -248,13 +237,11 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
                 render={({ field }) => (
                   <Select
                     value={field.value || UNCLASSIFIED_FOLDER_VALUE}
-                    onValueChange={(v) =>
-                      field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? "" : v)
-                    }
+                    onValueChange={(v) => field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? '' : v)}
                   >
                     <SelectTrigger id={`edit-folder-${item.id}`}>
                       <SelectValue>
-                        {field.value ? folders.find((f) => f.id === field.value)?.name : "미분류"}
+                        {field.value ? folders.find((f) => f.id === field.value)?.name : '미분류'}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
@@ -278,10 +265,8 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
               <Input
                 id={`edit-tags-${item.id}`}
                 aria-invalid={Boolean(errors.tagsText)}
-                aria-describedby={
-                  errors.tagsText ? `edit-tags-error-${item.id}` : undefined
-                }
-                {...register("tagsText")}
+                aria-describedby={errors.tagsText ? `edit-tags-error-${item.id}` : undefined}
+                {...register('tagsText')}
               />
             </FieldGroup>
             <FieldGroup
@@ -294,25 +279,16 @@ export const VaultItemCard = ({ item, folders }: VaultItemCardProps) => {
                 id={`edit-memo-${item.id}`}
                 rows={3}
                 aria-invalid={Boolean(errors.memo)}
-                aria-describedby={
-                  errors.memo ? `edit-memo-error-${item.id}` : undefined
-                }
-                {...register("memo")}
+                aria-describedby={errors.memo ? `edit-memo-error-${item.id}` : undefined}
+                {...register('memo')}
               />
             </FieldGroup>
             <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => setEditOpen(false)}
-              >
+              <Button type="button" variant="outline" onClick={() => setEditOpen(false)}>
                 취소
               </Button>
-              <Button
-                type="submit"
-                disabled={updateMutation.isPending}
-              >
-                {updateMutation.isPending ? "저장 중..." : "저장"}
+              <Button type="submit" disabled={updateMutation.isPending}>
+                {updateMutation.isPending ? '저장 중...' : '저장'}
               </Button>
             </DialogFooter>
           </form>

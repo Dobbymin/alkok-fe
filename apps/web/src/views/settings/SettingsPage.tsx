@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { SettingsForms } from "@/features/auth-forms";
-import { selectIsAuthenticated, useAuthStore } from "@alkok/core";
-import { Skeleton } from "@alkok/ui";
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { SettingsForms } from '@/features/auth-forms';
+import { selectIsAuthenticated, useAuthStore } from '@alkok/core';
+import { Skeleton } from '@alkok/ui';
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      router.replace("/login?next=/settings");
+      router.replace('/login?next=/settings');
     }
   }, [isAuthenticated, isLoading, router]);
 

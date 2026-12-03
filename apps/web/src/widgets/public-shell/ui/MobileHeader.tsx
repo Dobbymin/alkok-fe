@@ -1,28 +1,15 @@
-"use client";
+'use client';
 
-import {
-  CloudArrowUp,
-  GearSix,
-  List,
-  MagnifyingGlass,
-  SignOut,
-} from "@phosphor-icons/react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { WORK_DOMAINS } from "@/entities/taxonomy";
-import { useQuickSearchStore } from "@/features/quick-search";
-import { cn, selectIsAuthenticated, useAuthStore } from "@alkok/core";
-import {
-  Button,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@alkok/ui";
-import type { PublicShellCounts } from "../model/shell-counts.types";
-import { BrandLogo } from "./BrandLogo";
+import { CloudArrowUp, GearSix, List, MagnifyingGlass, SignOut } from '@phosphor-icons/react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState } from 'react';
+import { WORK_DOMAINS } from '@/entities/taxonomy';
+import { useQuickSearchStore } from '@/features/quick-search';
+import { cn, selectIsAuthenticated, useAuthStore } from '@alkok/core';
+import { Button, Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@alkok/ui';
+import type { PublicShellCounts } from '../model/shell-counts.types';
+import { BrandLogo } from './BrandLogo';
 import {
   CompareNavIcon,
   GuideNavIcon,
@@ -31,50 +18,50 @@ import {
   SkillsNavIcon,
   ToolsNavIcon,
   VaultNavIcon,
-} from "./NavIcons";
-import { ThemeToggle } from "./ThemeToggle";
+} from './NavIcons';
+import { ThemeToggle } from './ThemeToggle';
 
 const MOBILE_NAV = [
-  { href: "/", label: "홈", icon: HomeNavIcon, match: (p: string) => p === "/" },
+  { href: '/', label: '홈', icon: HomeNavIcon, match: (p: string) => p === '/' },
   {
-    href: "/guides",
-    label: "업무 가이드",
+    href: '/guides',
+    label: '업무 가이드',
     icon: GuideNavIcon,
-    match: (p: string) => p.startsWith("/guides"),
-    countKey: "guides" as const,
+    match: (p: string) => p.startsWith('/guides'),
+    countKey: 'guides' as const,
   },
   {
-    href: "/tools",
-    label: "AI 도구·모델",
+    href: '/tools',
+    label: 'AI 도구·모델',
     icon: ToolsNavIcon,
-    match: (p: string) => p.startsWith("/tools") && !p.startsWith("/tools/compare"),
-    countKey: "tools" as const,
+    match: (p: string) => p.startsWith('/tools') && !p.startsWith('/tools/compare'),
+    countKey: 'tools' as const,
   },
   {
-    href: "/tools/compare",
-    label: "도구 비교",
+    href: '/tools/compare',
+    label: '도구 비교',
     icon: CompareNavIcon,
-    match: (p: string) => p.startsWith("/tools/compare"),
+    match: (p: string) => p.startsWith('/tools/compare'),
   },
   {
-    href: "/skills",
-    label: "스킬·플러그인",
+    href: '/skills',
+    label: '스킬·플러그인',
     icon: SkillsNavIcon,
-    match: (p: string) => p.startsWith("/skills"),
-    countKey: "skills" as const,
+    match: (p: string) => p.startsWith('/skills'),
+    countKey: 'skills' as const,
   },
   {
-    href: "/news",
-    label: "AI 소식",
+    href: '/news',
+    label: 'AI 소식',
     icon: NewsNavIcon,
-    match: (p: string) => p.startsWith("/news"),
-    countKey: "news" as const,
+    match: (p: string) => p.startsWith('/news'),
+    countKey: 'news' as const,
   },
 ] as const;
 
 export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname() || "/";
+  const pathname = usePathname() || '/';
   const openSearch = useQuickSearchStore((s) => s.openModal);
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const logout = useAuthStore((s) => s.logout);
@@ -92,11 +79,7 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
             onClick={openSearch}
             className="h-11 w-11"
           >
-            <MagnifyingGlass
-              className="h-5 w-5"
-              weight="regular"
-              aria-hidden="true"
-            />
+            <MagnifyingGlass className="h-5 w-5" weight="regular" aria-hidden="true" />
           </Button>
 
           <ThemeToggle className="h-11 w-11" />
@@ -109,11 +92,7 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                 aria-label="모바일 메뉴 열기"
                 className="h-11 w-11"
               >
-                <List
-                  className="h-5 w-5"
-                  weight="regular"
-                  aria-hidden="true"
-                />
+                <List className="h-5 w-5" weight="regular" aria-hidden="true" />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
@@ -125,23 +104,23 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                   const Icon = item.icon;
                   const isActive = item.match(pathname);
                   const itemCount =
-                    "countKey" in item && counts ? counts[item.countKey] : undefined;
+                    'countKey' in item && counts ? counts[item.countKey] : undefined;
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      aria-current={isActive ? "page" : undefined}
+                      aria-current={isActive ? 'page' : undefined}
                       className={cn(
-                        "flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-[color,background-color] duration-150 ease-out",
+                        'flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-[color,background-color] duration-150 ease-out',
                         isActive
-                          ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-                          : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+                          ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                          : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
                       )}
                     >
                       <Icon active={isActive} className="h-[18px] w-[18px] shrink-0" />
                       <span>{item.label}</span>
-                      {typeof itemCount === "number" ? (
+                      {typeof itemCount === 'number' ? (
                         <span
                           aria-hidden="true"
                           className="ms-auto tabular-nums text-xs text-muted-foreground"
@@ -167,7 +146,7 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                         className="flex h-10 items-center justify-between rounded-lg px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                       >
                         <span>{domain.name}</span>
-                        {typeof domainCount === "number" ? (
+                        {typeof domainCount === 'number' ? (
                           <span
                             aria-hidden="true"
                             className="tabular-nums text-[11px] text-muted-foreground"
@@ -184,16 +163,16 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                   <Link
                     href="/vault"
                     onClick={() => setOpen(false)}
-                    aria-current={pathname.startsWith("/vault") ? "page" : undefined}
+                    aria-current={pathname.startsWith('/vault') ? 'page' : undefined}
                     className={cn(
-                      "flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-[color,background-color] duration-150 ease-out",
-                      pathname.startsWith("/vault")
-                        ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-                        : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+                      'flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-[color,background-color] duration-150 ease-out',
+                      pathname.startsWith('/vault')
+                        ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                        : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
                     )}
                   >
                     <VaultNavIcon
-                      active={pathname.startsWith("/vault")}
+                      active={pathname.startsWith('/vault')}
                       className="h-[18px] w-[18px] shrink-0"
                     />
                     내 보관함
@@ -202,17 +181,17 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                     <Link
                       href="/settings"
                       onClick={() => setOpen(false)}
-                      aria-current={pathname.startsWith("/settings") ? "page" : undefined}
+                      aria-current={pathname.startsWith('/settings') ? 'page' : undefined}
                       className={cn(
-                        "flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-[color,background-color] duration-150 ease-out",
-                        pathname.startsWith("/settings")
-                          ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-                          : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+                        'flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-[color,background-color] duration-150 ease-out',
+                        pathname.startsWith('/settings')
+                          ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                          : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
                       )}
                     >
                       <GearSix
                         className="h-[18px] w-[18px] shrink-0"
-                        weight={pathname.startsWith("/settings") ? "duotone" : "regular"}
+                        weight={pathname.startsWith('/settings') ? 'duotone' : 'regular'}
                         aria-hidden="true"
                       />
                       설정
@@ -230,11 +209,7 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                     }}
                     className="h-11 justify-start gap-2"
                   >
-                    <SignOut
-                      className="h-4 w-4"
-                      weight="regular"
-                      aria-hidden="true"
-                    />
+                    <SignOut className="h-4 w-4" weight="regular" aria-hidden="true" />
                     로그아웃
                   </Button>
                 ) : (

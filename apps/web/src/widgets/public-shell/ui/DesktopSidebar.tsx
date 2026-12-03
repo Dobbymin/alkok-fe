@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import {
   CloudArrowUp,
@@ -6,14 +6,14 @@ import {
   MagnifyingGlass,
   SidebarSimple,
   SignOut,
-} from "@phosphor-icons/react";
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useSyncExternalStore, type ComponentType } from "react";
-import { WORK_DOMAINS } from "@/entities/taxonomy";
-import { useLocalVaultStore, useVaultItemsQuery } from "@/entities/vault";
-import { useQuickSearchStore } from "@/features/quick-search";
-import { cn, selectIsAuthenticated, useAuthStore } from "@alkok/core";
+} from '@phosphor-icons/react';
+import Link from 'next/link';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { Suspense, useEffect, useSyncExternalStore, type ComponentType } from 'react';
+import { WORK_DOMAINS } from '@/entities/taxonomy';
+import { useLocalVaultStore, useVaultItemsQuery } from '@/entities/vault';
+import { useQuickSearchStore } from '@/features/quick-search';
+import { cn, selectIsAuthenticated, useAuthStore } from '@alkok/core';
 import {
   Button,
   DropdownMenu,
@@ -25,10 +25,10 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@alkok/ui";
-import type { PublicShellCounts } from "../model/shell-counts.types";
-import { useSidebarStore } from "../model/sidebar.store";
-import { BrandLogo } from "./BrandLogo";
+} from '@alkok/ui';
+import type { PublicShellCounts } from '../model/shell-counts.types';
+import { useSidebarStore } from '../model/sidebar.store';
+import { BrandLogo } from './BrandLogo';
 import {
   CompareNavIcon,
   GuideNavIcon,
@@ -38,8 +38,8 @@ import {
   ToolsNavIcon,
   VaultNavIcon,
   type NavIconProps,
-} from "./NavIcons";
-import { ThemeToggle } from "./ThemeToggle";
+} from './NavIcons';
+import { ThemeToggle } from './ThemeToggle';
 
 interface NavItem {
   href: string;
@@ -51,48 +51,48 @@ interface NavItem {
 
 const SettingsNavIcon = ({ active = false, className }: NavIconProps) => (
   <GearSix
-    className={cn("shrink-0", className)}
-    weight={active ? "duotone" : "regular"}
+    className={cn('shrink-0', className)}
+    weight={active ? 'duotone' : 'regular'}
     aria-hidden="true"
   />
 );
 
 const EXPLORE_NAV: readonly NavItem[] = [
   {
-    href: "/",
-    label: "홈",
+    href: '/',
+    label: '홈',
     icon: HomeNavIcon,
-    match: (p) => p === "/",
+    match: (p) => p === '/',
   },
   {
-    href: "/guides",
-    label: "업무 가이드",
+    href: '/guides',
+    label: '업무 가이드',
     icon: GuideNavIcon,
-    match: (p) => p.startsWith("/guides"),
+    match: (p) => p.startsWith('/guides'),
   },
   {
-    href: "/tools",
-    label: "AI 도구·모델",
+    href: '/tools',
+    label: 'AI 도구·모델',
     icon: ToolsNavIcon,
-    match: (p) => p.startsWith("/tools") && !p.startsWith("/tools/compare"),
+    match: (p) => p.startsWith('/tools') && !p.startsWith('/tools/compare'),
   },
   {
-    href: "/tools/compare",
-    label: "도구 비교",
+    href: '/tools/compare',
+    label: '도구 비교',
     icon: CompareNavIcon,
-    match: (p) => p.startsWith("/tools/compare"),
+    match: (p) => p.startsWith('/tools/compare'),
   },
   {
-    href: "/skills",
-    label: "스킬·플러그인",
+    href: '/skills',
+    label: '스킬·플러그인',
     icon: SkillsNavIcon,
-    match: (p) => p.startsWith("/skills"),
+    match: (p) => p.startsWith('/skills'),
   },
   {
-    href: "/news",
-    label: "AI 소식",
+    href: '/news',
+    label: 'AI 소식',
     icon: NewsNavIcon,
-    match: (p) => p.startsWith("/news"),
+    match: (p) => p.startsWith('/news'),
   },
 ];
 
@@ -112,23 +112,23 @@ function NavLink({
     <Link
       href={item.href}
       aria-label={collapsed ? item.label : undefined}
-      aria-current={isActive ? "page" : undefined}
+      aria-current={isActive ? 'page' : undefined}
       className={cn(
-        "relative flex h-9 items-center rounded-lg text-sm [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-        collapsed ? "mx-auto w-9 justify-center px-0" : "gap-3 px-3",
+        'relative flex h-9 items-center rounded-lg text-sm [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        collapsed ? 'mx-auto w-9 justify-center px-0' : 'gap-3 px-3',
         isActive
           ? collapsed
-            ? "bg-secondary text-foreground"
-            : "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-          : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+            ? 'bg-secondary text-foreground'
+            : 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+          : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
       )}
     >
       {!collapsed ? (
         <span
           aria-hidden="true"
           className={cn(
-            "h-5 w-1 shrink-0 rounded-full",
-            isActive ? "bg-primary" : "bg-transparent",
+            'h-5 w-1 shrink-0 rounded-full',
+            isActive ? 'bg-primary' : 'bg-transparent',
           )}
         />
       ) : null}
@@ -140,7 +140,7 @@ function NavLink({
         />
       ) : null}
       {!collapsed ? <span className="truncate">{item.label}</span> : null}
-      {!collapsed && typeof item.count === "number" ? (
+      {!collapsed && typeof item.count === 'number' ? (
         <span
           aria-hidden="true"
           className="ms-auto tabular-nums text-[11px] font-medium text-muted-foreground"
@@ -169,7 +169,7 @@ function SidebarDomainSection({
   counts?: PublicShellCounts;
 }) {
   const searchParams = useSearchParams();
-  const activeDomain = pathname === "/" ? (searchParams.get("domain") ?? "") : "";
+  const activeDomain = pathname === '/' ? (searchParams.get('domain') ?? '') : '';
 
   return (
     <div className="mt-6">
@@ -184,23 +184,23 @@ function SidebarDomainSection({
             <Link
               key={domain.slug}
               href={`/?domain=${domain.slug}`}
-              aria-current={isActive ? "page" : undefined}
+              aria-current={isActive ? 'page' : undefined}
               className={cn(
-                "flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                'flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                 isActive
-                  ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-                  : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+                  ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                  : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
-                  "h-3.5 w-1 shrink-0 rounded-full",
-                  isActive ? "bg-primary" : "bg-transparent",
+                  'h-3.5 w-1 shrink-0 rounded-full',
+                  isActive ? 'bg-primary' : 'bg-transparent',
                 )}
               />
               <span className="truncate">{domain.name}</span>
-              {typeof domainCount === "number" ? (
+              {typeof domainCount === 'number' ? (
                 <span
                   aria-hidden="true"
                   className="ms-auto tabular-nums text-[11px] font-medium text-muted-foreground"
@@ -218,7 +218,7 @@ function SidebarDomainSection({
 
 function SidebarSkillDomainSection({ pathname }: { pathname: string }) {
   const items = [
-    { href: "/skills", name: "전체", isActive: pathname === "/skills" },
+    { href: '/skills', name: '전체', isActive: pathname === '/skills' },
     ...WORK_DOMAINS.map((d) => ({
       href: `/skills/category/${d.slug}`,
       name: d.name,
@@ -236,19 +236,19 @@ function SidebarSkillDomainSection({ pathname }: { pathname: string }) {
           <Link
             key={href}
             href={href}
-            aria-current={isActive ? "page" : undefined}
+            aria-current={isActive ? 'page' : undefined}
             className={cn(
-              "flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              'flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               isActive
-                ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground"
-                : "font-medium text-muted-foreground hover:bg-secondary hover:text-foreground",
+                ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
             )}
           >
             <span
               aria-hidden="true"
               className={cn(
-                "h-3.5 w-1 shrink-0 rounded-full",
-                isActive ? "bg-primary" : "bg-transparent",
+                'h-3.5 w-1 shrink-0 rounded-full',
+                isActive ? 'bg-primary' : 'bg-transparent',
               )}
             />
             <span className="truncate">{name}</span>
@@ -267,10 +267,7 @@ function SidebarDomainSectionSkeleton() {
       </p>
       <div className="flex flex-col gap-0.5">
         {WORK_DOMAINS.map((domain) => (
-          <div
-            key={domain.slug}
-            className="flex h-8 items-center gap-3 rounded-lg px-3"
-          >
+          <div key={domain.slug} className="flex h-8 items-center gap-3 rounded-lg px-3">
             <span className="h-3.5 w-1 shrink-0 rounded-full bg-transparent" />
             <Skeleton className="h-3.5 w-24" />
             <Skeleton className="ms-auto h-3 w-4" />
@@ -286,7 +283,7 @@ const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
 export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
-  const pathname = usePathname() || "/";
+  const pathname = usePathname() || '/';
   const user = useAuthStore((s) => s.user);
   const authLoading = useAuthStore((s) => s.isLoading);
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
@@ -296,11 +293,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
   const openSearch = useQuickSearchStore((s) => s.openModal);
   const localVaultItems = useLocalVaultStore((s) => s.items);
   const vaultQuery = useVaultItemsQuery({ limit: 1 }, isAuthenticated);
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
+  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
   useEffect(() => {
     void useSidebarStore.persist.rehydrate();
@@ -314,50 +307,50 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
     : 0;
 
   const exploreItems: NavItem[] = EXPLORE_NAV.map((item) => {
-    if (item.href === "/guides" && counts) return { ...item, count: counts.guides };
-    if (item.href === "/tools" && counts) return { ...item, count: counts.tools };
-    if (item.href === "/skills" && counts && typeof counts.skills === "number") {
+    if (item.href === '/guides' && counts) return { ...item, count: counts.guides };
+    if (item.href === '/tools' && counts) return { ...item, count: counts.tools };
+    if (item.href === '/skills' && counts && typeof counts.skills === 'number') {
       return { ...item, count: counts.skills };
     }
-    if (item.href === "/news" && counts) return { ...item, count: counts.news };
+    if (item.href === '/news' && counts) return { ...item, count: counts.news };
     return item;
   });
 
   const workspaceItems: NavItem[] = [
     {
-      href: "/vault",
-      label: "내 보관함",
+      href: '/vault',
+      label: '내 보관함',
       icon: VaultNavIcon,
-      match: (p) => p.startsWith("/vault"),
+      match: (p) => p.startsWith('/vault'),
       count: savedCount > 0 ? savedCount : undefined,
     },
     ...(isAuthenticated
       ? [
           {
-            href: "/settings",
-            label: "설정",
+            href: '/settings',
+            label: '설정',
             icon: SettingsNavIcon,
-            match: (p: string) => p.startsWith("/settings"),
+            match: (p: string) => p.startsWith('/settings'),
           },
         ]
       : []),
   ];
 
-  const userInitial = user?.nickname?.slice(0, 1).toUpperCase() ?? "A";
+  const userInitial = user?.nickname?.slice(0, 1).toUpperCase() ?? 'A';
 
   return (
     <aside
       aria-label="주 사이드바"
       className={cn(
-        "sticky top-0 hidden h-dvh shrink-0 flex-col overflow-x-hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-out md:flex",
-        collapsed ? "w-16" : "w-60",
+        'sticky top-0 hidden h-dvh shrink-0 flex-col overflow-x-hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200 ease-out md:flex',
+        collapsed ? 'w-16' : 'w-60',
       )}
     >
       {/* Top: Brand & Collapse Toggle */}
       <div
         className={cn(
-          "flex h-14 shrink-0 items-center gap-2 overflow-hidden px-3",
-          collapsed ? "justify-center" : "justify-between",
+          'flex h-14 shrink-0 items-center gap-2 overflow-hidden px-3',
+          collapsed ? 'justify-center' : 'justify-between',
         )}
       >
         {collapsed ? (
@@ -381,11 +374,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
               aria-expanded={true}
               className="shrink-0"
             >
-              <SidebarSimple
-                className="h-[18px] w-[18px]"
-                weight="regular"
-                aria-hidden="true"
-              />
+              <SidebarSimple className="h-[18px] w-[18px]" weight="regular" aria-hidden="true" />
             </Button>
           </>
         )}
@@ -403,11 +392,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
                 aria-expanded={false}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground [-webkit-tap-highlight-color:transparent] transition-colors duration-150 ease-out hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
-                <SidebarSimple
-                  weight="regular"
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px]"
-                />
+                <SidebarSimple weight="regular" aria-hidden="true" className="h-[18px] w-[18px]" />
               </button>
             </TooltipTrigger>
             <TooltipContent side="right">사이드바 펼치기</TooltipContent>
@@ -438,11 +423,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
             aria-label="빠른 검색 ⌘K 열기"
             className="flex h-9 w-full items-center gap-2 rounded-lg border border-border/80 bg-surface-sunken px-3 text-xs text-muted-foreground [-webkit-tap-highlight-color:transparent] transition-[color,background-color,border-color] duration-150 ease-out hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
-            <MagnifyingGlass
-              className="h-4 w-4 shrink-0"
-              weight="regular"
-              aria-hidden="true"
-            />
+            <MagnifyingGlass className="h-4 w-4 shrink-0" weight="regular" aria-hidden="true" />
             <span className="truncate">빠른 검색</span>
             <kbd className="ms-auto rounded-xs border border-border bg-card px-2 py-1 font-mono text-[10px] tabular-nums text-muted-foreground">
               ⌘K
@@ -451,15 +432,10 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
         </div>
       )}
 
-      {collapsed ? (
-        <div aria-hidden="true" className="mx-auto my-2 h-px w-5 bg-separator" />
-      ) : null}
+      {collapsed ? <div aria-hidden="true" className="mx-auto my-2 h-px w-5 bg-separator" /> : null}
 
       {/* Primary & Workspace Navigation */}
-      <nav
-        aria-label="주 메뉴"
-        className="flex-1 overflow-y-auto overscroll-contain px-3 py-1"
-      >
+      <nav aria-label="주 메뉴" className="flex-1 overflow-y-auto overscroll-contain px-3 py-1">
         {!collapsed ? (
           <p className="whitespace-nowrap px-3 pb-2 text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
             탐색
@@ -467,17 +443,12 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
         ) : null}
         <div className="flex flex-col gap-1">
           {exploreItems.map((item) => (
-            <NavLink
-              key={item.href}
-              item={item}
-              pathname={pathname}
-              collapsed={collapsed}
-            />
+            <NavLink key={item.href} item={item} pathname={pathname} collapsed={collapsed} />
           ))}
         </div>
 
         {!collapsed ? (
-          pathname.startsWith("/skills") ? (
+          pathname.startsWith('/skills') ? (
             <SidebarSkillDomainSection pathname={pathname} />
           ) : (
             <Suspense fallback={<SidebarDomainSectionSkeleton />}>
@@ -490,7 +461,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
           <div aria-hidden="true" className="mx-auto my-2 h-px w-5 bg-separator" />
         ) : null}
 
-        <div className={collapsed ? "" : "mt-6"}>
+        <div className={collapsed ? '' : 'mt-6'}>
           {!collapsed ? (
             <p className="whitespace-nowrap px-3 pb-2 text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
               워크스페이스
@@ -498,12 +469,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
           ) : null}
           <div className="flex flex-col gap-1">
             {workspaceItems.map((item) => (
-              <NavLink
-                key={item.href}
-                item={item}
-                pathname={pathname}
-                collapsed={collapsed}
-              />
+              <NavLink key={item.href} item={item} pathname={pathname} collapsed={collapsed} />
             ))}
           </div>
         </div>
@@ -512,30 +478,28 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
       {/* Bottom: Account & Theme */}
       <div
         className={cn(
-          "flex shrink-0 border-t border-separator p-3",
-          collapsed
-            ? "flex-col items-center gap-1.5"
-            : "items-center justify-between gap-2",
+          'flex shrink-0 border-t border-separator p-3',
+          collapsed ? 'flex-col items-center gap-1.5' : 'items-center justify-between gap-2',
         )}
       >
         {authLoading ? (
           <Skeleton
             role="status"
             aria-label="계정 정보 확인 중"
-            className={cn("h-9", collapsed ? "w-9 rounded-lg" : "flex-1 rounded-md")}
+            className={cn('h-9', collapsed ? 'w-9 rounded-lg' : 'flex-1 rounded-md')}
           />
         ) : isAuthenticated && user ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
-                variant={collapsed ? "ghost" : "outline"}
+                variant={collapsed ? 'ghost' : 'outline'}
                 size="sm"
                 aria-label="계정 메뉴 열기"
                 className={cn(
-                  "h-9 min-w-0",
+                  'h-9 min-w-0',
                   collapsed
-                    ? "w-9 justify-center rounded-lg px-0"
-                    : "flex-1 justify-start gap-2 px-2",
+                    ? 'w-9 justify-center rounded-lg px-0'
+                    : 'flex-1 justify-start gap-2 px-2',
                 )}
               >
                 <span
@@ -544,9 +508,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
                 >
                   {userInitial}
                 </span>
-                {!collapsed ? (
-                  <span className="truncate text-xs">{user.nickname}</span>
-                ) : null}
+                {!collapsed ? <span className="truncate text-xs">{user.nickname}</span> : null}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start">
@@ -576,11 +538,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
                 className="h-9 w-9 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground"
               >
                 <Link href="/login" aria-label="계정 · 동기화">
-                  <CloudArrowUp
-                    className="h-[18px] w-[18px]"
-                    weight="regular"
-                    aria-hidden="true"
-                  />
+                  <CloudArrowUp className="h-[18px] w-[18px]" weight="regular" aria-hidden="true" />
                 </Link>
               </Button>
             </TooltipTrigger>
@@ -598,11 +556,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
                 className="h-9 min-w-0 flex-1 justify-start gap-2 px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground"
               >
                 <Link href="/login" title="로그인하면 보관함이 동기화돼요">
-                  <CloudArrowUp
-                    className="h-4 w-4 shrink-0"
-                    weight="regular"
-                    aria-hidden="true"
-                  />
+                  <CloudArrowUp className="h-4 w-4 shrink-0" weight="regular" aria-hidden="true" />
                   <span className="truncate">계정 · 동기화</span>
                 </Link>
               </Button>
@@ -613,8 +567,8 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
 
         <ThemeToggle
           className={cn(
-            "text-muted-foreground hover:text-foreground",
-            collapsed && "h-9 w-9 rounded-lg",
+            'text-muted-foreground hover:text-foreground',
+            collapsed && 'h-9 w-9 rounded-lg',
           )}
         />
       </div>

@@ -1,1 +1,1 @@
-export * from "./AdminLoginForm";
+export * from './AdminLoginForm';

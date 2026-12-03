@@ -1,1 +1,1 @@
-export * from "./ReportModal";
+export * from './ReportModal';

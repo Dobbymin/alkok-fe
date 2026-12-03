@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Folder, FolderPlus, Pencil, Trash2 } from "lucide-react";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Folder, FolderPlus, Pencil, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import {
   useCreateVaultFolderMutation,
   useDeleteVaultFolderMutation,
   useRenameVaultFolderMutation,
   type VaultFolder,
-} from "@/entities/vault";
-import { cn } from "@alkok/core";
+} from '@/entities/vault';
+import { cn } from '@alkok/core';
 import {
   Button,
   Input,
@@ -21,13 +21,13 @@ import {
   SelectValue,
   Skeleton,
   toast,
-} from "@alkok/ui";
+} from '@alkok/ui';
 import {
   vaultFolderNameSchema,
   type VaultFolderNameFormValues,
-} from "../model/vault-manage.schema";
+} from '../model/vault-manage.schema';
 
-const ALL_FOLDERS_VALUE = "__ALL__";
+const ALL_FOLDERS_VALUE = '__ALL__';
 
 export interface VaultFolderSidebarProps {
   folders: VaultFolder[];
@@ -50,25 +50,25 @@ export const VaultFolderSidebar = ({
 
   const createForm = useForm<VaultFolderNameFormValues>({
     resolver: zodResolver(vaultFolderNameSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
-    defaultValues: { name: "" },
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    defaultValues: { name: '' },
   });
 
   const renameForm = useForm<VaultFolderNameFormValues>({
     resolver: zodResolver(vaultFolderNameSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
-    defaultValues: { name: "" },
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    defaultValues: { name: '' },
   });
 
   const handleCreate = async (values: VaultFolderNameFormValues) => {
     try {
       await createFolder.mutateAsync(values.name.trim());
       createForm.reset();
-      toast.success("폴더를 만들었어요.");
+      toast.success('폴더를 만들었어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "폴더를 만들지 못했어요.");
+      toast.error(err instanceof Error ? err.message : '폴더를 만들지 못했어요.');
     }
   };
 
@@ -81,9 +81,9 @@ export const VaultFolderSidebar = ({
       });
       setEditingId(null);
       renameForm.reset();
-      toast.success("폴더 이름을 변경했어요.");
+      toast.success('폴더 이름을 변경했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "폴더 이름을 변경하지 못했어요.");
+      toast.error(err instanceof Error ? err.message : '폴더 이름을 변경하지 못했어요.');
     }
   };
 
@@ -91,37 +91,31 @@ export const VaultFolderSidebar = ({
     try {
       await deleteFolder.mutateAsync(id);
       if (selectedFolderId === id) {
-        onSelectFolder("");
+        onSelectFolder('');
       }
-      toast.success("폴더를 삭제했어요.");
+      toast.success('폴더를 삭제했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "폴더를 삭제하지 못했어요.");
+      toast.error(err instanceof Error ? err.message : '폴더를 삭제하지 못했어요.');
     }
   };
 
   return (
     <aside className="flex flex-col gap-3 rounded-xl border border-transparent bg-surface-sunken p-3 dark:border-border">
       <div className="flex items-center justify-between">
-        <h2 className="text-xs font-semibold text-muted-foreground">
-          폴더
-        </h2>
+        <h2 className="text-xs font-semibold text-muted-foreground">폴더</h2>
       </div>
 
       <div className="flex flex-col gap-1">
-        <form
-          noValidate
-          onSubmit={createForm.handleSubmit(handleCreate)}
-          className="flex gap-2"
-        >
+        <form noValidate onSubmit={createForm.handleSubmit(handleCreate)} className="flex gap-2">
           <Input
             placeholder="새 폴더 이름"
             aria-label="새 폴더 이름"
             aria-invalid={Boolean(createForm.formState.errors.name)}
             aria-describedby={
-              createForm.formState.errors.name ? "vault-folder-create-error" : undefined
+              createForm.formState.errors.name ? 'vault-folder-create-error' : undefined
             }
             className="min-w-0 flex-1"
-            {...createForm.register("name")}
+            {...createForm.register('name')}
           />
           <Button
             type="submit"
@@ -135,11 +129,7 @@ export const VaultFolderSidebar = ({
           </Button>
         </form>
         {createForm.formState.errors.name ? (
-          <p
-            id="vault-folder-create-error"
-            role="alert"
-            className="text-xs text-destructive"
-          >
+          <p id="vault-folder-create-error" role="alert" className="text-xs text-destructive">
             {createForm.formState.errors.name.message}
           </p>
         ) : null}
@@ -149,13 +139,13 @@ export const VaultFolderSidebar = ({
       <div className="md:hidden">
         <Select
           value={selectedFolderId || ALL_FOLDERS_VALUE}
-          onValueChange={(v) =>
-            onSelectFolder(v === ALL_FOLDERS_VALUE ? "" : v)
-          }
+          onValueChange={(v) => onSelectFolder(v === ALL_FOLDERS_VALUE ? '' : v)}
         >
           <SelectTrigger aria-label="폴더 선택">
             <SelectValue>
-              {selectedFolderId ? folders.find((f) => f.id === selectedFolderId)?.name : "전체 항목"}
+              {selectedFolderId
+                ? folders.find((f) => f.id === selectedFolderId)?.name
+                : '전체 항목'}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -173,12 +163,12 @@ export const VaultFolderSidebar = ({
       <nav aria-label="보관함 폴더" className="hidden flex-col gap-1 md:flex">
         <button
           type="button"
-          onClick={() => onSelectFolder("")}
+          onClick={() => onSelectFolder('')}
           className={cn(
-            "flex items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring",
-            selectedFolderId === ""
-              ? "bg-accent font-medium text-accent-foreground"
-              : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+            'flex items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring',
+            selectedFolderId === ''
+              ? 'bg-accent font-medium text-accent-foreground'
+              : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
           )}
         >
           <span className="flex items-center gap-2">
@@ -211,7 +201,7 @@ export const VaultFolderSidebar = ({
                         : undefined
                     }
                     autoFocus
-                    {...renameForm.register("name")}
+                    {...renameForm.register('name')}
                   />
                   <Button type="submit" className="shrink-0">
                     확인
@@ -231,10 +221,10 @@ export const VaultFolderSidebar = ({
               <div
                 key={folder.id}
                 className={cn(
-                  "group flex items-center justify-between rounded-md px-3 py-2 text-sm transition-colors",
+                  'group flex items-center justify-between rounded-md px-3 py-2 text-sm transition-colors',
                   selectedFolderId === folder.id
-                    ? "bg-accent font-medium text-accent-foreground"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                    ? 'bg-accent font-medium text-accent-foreground'
+                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
                 )}
               >
                 <button

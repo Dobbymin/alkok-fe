@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope, UserProfile, UserRole, UserStatus } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope, UserProfile, UserRole, UserStatus } from '@alkok/core';
 
 export interface AdminUserListParams {
   q?: string;
@@ -9,7 +9,7 @@ export interface AdminUserListParams {
 
 export const adminUsersApi = {
   list(params: AdminUserListParams = {}) {
-    return apiClient.get<ApiEnvelope<UserProfile[]>>("/api/v1/admin/users", {
+    return apiClient.get<ApiEnvelope<UserProfile[]>>('/api/v1/admin/users', {
       params: {
         q: params.q || undefined,
         page: params.page ?? 1,
@@ -18,15 +18,11 @@ export const adminUsersApi = {
     });
   },
   updateRole(id: string, role: UserRole) {
-    return apiClient.patch<ApiEnvelope<UserProfile>>(
-      `/api/v1/admin/users/${id}/role`,
-      { role },
-    );
+    return apiClient.patch<ApiEnvelope<UserProfile>>(`/api/v1/admin/users/${id}/role`, { role });
   },
-  updateStatus(id: string, status: Extract<UserStatus, "ACTIVE" | "SUSPENDED">) {
-    return apiClient.patch<ApiEnvelope<UserProfile>>(
-      `/api/v1/admin/users/${id}/status`,
-      { status },
-    );
+  updateStatus(id: string, status: Extract<UserStatus, 'ACTIVE' | 'SUSPENDED'>) {
+    return apiClient.patch<ApiEnvelope<UserProfile>>(`/api/v1/admin/users/${id}/status`, {
+      status,
+    });
   },
 };

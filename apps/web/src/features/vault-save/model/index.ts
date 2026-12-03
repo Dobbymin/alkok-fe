@@ -1,1 +1,1 @@
-export * from "./vault-save.schema";
+export * from './vault-save.schema';

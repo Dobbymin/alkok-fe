@@ -1,1 +1,1 @@
-export * from "./admin-review.schema";
+export * from './admin-review.schema';

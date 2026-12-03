@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope, ContentSummary, ContentType } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope, ContentSummary, ContentType } from '@alkok/core';
 
 export interface SearchSuggestItem {
   id: string;
@@ -10,7 +10,7 @@ export interface SearchSuggestItem {
 
 export interface SearchParams {
   q: string;
-  type?: ContentType | "VAULT" | "ALL";
+  type?: ContentType | 'VAULT' | 'ALL';
   workDomain?: string;
   validOnly?: boolean;
   page?: number;
@@ -29,18 +29,17 @@ export interface SearchResponsePayload {
 
 export const searchApi = {
   suggest(q: string) {
-    return apiClient.get<ApiEnvelope<SearchSuggestItem[]>>(
-      "/api/v1/search/suggest",
-      { params: { q } },
-    );
+    return apiClient.get<ApiEnvelope<SearchSuggestItem[]>>('/api/v1/search/suggest', {
+      params: { q },
+    });
   },
   search(params: SearchParams) {
-    return apiClient.get<ApiEnvelope<SearchResponsePayload>>("/api/v1/search", {
+    return apiClient.get<ApiEnvelope<SearchResponsePayload>>('/api/v1/search', {
       params: {
         q: params.q,
-        type: params.type && params.type !== "ALL" ? params.type : undefined,
+        type: params.type && params.type !== 'ALL' ? params.type : undefined,
         workDomain: params.workDomain || undefined,
-        validOnly: params.validOnly ? "true" : undefined,
+        validOnly: params.validOnly ? 'true' : undefined,
         page: params.page ?? 1,
         limit: params.limit ?? 20,
       },

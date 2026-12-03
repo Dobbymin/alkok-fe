@@ -1,2 +1,2 @@
-export * from "./auth.store";
-export * from "./AuthProvider";
+export * from './auth.store';
+export * from './AuthProvider';

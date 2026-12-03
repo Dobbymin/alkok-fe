@@ -1,44 +1,26 @@
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  ShieldAlert,
-} from "lucide-react";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { ContentCard, VerificationBadge } from "@/entities/content";
-import { GuideToc, PromptCopyBlock, SafeMarkdown } from "@/entities/guide";
-import { DIFFICULTY_LABELS } from "@/entities/taxonomy";
-import { HelpfulButton } from "@/features/content-helpful";
-import { ReportModal } from "@/features/content-report";
-import { BookmarkAction } from "@/features/vault-save";
-import type {
-  GuideDetailData,
-  GuideMistakeCategory,
-  PricingModel,
-} from "@alkok/core";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  ErrorState,
-} from "@alkok/ui";
+import { AlertTriangle, CheckCircle2, Clock, ExternalLink, ShieldAlert } from 'lucide-react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { ContentCard, VerificationBadge } from '@/entities/content';
+import { GuideToc, PromptCopyBlock, SafeMarkdown } from '@/entities/guide';
+import { DIFFICULTY_LABELS } from '@/entities/taxonomy';
+import { HelpfulButton } from '@/features/content-helpful';
+import { ReportModal } from '@/features/content-report';
+import { BookmarkAction } from '@/features/vault-save';
+import type { GuideDetailData, GuideMistakeCategory, PricingModel } from '@alkok/core';
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, ErrorState } from '@alkok/ui';
 
 const PRICING_LABELS: Record<PricingModel, string> = {
-  FREE: "무료",
-  FREEMIUM: "무료+유료",
-  PAID: "유료",
+  FREE: '무료',
+  FREEMIUM: '무료+유료',
+  PAID: '유료',
 };
 
 const MISTAKE_CATEGORY_LABELS: Record<GuideMistakeCategory, string> = {
-  SECURITY: "보안 주의",
-  HALLUCINATION: "거짓 정보(환각) 방지",
-  FREE_LIMIT: "무료 한도",
-  WORKFLOW: "워크플로",
+  SECURITY: '보안 주의',
+  HALLUCINATION: '거짓 정보(환각) 방지',
+  FREE_LIMIT: '무료 한도',
+  WORKFLOW: '워크플로',
 };
 
 export interface GuideDetailPageProps {
@@ -72,17 +54,15 @@ export default function GuideDetailPage({
 
   const headings = [
     ...(guide.toc ?? []),
-    ...(guide.prompts.length > 0
-      ? [{ id: "prompts", text: "바로 쓰는 프롬프트", level: 2 }]
-      : []),
+    ...(guide.prompts.length > 0 ? [{ id: 'prompts', text: '바로 쓰는 프롬프트', level: 2 }] : []),
     ...(beforeAfterExamples.length > 0
-      ? [{ id: "before-after", text: "Before / After 실행 예시", level: 2 }]
+      ? [{ id: 'before-after', text: 'Before / After 실행 예시', level: 2 }]
       : []),
     ...(commonMistakes.length > 0
-      ? [{ id: "common-mistakes", text: "자주 하는 실수와 예방법", level: 2 }]
+      ? [{ id: 'common-mistakes', text: '자주 하는 실수와 예방법', level: 2 }]
       : []),
     ...(verificationChecklist.length > 0
-      ? [{ id: "verification-checklist", text: "결과 확인 체크리스트", level: 2 }]
+      ? [{ id: 'verification-checklist', text: '결과 확인 체크리스트', level: 2 }]
       : []),
   ];
 
@@ -110,19 +90,15 @@ export default function GuideDetailPage({
                 />
               )}
             </div>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-              {guide.title}
-            </h1>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{guide.title}</h1>
             <p className="text-base leading-[1.6] text-muted-foreground">{guide.summary}</p>
           </CardHeader>
           <CardContent className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">
-              난이도: {DIFFICULTY_LABELS[guide.difficulty]}
-            </Badge>
+            <Badge variant="secondary">난이도: {DIFFICULTY_LABELS[guide.difficulty]}</Badge>
             {guide.estimatedMinutes ? (
               <Badge variant="outline" className="tabular-nums">
-                <Clock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />
-                약 {guide.estimatedMinutes}분
+                <Clock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />약{' '}
+                {guide.estimatedMinutes}분
               </Badge>
             ) : null}
             <Badge variant="outline">{PRICING_LABELS[guide.pricingModel]}</Badge>
@@ -150,7 +126,7 @@ export default function GuideDetailPage({
               <PromptCopyBlock
                 key={prompt.id}
                 title={prompt.title}
-                content={prompt.content ?? prompt.prompt ?? ""}
+                content={prompt.content ?? prompt.prompt ?? ''}
                 variables={prompt.variables ?? []}
                 variableExamples={prompt.variableExamples}
                 expectedOutput={prompt.expectedOutput}
@@ -163,9 +139,7 @@ export default function GuideDetailPage({
         {/* 3.5 Before / After Examples */}
         {beforeAfterExamples.length > 0 ? (
           <section id="before-after" className="scroll-mt-20 flex flex-col gap-4">
-            <h2 className="text-xl font-bold tracking-tight">
-              Before / After 실행 예시
-            </h2>
+            <h2 className="text-xl font-bold tracking-tight">Before / After 실행 예시</h2>
             <div className="flex flex-col gap-4">
               {beforeAfterExamples.map((ex) => (
                 <Card key={ex.id}>
@@ -185,9 +159,7 @@ export default function GuideDetailPage({
                         </p>
                       </div>
                       <div className="rounded-lg border border-primary/30 bg-card p-3">
-                        <p className="text-xs font-semibold text-primary">
-                          After (AI 적용 결과)
-                        </p>
+                        <p className="text-xs font-semibold text-primary">After (AI 적용 결과)</p>
                         <p className="mt-1.5 whitespace-pre-wrap text-xs leading-[1.6] text-foreground">
                           {ex.afterOutput}
                         </p>
@@ -254,10 +226,7 @@ export default function GuideDetailPage({
 
         {/* 3.7 Verification Checklist */}
         {verificationChecklist.length > 0 ? (
-          <section
-            id="verification-checklist"
-            className="scroll-mt-20 flex flex-col gap-3"
-          >
+          <section id="verification-checklist" className="scroll-mt-20 flex flex-col gap-3">
             <Card>
               <CardHeader>
                 <CardTitle as="h2" className="flex items-center gap-2 text-base">
@@ -295,21 +264,14 @@ export default function GuideDetailPage({
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-transparent bg-surface-sunken p-4 dark:border-border">
           <Button asChild>
-            <a
-              href={guide.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={guide.sourceUrl} target="_blank" rel="noopener noreferrer">
               공식 사이트에서 바로 쓰기
               <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
             </a>
           </Button>
           {engagementSlot ?? (
             <div className="flex flex-wrap items-center gap-2">
-              <HelpfulButton
-                contentId={guide.id}
-                initialCount={guide.helpfulCount}
-              />
+              <HelpfulButton contentId={guide.id} initialCount={guide.helpfulCount} />
               <ReportModal contentId={guide.id} contentTitle={guide.title} />
             </div>
           )}

@@ -1,13 +1,10 @@
-"use client";
+'use client';
 
-import * as SelectPrimitive from "@radix-ui/react-select";
-import { Check, ChevronDown } from "lucide-react";
-import type { ComponentPropsWithoutRef } from "react";
-import { cn } from "@alkok/core";
-import {
-  fieldStateClassName,
-  fieldSurfaceClassName,
-} from "./field-styles";
+import * as SelectPrimitive from '@radix-ui/react-select';
+import { Check, ChevronDown } from 'lucide-react';
+import type { ComponentPropsWithoutRef } from 'react';
+import { cn } from '@alkok/core';
+import { fieldStateClassName, fieldSurfaceClassName } from './field-styles';
 
 export const Select = SelectPrimitive.Root;
 export const SelectGroup = SelectPrimitive.Group;
@@ -22,7 +19,7 @@ export const SelectTrigger = ({
     className={cn(
       fieldSurfaceClassName,
       fieldStateClassName,
-      "flex h-10 w-full items-center justify-between gap-2 pl-3 pr-2 py-1 text-sm data-[placeholder]:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate [&>span]:text-left",
+      'flex h-10 w-full items-center justify-between gap-2 pl-3 pr-2 py-1 text-sm data-[placeholder]:text-muted-foreground [&>span]:min-w-0 [&>span]:truncate [&>span]:text-left',
       className,
     )}
     {...props}
@@ -42,14 +39,14 @@ export const SelectTrigger = ({
 export const SelectContent = ({
   className,
   children,
-  position = "popper",
+  position = 'popper',
   ...props
 }: ComponentPropsWithoutRef<typeof SelectPrimitive.Content>) => (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       className={cn(
-        "relative z-50 max-h-80 min-w-32 origin-[var(--radix-select-content-transform-origin)] overflow-y-auto overscroll-contain rounded-lg border border-transparent bg-surface-raised text-popover-foreground shadow-elevated",
-        position === "popper" && "translate-y-1",
+        'relative z-50 max-h-80 min-w-32 origin-[var(--radix-select-content-transform-origin)] overflow-y-auto overscroll-contain rounded-lg border border-transparent bg-surface-raised text-popover-foreground shadow-elevated',
+        position === 'popper' && 'translate-y-1',
         className,
       )}
       position={position}
@@ -67,7 +64,7 @@ export const SelectItem = ({
 }: ComponentPropsWithoutRef<typeof SelectPrimitive.Item>) => (
   <SelectPrimitive.Item
     className={cn(
-      "flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 text-sm outline-none [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus:bg-accent focus:text-accent-foreground data-[state=checked]:font-medium data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      'flex w-full cursor-pointer select-none items-center gap-2 rounded-md px-2 py-2 text-sm outline-none [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus:bg-accent focus:text-accent-foreground data-[state=checked]:font-medium data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
       className,
     )}
     {...props}

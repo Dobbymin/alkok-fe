@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 export interface CompareSelectionItem {
   slug: string;
@@ -15,11 +15,11 @@ export interface CompareState {
   clear: () => void;
 }
 
-export const COMPARE_STORAGE_KEY = "alkok-compare-storage";
+export const COMPARE_STORAGE_KEY = 'alkok-compare-storage';
 
 export function getCompareMaxLimit(isMobile?: boolean): number {
-  if (typeof isMobile === "boolean") return isMobile ? 3 : 4;
-  if (typeof window !== "undefined" && window.innerWidth < 768) return 3;
+  if (typeof isMobile === 'boolean') return isMobile ? 3 : 4;
+  if (typeof window !== 'undefined' && window.innerWidth < 768) return 3;
   return 4;
 }
 
@@ -61,7 +61,7 @@ export const useCompareStore = create<CompareState>()(
 
 export function resetCompareStore(): void {
   useCompareStore.setState({ selectedItems: [] });
-  if (typeof window !== "undefined") {
+  if (typeof window !== 'undefined') {
     useCompareStore.persist.clearStorage();
   }
 }

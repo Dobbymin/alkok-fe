@@ -1,1 +1,1 @@
-export * from "./ManualUrlIngestDialog";
+export * from './ManualUrlIngestDialog';

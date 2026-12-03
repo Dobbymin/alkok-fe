@@ -1,4 +1,4 @@
-import { Skeleton } from "@alkok/ui";
+import { Skeleton } from '@alkok/ui';
 
 export default function SettingsLoading() {
   return (

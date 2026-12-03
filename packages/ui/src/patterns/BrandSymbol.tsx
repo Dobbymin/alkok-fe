@@ -1,4 +1,4 @@
-import { cn } from "@alkok/core";
+import { cn } from '@alkok/core';
 
 export const BrandSymbol = ({ className }: { className?: string }) => (
   <svg
@@ -7,7 +7,7 @@ export const BrandSymbol = ({ className }: { className?: string }) => (
     viewBox="0 0 64 64"
     fill="none"
     aria-hidden="true"
-    className={cn("h-6 w-6 shrink-0", className)}
+    className={cn('h-6 w-6 shrink-0', className)}
   >
     <rect width="64" height="64" rx="16" fill="#2563EB" />
     <path
@@ -54,16 +54,8 @@ export const BrandSymbol = ({ className }: { className?: string }) => (
         <path d="M-4.6 -1V-8.4M0 0.2V-8.4M4.6 -1V-8.4" />
         <path d="M-4.6 -8.4C-4.6 -11.8 -2.3 -13 0 -13C2.3 -13 4.6 -11.8 4.6 -8.4" />
       </g>
-      <path
-        d="M-4.6 -8.4C-4.6 -11.8 -2.3 -13 0 -13C2.3 -13 4.6 -11.8 4.6 -8.4Z"
-        fill="#E2E8F0"
-      />
-      <path
-        d="M0 -12.4V-25.2"
-        stroke="#F8FAFC"
-        strokeWidth="4.2"
-        strokeLinecap="round"
-      />
+      <path d="M-4.6 -8.4C-4.6 -11.8 -2.3 -13 0 -13C2.3 -13 4.6 -11.8 4.6 -8.4Z" fill="#E2E8F0" />
+      <path d="M0 -12.4V-25.2" stroke="#F8FAFC" strokeWidth="4.2" strokeLinecap="round" />
     </g>
     <line
       x1="30.8"

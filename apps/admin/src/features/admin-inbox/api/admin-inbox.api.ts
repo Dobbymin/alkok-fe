@@ -1,4 +1,4 @@
-import { apiClient } from "@alkok/core";
+import { apiClient } from '@alkok/core';
 import type {
   ApiEnvelope,
   ContentSummary,
@@ -6,7 +6,7 @@ import type {
   PublishStatus,
   SourceType,
   VerificationStatus,
-} from "@alkok/core";
+} from '@alkok/core';
 
 export interface InboxQueueItem {
   id: string;
@@ -50,16 +50,14 @@ export interface InboxDraftPatch {
 
 export const adminInboxApi = {
   list() {
-    return apiClient.get<ApiEnvelope<InboxQueueItem[]>>("/api/v1/admin/inbox");
+    return apiClient.get<ApiEnvelope<InboxQueueItem[]>>('/api/v1/admin/inbox');
   },
   getDetail(id: string) {
-    return apiClient.get<ApiEnvelope<InboxReviewDetail>>(
-      `/api/v1/admin/inbox/${id}`,
-    );
+    return apiClient.get<ApiEnvelope<InboxReviewDetail>>(`/api/v1/admin/inbox/${id}`);
   },
   manualUrl(url: string) {
     return apiClient.post<ApiEnvelope<{ jobId: string; contentId?: string }>>(
-      "/api/v1/admin/inbox/manual-url",
+      '/api/v1/admin/inbox/manual-url',
       { url },
     );
   },
@@ -70,15 +68,11 @@ export const adminInboxApi = {
     );
   },
   reject(id: string, reason?: string) {
-    return apiClient.post<ApiEnvelope<ContentSummary>>(
-      `/api/v1/admin/inbox/${id}/reject`,
-      { reason },
-    );
+    return apiClient.post<ApiEnvelope<ContentSummary>>(`/api/v1/admin/inbox/${id}/reject`, {
+      reason,
+    });
   },
   saveDraft(id: string, payload: InboxDraftPatch) {
-    return apiClient.patch<ApiEnvelope<ContentSummary>>(
-      `/api/v1/admin/contents/${id}`,
-      payload,
-    );
+    return apiClient.patch<ApiEnvelope<ContentSummary>>(`/api/v1/admin/contents/${id}`, payload);
   },
 };

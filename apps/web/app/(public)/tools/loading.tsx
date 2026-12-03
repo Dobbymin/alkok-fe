@@ -1,13 +1,9 @@
-import { ContentCardSkeleton } from "@/entities/content";
-import { Skeleton } from "@alkok/ui";
+import { ContentCardSkeleton } from '@/entities/content';
+import { Skeleton } from '@alkok/ui';
 
 export default function ToolsLoading() {
   return (
-    <div
-      role="status"
-      aria-label="AI 도구 디렉터리 불러오는 중"
-      className="flex flex-col gap-6"
-    >
+    <div role="status" aria-label="AI 도구 디렉터리 불러오는 중" className="flex flex-col gap-6">
       <div className="space-y-2">
         <Skeleton className="h-8 w-52" />
         <Skeleton className="h-4 w-80 max-w-full" />

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { apiClient, clearAccessToken, setAccessToken } from "../api";
-import type { ApiEnvelope, UserProfile } from "../types";
+import { create } from 'zustand';
+import { apiClient, clearAccessToken, setAccessToken } from '../api';
+import type { ApiEnvelope, UserProfile } from '../types';
 
 export interface AuthState {
   user: UserProfile | null;
@@ -45,9 +45,11 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   refreshSession: async () => {
     set({ isLoading: true });
     try {
-      const res = await apiClient.post<
-        ApiEnvelope<{ accessToken: string; user: UserProfile }>
-      >("/api/v1/auth/refresh", undefined, { skipAuthRefresh: true });
+      const res = await apiClient.post<ApiEnvelope<{ accessToken: string; user: UserProfile }>>(
+        '/api/v1/auth/refresh',
+        undefined,
+        { skipAuthRefresh: true },
+      );
       setAccessToken(res.data.accessToken);
       set({ user: res.data.user });
       return res.data.user;
@@ -60,7 +62,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   },
   logout: async () => {
     try {
-      await apiClient.post("/api/v1/auth/logout", undefined, {
+      await apiClient.post('/api/v1/auth/logout', undefined, {
         skipAuthRefresh: true,
       });
     } catch {
@@ -74,8 +76,7 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
   },
 }));
 
-export const selectIsAuthenticated = (state: AuthState): boolean =>
-  state.user !== null;
+export const selectIsAuthenticated = (state: AuthState): boolean => state.user !== null;
 
 export function resetAuthStore(): void {
   clearAccessToken();

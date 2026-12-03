@@ -1,20 +1,16 @@
-"use client";
+'use client';
 
-import { ArrowLeft, Bookmark, RotateCcw, Search, X } from "lucide-react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ContentCard, VerificationBadge } from "@/entities/content";
-import { SkillSpecCard } from "@/entities/skill";
-import {
-  AI_USES,
-  SOURCE_TYPE_LABELS,
-  WORK_DOMAINS,
-} from "@/entities/taxonomy";
-import { ToolSpecCard } from "@/entities/tool";
-import { useLocalVaultStore, useVaultItemsQuery } from "@/entities/vault";
-import { CompareToggleButton, CompareTray } from "@/features/tool-compare";
-import { BookmarkAction } from "@/features/vault-save";
+import { ArrowLeft, Bookmark, RotateCcw, Search, X } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { ContentCard, VerificationBadge } from '@/entities/content';
+import { SkillSpecCard } from '@/entities/skill';
+import { AI_USES, SOURCE_TYPE_LABELS, WORK_DOMAINS } from '@/entities/taxonomy';
+import { ToolSpecCard } from '@/entities/tool';
+import { useLocalVaultStore, useVaultItemsQuery } from '@/entities/vault';
+import { CompareToggleButton, CompareTray } from '@/features/tool-compare';
+import { BookmarkAction } from '@/features/vault-save';
 import {
   cn,
   selectIsAuthenticated,
@@ -23,7 +19,7 @@ import {
   type NewsDetailData,
   type SkillDetailData,
   type ToolDetailData,
-} from "@alkok/core";
+} from '@alkok/core';
 import {
   Button,
   EmptyState,
@@ -33,12 +29,12 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
-const ALL_FILTER_VALUE = "__ALL__";
-import { AlkokHeroMark } from "./AlkokHeroMark";
+const ALL_FILTER_VALUE = '__ALL__';
+import { AlkokHeroMark } from './AlkokHeroMark';
 
-export type HomeCatalogTab = "guides" | "tools" | "skills" | "news";
+export type HomeCatalogTab = 'guides' | 'tools' | 'skills' | 'news';
 
 export interface HomeCatalogPayload {
   guides: ContentSummary[];
@@ -55,13 +51,10 @@ export interface HomePageProps {
   initialCatalog?: HomeCatalogPayload | null;
 }
 
-const VALID_TABS = new Set<HomeCatalogTab>(["guides", "tools", "skills", "news"]);
+const VALID_TABS = new Set<HomeCatalogTab>(['guides', 'tools', 'skills', 'news']);
 const DOMAIN_SLUG_SET = new Set<string>(WORK_DOMAINS.map((d) => d.slug));
 
-function matchesSearchText(
-  q: string,
-  parts: Array<string | null | undefined>,
-): boolean {
+function matchesSearchText(q: string, parts: Array<string | null | undefined>): boolean {
   if (!q) return true;
   const lower = q.toLowerCase();
   return parts.some((part) => part?.toLowerCase().includes(lower));
@@ -87,22 +80,22 @@ function getLatestVerifiedDate(
 
 const USAGE_STEPS = [
   {
-    step: "01",
-    title: "막힌 업무 찾기",
+    step: '01',
+    title: '막힌 업무 찾기',
     description:
-      "회의록·보고서·엑셀 등 지금 해결할 업무를 검색하거나 좌측 업무별 탐색에서 고릅니다.",
+      '회의록·보고서·엑셀 등 지금 해결할 업무를 검색하거나 좌측 업무별 탐색에서 고릅니다.',
   },
   {
-    step: "02",
-    title: "프롬프트·도구 바로 적용",
+    step: '02',
+    title: '프롬프트·도구 바로 적용',
     description:
-      "가이드의 빈칸만 채우면 되는 프롬프트를 복사해 쓰거나, AI 도구 비교에서 무료 한도·한국어 지원을 확인합니다.",
+      '가이드의 빈칸만 채우면 되는 프롬프트를 복사해 쓰거나, AI 도구 비교에서 무료 한도·한국어 지원을 확인합니다.',
   },
   {
-    step: "03",
-    title: "보관함에 콕 저장",
+    step: '03',
+    title: '보관함에 콕 저장',
     description:
-      "자주 쓰는 가이드와 외부 AI 링크를 로그인 없이도 브라우저 보관함에 저장해 두고 다시 꺼내 씁니다.",
+      '자주 쓰는 가이드와 외부 AI 링크를 로그인 없이도 브라우저 보관함에 저장해 두고 다시 꺼내 씁니다.',
   },
 ] as const;
 
@@ -110,7 +103,7 @@ const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-const HOME_SEARCH_INPUT_ID = "home-catalog-search";
+const HOME_SEARCH_INPUT_ID = 'home-catalog-search';
 
 export default function HomePage({ initialCatalog }: HomePageProps) {
   const router = useRouter();
@@ -119,17 +112,13 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const localVaultItems = useLocalVaultStore((s) => s.items);
   const vaultQuery = useVaultItemsQuery({ limit: 50 }, isAuthenticated);
-  const mounted = useSyncExternalStore(
-    emptySubscribe,
-    getClientSnapshot,
-    getServerSnapshot,
-  );
+  const mounted = useSyncExternalStore(emptySubscribe, getClientSnapshot, getServerSnapshot);
 
-  const rawTab = searchParams.get("tab");
-  const activeDomainSlug = searchParams.get("domain") ?? "";
-  const activeUseFilter = searchParams.get("use") ?? "";
-  const urlQuery = searchParams.get("q") ?? "";
-  const savedOnly = searchParams.get("saved") === "1";
+  const rawTab = searchParams.get('tab');
+  const activeDomainSlug = searchParams.get('domain') ?? '';
+  const activeUseFilter = searchParams.get('use') ?? '';
+  const urlQuery = searchParams.get('q') ?? '';
+  const savedOnly = searchParams.get('saved') === '1';
 
   const [searchDraft, setSearchDraft] = useState(urlQuery);
   const [prevUrlQuery, setPrevUrlQuery] = useState(urlQuery);
@@ -145,13 +134,13 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
       if (
         target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT" ||
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
           target.isContentEditable)
       ) {
         return;
@@ -159,22 +148,22 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
       e.preventDefault();
       document.getElementById(HOME_SEARCH_INPUT_ID)?.focus();
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   const updateParams = useCallback(
     (patch: Record<string, string | null>) => {
       const next = new URLSearchParams(searchParams.toString());
       for (const [key, value] of Object.entries(patch)) {
-        if (!value || (key === "tab" && value === "guides" && !next.get("domain"))) {
+        if (!value || (key === 'tab' && value === 'guides' && !next.get('domain'))) {
           next.delete(key);
         } else {
           next.set(key, value);
         }
       }
       const qs = next.toString();
-      router.replace(qs ? `/?${qs}` : "/", { scroll: false });
+      router.replace(qs ? `/?${qs}` : '/', { scroll: false });
     },
     [router, searchParams],
   );
@@ -220,12 +209,9 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
   const filteredTools = useMemo(() => {
     return tools.filter((t) => {
       if (activeDomainSlug && !hasCategorySlug(t, activeDomainSlug)) return false;
-      if (activeUseFilter === "free" && !t.hasFreePlan) return false;
-      if (activeUseFilter === "korean" && t.koreanSupport !== "FULL") return false;
-      if (
-        activeUseFilter === "free-korean" &&
-        (!t.hasFreePlan || t.koreanSupport !== "FULL")
-      ) {
+      if (activeUseFilter === 'free' && !t.hasFreePlan) return false;
+      if (activeUseFilter === 'korean' && t.koreanSupport !== 'FULL') return false;
+      if (activeUseFilter === 'free-korean' && (!t.hasFreePlan || t.koreanSupport !== 'FULL')) {
         return false;
       }
       if (savedOnly && !savedContentIds.has(t.id)) return false;
@@ -275,11 +261,11 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
       return rawTab as HomeCatalogTab;
     }
     if (activeDomainSlug && filteredGuides.length === 0) {
-      if (filteredSkills.length > 0) return "skills";
-      if (filteredTools.length > 0) return "tools";
-      if (filteredNews.length > 0) return "news";
+      if (filteredSkills.length > 0) return 'skills';
+      if (filteredTools.length > 0) return 'tools';
+      if (filteredNews.length > 0) return 'news';
     }
-    return "guides";
+    return 'guides';
   }, [
     rawTab,
     activeDomainSlug,
@@ -294,29 +280,26 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
     : undefined;
 
   const useFilterOptions: ReadonlyArray<readonly [string, string]> =
-    activeTab === "guides"
+    activeTab === 'guides'
       ? [
-          [ALL_FILTER_VALUE, "활용 목적 전체"],
+          [ALL_FILTER_VALUE, '활용 목적 전체'],
           ...AI_USES.map((use) => [use.slug, use.name] as const),
         ]
-      : activeTab === "tools"
+      : activeTab === 'tools'
         ? [
-            [ALL_FILTER_VALUE, "조건 전체"],
-            ["free", "무료 플랜 있음"],
-            ["korean", "한국어 완전 지원"],
-            ["free-korean", "무료 + 한국어 완전 지원"],
+            [ALL_FILTER_VALUE, '조건 전체'],
+            ['free', '무료 플랜 있음'],
+            ['korean', '한국어 완전 지원'],
+            ['free-korean', '무료 + 한국어 완전 지원'],
           ]
-        : activeTab === "skills"
+        : activeTab === 'skills'
           ? [
-              [ALL_FILTER_VALUE, "유형 전체"],
-              ["SKILL", "에이전트 스킬"],
-              ["PLUGIN", "플러그인"],
-              ["MCP", "MCP 서버"],
+              [ALL_FILTER_VALUE, '유형 전체'],
+              ['SKILL', '에이전트 스킬'],
+              ['PLUGIN', '플러그인'],
+              ['MCP', 'MCP 서버'],
             ]
-          : [
-              [ALL_FILTER_VALUE, "출처 전체"],
-              ...Object.entries(SOURCE_TYPE_LABELS),
-            ];
+          : [[ALL_FILTER_VALUE, '출처 전체'], ...Object.entries(SOURCE_TYPE_LABELS)];
 
   const guidesTotal = initialCatalog?.guidesTotal ?? guides.length;
   const toolsTotal = initialCatalog?.toolsTotal ?? tools.length;
@@ -324,29 +307,27 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
   const newsTotal = initialCatalog?.newsTotal ?? news.length;
 
   const activeTabTotal =
-    activeTab === "guides"
+    activeTab === 'guides'
       ? guidesTotal
-      : activeTab === "tools"
+      : activeTab === 'tools'
         ? toolsTotal
-        : activeTab === "skills"
+        : activeTab === 'skills'
           ? skillsTotal
           : newsTotal;
 
   const activeFilteredCount =
-    activeTab === "guides"
+    activeTab === 'guides'
       ? filteredGuides.length
-      : activeTab === "tools"
+      : activeTab === 'tools'
         ? filteredTools.length
-        : activeTab === "skills"
+        : activeTab === 'skills'
           ? filteredSkills.length
           : filteredNews.length;
 
-  const hasAnyFilter = Boolean(
-    activeDomainSlug || activeUseFilter || trimmedSearch || savedOnly,
-  );
+  const hasAnyFilter = Boolean(activeDomainSlug || activeUseFilter || trimmedSearch || savedOnly);
 
   const handleResetFilters = () => {
-    setSearchDraft("");
+    setSearchDraft('');
     updateParams({
       domain: null,
       use: null,
@@ -360,10 +341,10 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
     label: string;
     count: number;
   }> = [
-    { id: "guides", label: "업무 가이드", count: guides.length },
-    { id: "tools", label: "AI 도구", count: tools.length },
-    { id: "skills", label: "스킬·플러그인", count: skills.length },
-    { id: "news", label: "AI 소식", count: news.length },
+    { id: 'guides', label: '업무 가이드', count: guides.length },
+    { id: 'tools', label: 'AI 도구', count: tools.length },
+    { id: 'skills', label: '스킬·플러그인', count: skills.length },
+    { id: 'news', label: 'AI 소식', count: news.length },
   ];
 
   return (
@@ -415,7 +396,9 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
               <div className="col-span-2 flex min-w-0 flex-col gap-4 @[500px]:col-span-1">
                 <p className="break-keep max-w-2xl text-sm leading-[1.6] text-muted-foreground sm:text-base">
-                  알콕은 공식 출처와 최신성을 확인한 업무 프롬프트 가이드, 무료 한도·한국어 지원 기준 도구 비교, 실무 영향 중심 AI 소식을 한곳에서 찾아 바로 적용하고 보관하는 실무 카탈로그입니다.
+                  알콕은 공식 출처와 최신성을 확인한 업무 프롬프트 가이드, 무료 한도·한국어 지원
+                  기준 도구 비교, 실무 영향 중심 AI 소식을 한곳에서 찾아 바로 적용하고 보관하는 실무
+                  카탈로그입니다.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -435,29 +418,23 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
             <dl className="grid grid-cols-2 gap-3 border-t border-separator pt-5 sm:grid-cols-4">
               <div>
                 <dt className="text-xs text-muted-foreground">업무 가이드</dt>
-                <dd className="tabular-nums text-lg font-bold text-foreground">
-                  {guidesTotal}건
-                </dd>
+                <dd className="tabular-nums text-lg font-bold text-foreground">{guidesTotal}건</dd>
                 <dd className="text-[11px] text-muted-foreground">복사 프롬프트·사례</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">AI 도구·모델</dt>
-                <dd className="tabular-nums text-lg font-bold text-foreground">
-                  {toolsTotal}종
-                </dd>
+                <dd className="tabular-nums text-lg font-bold text-foreground">{toolsTotal}종</dd>
                 <dd className="text-[11px] text-muted-foreground">무료·한국어·장단점 비교</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">최신 AI 소식</dt>
-                <dd className="tabular-nums text-lg font-bold text-foreground">
-                  {newsTotal}건
-                </dd>
+                <dd className="tabular-nums text-lg font-bold text-foreground">{newsTotal}건</dd>
                 <dd className="text-[11px] text-muted-foreground">실무 영향 핵심 요약</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">최근 검증일</dt>
                 <dd className="tabular-nums text-lg font-bold text-foreground">
-                  {latestVerifiedDate ?? "-"}
+                  {latestVerifiedDate ?? '-'}
                 </dd>
                 <dd className="text-[11px] text-muted-foreground">공식 출처 기준 검증</dd>
               </div>
@@ -486,9 +463,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                 <span className="tabular-nums font-mono text-xs font-semibold text-primary">
                   {item.step}
                 </span>
-                <h3 className="break-keep text-base font-semibold text-foreground">
-                  {item.title}
-                </h3>
+                <h3 className="break-keep text-base font-semibold text-foreground">{item.title}</h3>
                 <p className="break-keep text-sm leading-[1.55] text-muted-foreground">
                   {item.description}
                 </p>
@@ -500,9 +475,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
       {!activeDomain ? (
         <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-lg font-bold tracking-[-0.02em] text-foreground">
-            실무 카탈로그
-          </h2>
+          <h2 className="text-lg font-bold tracking-[-0.02em] text-foreground">실무 카탈로그</h2>
           <p className="tabular-nums text-xs font-medium text-muted-foreground">
             {activeFilteredCount} / {activeTabTotal}개
           </p>
@@ -523,20 +496,14 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           aria-label="카탈로그 실시간 검색"
           className="pr-16"
           wrapperClassName="h-11 sm:h-9"
-          startIcon={
-            <Search
-              className="h-4 w-4"
-              strokeWidth={1.75}
-              absoluteStrokeWidth
-            />
-          }
+          startIcon={<Search className="h-4 w-4" strokeWidth={1.75} absoluteStrokeWidth />}
         />
         <div className="absolute inset-y-0 end-3 flex items-center gap-1.5">
           {searchDraft ? (
             <button
               type="button"
               onClick={() => {
-                setSearchDraft("");
+                setSearchDraft('');
                 updateParams({ q: null });
               }}
               aria-label="검색어 지우기"
@@ -572,18 +539,18 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                 aria-selected={selected}
                 onClick={() => updateParams({ tab: tab.id, use: null })}
                 className={cn(
-                  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-9",
+                  'inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-9',
                   selected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card text-muted-foreground hover:bg-surface-sunken hover:text-foreground",
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-card text-muted-foreground hover:bg-surface-sunken hover:text-foreground',
                 )}
               >
                 <span>{tab.label}</span>
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "tabular-nums text-[11px]",
-                    selected ? "text-primary-foreground" : "text-muted-foreground",
+                    'tabular-nums text-[11px]',
+                    selected ? 'text-primary-foreground' : 'text-muted-foreground',
                   )}
                 >
                   {tab.count}
@@ -596,15 +563,10 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           <Select
             value={activeDomainSlug || ALL_FILTER_VALUE}
-            onValueChange={(v) =>
-              updateParams({ domain: v === ALL_FILTER_VALUE ? null : v })
-            }
+            onValueChange={(v) => updateParams({ domain: v === ALL_FILTER_VALUE ? null : v })}
           >
-            <SelectTrigger
-              aria-label="업무 분야 필터"
-              className="h-11 w-full sm:h-9 sm:w-40"
-            >
-              <SelectValue>{activeDomain?.name ?? "업무 분야 전체"}</SelectValue>
+            <SelectTrigger aria-label="업무 분야 필터" className="h-11 w-full sm:h-9 sm:w-40">
+              <SelectValue>{activeDomain?.name ?? '업무 분야 전체'}</SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL_FILTER_VALUE}>업무 분야 전체</SelectItem>
@@ -619,16 +581,15 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           <Select
             key={activeTab}
             value={activeUseFilter || ALL_FILTER_VALUE}
-            onValueChange={(v) =>
-              updateParams({ use: v === ALL_FILTER_VALUE ? null : v })
-            }
+            onValueChange={(v) => updateParams({ use: v === ALL_FILTER_VALUE ? null : v })}
           >
-            <SelectTrigger
-              aria-label="세부 조건 필터"
-              className="h-11 w-full sm:h-9 sm:w-40"
-            >
+            <SelectTrigger aria-label="세부 조건 필터" className="h-11 w-full sm:h-9 sm:w-40">
               <SelectValue>
-                {useFilterOptions.find(([value]) => value === (activeUseFilter || ALL_FILTER_VALUE))?.[1]}
+                {
+                  useFilterOptions.find(
+                    ([value]) => value === (activeUseFilter || ALL_FILTER_VALUE),
+                  )?.[1]
+                }
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
@@ -643,12 +604,12 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           <button
             type="button"
             aria-pressed={savedOnly}
-            onClick={() => updateParams({ saved: savedOnly ? null : "1" })}
+            onClick={() => updateParams({ saved: savedOnly ? null : '1' })}
             className={cn(
-              "col-span-2 inline-flex min-h-11 min-w-[124px] items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors sm:min-h-9",
+              'col-span-2 inline-flex min-h-11 min-w-[124px] items-center justify-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors sm:min-h-9',
               savedOnly
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-foreground hover:bg-surface-sunken",
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'border-border bg-card text-foreground hover:bg-surface-sunken',
             )}
           >
             <Bookmark className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
@@ -657,8 +618,8 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "tabular-nums text-[11px]",
-                  savedOnly ? "text-primary-foreground" : "text-muted-foreground",
+                  'tabular-nums text-[11px]',
+                  savedOnly ? 'text-primary-foreground' : 'text-muted-foreground',
                 )}
               >
                 {savedCount}
@@ -682,7 +643,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
       </div>
 
       {/* 4. Catalog Grid */}
-      {activeTab === "guides" ? (
+      {activeTab === 'guides' ? (
         filteredGuides.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredGuides.map((guide) => (
@@ -724,7 +685,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
             }
           />
         )
-      ) : activeTab === "tools" ? (
+      ) : activeTab === 'tools' ? (
         filteredTools.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredTools.map((tool) => (
@@ -749,9 +710,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                     summary={tool.summary}
                   />
                 }
-                compareSlot={
-                  <CompareToggleButton slug={tool.slug} title={tool.title} />
-                }
+                compareSlot={<CompareToggleButton slug={tool.slug} title={tool.title} />}
               />
             ))}
           </div>
@@ -771,7 +730,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
             }
           />
         )
-      ) : activeTab === "skills" ? (
+      ) : activeTab === 'skills' ? (
         filteredSkills.length > 0 ? (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredSkills.map((skill) => (
@@ -816,9 +775,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
               hideTypeBadge
               ctaLabel="소식 열기"
               highlightLine={
-                item.workImpact
-                  ? { label: "실무 영향", text: item.workImpact }
-                  : undefined
+                item.workImpact ? { label: '실무 영향', text: item.workImpact } : undefined
               }
               bookmarkSlot={
                 <BookmarkAction

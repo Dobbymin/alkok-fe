@@ -1,1 +1,1 @@
-export * from "./useAdminDashboard";
+export * from './useAdminDashboard';

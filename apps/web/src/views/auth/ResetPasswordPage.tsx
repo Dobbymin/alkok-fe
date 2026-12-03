@@ -1,6 +1,6 @@
-import { Suspense } from "react";
-import { ResetPasswordForm } from "@/features/auth-forms";
-import { Skeleton } from "@alkok/ui";
+import { Suspense } from 'react';
+import { ResetPasswordForm } from '@/features/auth-forms';
+import { Skeleton } from '@alkok/ui';
 
 function AuthCardSkeleton() {
   return (

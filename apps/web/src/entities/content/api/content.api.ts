@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope, ContentSummary, NewsDetailData, ToolDetailData } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope, ContentSummary, NewsDetailData, ToolDetailData } from '@alkok/core';
 
 export interface HomeComparisonPreset {
   id: string;
@@ -24,6 +24,6 @@ export interface HomeDataPayload {
 
 export const contentApi = {
   getHome() {
-    return apiClient.get<ApiEnvelope<HomeDataPayload>>("/api/v1/home");
+    return apiClient.get<ApiEnvelope<HomeDataPayload>>('/api/v1/home');
   },
 };

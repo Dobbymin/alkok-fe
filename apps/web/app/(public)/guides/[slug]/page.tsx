@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { buildGuideJsonLd, buildPageMetadata } from "@alkok/core";
-import { JsonLdScript } from "@alkok/ui";
-import { GuideDetailPage } from "@/views/guides";
-import { fetchGuideBySlug } from "../../../_lib/public-catalog";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { buildGuideJsonLd, buildPageMetadata } from '@alkok/core';
+import { JsonLdScript } from '@alkok/ui';
+import { GuideDetailPage } from '@/views/guides';
+import { fetchGuideBySlug } from '../../../_lib/public-catalog';
 
 export async function generateMetadata({
   params,
@@ -19,16 +19,12 @@ export async function generateMetadata({
     title: res.data.title,
     description: res.data.summary,
     path: `/guides/${slug}`,
-    type: "article",
-    category: "업무 활용 가이드",
+    type: 'article',
+    category: '업무 활용 가이드',
   });
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const res = await fetchGuideBySlug(slug);
   if (!res?.data) {

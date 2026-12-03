@@ -1,23 +1,19 @@
-"use client";
+'use client';
 
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
-import { Button, CopyableCodeBlock } from "@alkok/ui";
+import { ChevronDown, ChevronUp } from 'lucide-react';
+import { useState } from 'react';
+import { Button, CopyableCodeBlock } from '@alkok/ui';
 
 export interface SkillMdPreviewProps {
   code: string;
   previewLines?: number;
 }
 
-export const SkillMdPreview = ({
-  code,
-  previewLines = 25,
-}: SkillMdPreviewProps) => {
+export const SkillMdPreview = ({ code, previewLines = 25 }: SkillMdPreviewProps) => {
   const [expanded, setExpanded] = useState(false);
-  const lines = code.split("\n");
+  const lines = code.split('\n');
   const isTruncated = lines.length > previewLines;
-  const displayedCode =
-    expanded || !isTruncated ? code : lines.slice(0, previewLines).join("\n");
+  const displayedCode = expanded || !isTruncated ? code : lines.slice(0, previewLines).join('\n');
 
   return (
     <div className="flex flex-col gap-2">

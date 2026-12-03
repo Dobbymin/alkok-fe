@@ -2,7 +2,7 @@ export interface OgFontEntry {
   name: string;
   data: ArrayBuffer;
   weight: 500 | 700;
-  style: "normal";
+  style: 'normal';
 }
 
 const MAX_CACHE_ENTRIES = 16;
@@ -10,13 +10,10 @@ const fontCache = new Map<string, ArrayBuffer>();
 
 function getUniqueGlyphs(text: string): string {
   const unique = new Set(Array.from(text));
-  return Array.from(unique).join("");
+  return Array.from(unique).join('');
 }
 
-async function fetchSubsetTtf(
-  weight: 500 | 700,
-  glyphs: string,
-): Promise<ArrayBuffer | null> {
+async function fetchSubsetTtf(weight: 500 | 700, glyphs: string): Promise<ArrayBuffer | null> {
   const cacheKey = `${weight}:${glyphs}`;
   const cached = fontCache.get(cacheKey);
   if (cached) {
@@ -33,15 +30,15 @@ async function fetchSubsetTtf(
     const cssRes = await fetch(url, {
       headers: {
         // Legacy Safari UA prompts Google Fonts to serve .ttf instead of .woff2 (required by Satori)
-        "User-Agent":
-          "Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1",
+        'User-Agent':
+          'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1',
       },
       signal: controller.signal,
     });
     if (!cssRes.ok) return null;
     const css = await cssRes.text();
     const fontUrlMatch = css.match(/src:\s*url\(([^)]+)\)\s*format\(['"]truetype['"]\)/i);
-    const fontUrl = fontUrlMatch?.[1]?.replace(/['"]/g, "");
+    const fontUrl = fontUrlMatch?.[1]?.replace(/['"]/g, '');
     if (!fontUrl) return null;
 
     const fontRes = await fetch(fontUrl, { signal: controller.signal });
@@ -72,10 +69,10 @@ export async function loadKoreanOgFonts(text: string): Promise<OgFontEntry[]> {
 
   const fonts: OgFontEntry[] = [];
   if (regular) {
-    fonts.push({ name: "Noto Sans KR", data: regular, weight: 500, style: "normal" });
+    fonts.push({ name: 'Noto Sans KR', data: regular, weight: 500, style: 'normal' });
   }
   if (bold) {
-    fonts.push({ name: "Noto Sans KR", data: bold, weight: 700, style: "normal" });
+    fonts.push({ name: 'Noto Sans KR', data: bold, weight: 700, style: 'normal' });
   }
   return fonts;
 }

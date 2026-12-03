@@ -1,30 +1,30 @@
-import type { MetadataRoute } from "next";
-import { serverApiGet } from "@alkok/core/server";
-import { WORK_DOMAINS } from "@/entities/taxonomy";
-import { env } from "@alkok/core";
-import type { ApiEnvelope, ContentSummary } from "@alkok/core";
+import type { MetadataRoute } from 'next';
+import { serverApiGet } from '@alkok/core/server';
+import { WORK_DOMAINS } from '@/entities/taxonomy';
+import { env } from '@alkok/core';
+import type { ApiEnvelope, ContentSummary } from '@alkok/core';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 const MAX_SITEMAP_PAGES = 20;
 const SITEMAP_PAGE_LIMIT = 50;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = env.siteUrl.replace(/\/$/, "");
+  const siteUrl = env.siteUrl.replace(/\/$/, '');
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
-    { url: `${siteUrl}/guides`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${siteUrl}/tools`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${siteUrl}/skills`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
+    { url: `${siteUrl}/guides`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${siteUrl}/tools`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+    { url: `${siteUrl}/skills`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     ...WORK_DOMAINS.map((d) => ({
       url: `${siteUrl}/skills/category/${d.slug}`,
       lastModified: now,
-      changeFrequency: "daily" as const,
+      changeFrequency: 'daily' as const,
       priority: 0.8,
     })),
-    { url: `${siteUrl}/news`, lastModified: now, changeFrequency: "daily", priority: 0.8 },
+    { url: `${siteUrl}/news`, lastModified: now, changeFrequency: 'daily', priority: 0.8 },
   ];
 
   const fetchAllPublished = async (endpoint: string): Promise<ContentSummary[]> => {
@@ -39,16 +39,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     const rawTotalPages =
       firstRes.meta.totalPages ??
-      (typeof firstRes.meta.total === "number" && firstRes.meta.total > 0
+      (typeof firstRes.meta.total === 'number' && firstRes.meta.total > 0
         ? Math.ceil(firstRes.meta.total / (firstRes.meta.limit || SITEMAP_PAGE_LIMIT))
         : 0);
 
     if (rawTotalPages >= 2) {
       const lastPage = Math.min(MAX_SITEMAP_PAGES, rawTotalPages);
-      const remainingPages = Array.from(
-        { length: lastPage - 1 },
-        (_, index) => index + 2,
-      );
+      const remainingPages = Array.from({ length: lastPage - 1 }, (_, index) => index + 2);
       const restResponses = await Promise.all(
         remainingPages.map((page) =>
           serverApiGet<ApiEnvelope<ContentSummary[]>>(endpoint, {
@@ -78,30 +75,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   };
 
   const [guides, tools, skills, news] = await Promise.all([
-    fetchAllPublished("/api/v1/guides"),
-    fetchAllPublished("/api/v1/tools"),
-    fetchAllPublished("/api/v1/skills"),
-    fetchAllPublished("/api/v1/news"),
+    fetchAllPublished('/api/v1/guides'),
+    fetchAllPublished('/api/v1/tools'),
+    fetchAllPublished('/api/v1/skills'),
+    fetchAllPublished('/api/v1/news'),
   ]);
 
-  const toEntries = (
-    items: ContentSummary[],
-    prefix: string,
-  ): MetadataRoute.Sitemap =>
+  const toEntries = (items: ContentSummary[], prefix: string): MetadataRoute.Sitemap =>
     items
-      .filter((item) => item.publishStatus === "PUBLISHED")
+      .filter((item) => item.publishStatus === 'PUBLISHED')
       .map((item) => ({
         url: `${siteUrl}${prefix}/${item.slug}`,
         lastModified: item.updatedAt ? new Date(item.updatedAt) : now,
-        changeFrequency: "weekly",
+        changeFrequency: 'weekly',
         priority: 0.7,
       }));
 
   return [
     ...staticRoutes,
-    ...toEntries(guides, "/guides"),
-    ...toEntries(tools, "/tools"),
-    ...toEntries(skills, "/skills"),
-    ...toEntries(news, "/news"),
+    ...toEntries(guides, '/guides'),
+    ...toEntries(tools, '/tools'),
+    ...toEntries(skills, '/skills'),
+    ...toEntries(news, '/news'),
   ];
 }

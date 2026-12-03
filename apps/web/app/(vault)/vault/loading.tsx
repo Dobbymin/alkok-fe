@@ -1,12 +1,8 @@
-import { Skeleton } from "@alkok/ui";
+import { Skeleton } from '@alkok/ui';
 
 export default function VaultLoading() {
   return (
-    <div
-      role="status"
-      aria-label="내 보관함 불러오는 중"
-      className="flex flex-col gap-6"
-    >
+    <div role="status" aria-label="내 보관함 불러오는 중" className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1">
           <Skeleton className="h-8 w-36" />

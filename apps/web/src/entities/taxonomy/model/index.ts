@@ -1,1 +1,1 @@
-export * from "./taxonomy.constants";
+export * from './taxonomy.constants';

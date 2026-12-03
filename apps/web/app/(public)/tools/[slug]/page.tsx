@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { buildPageMetadata, buildToolJsonLd } from "@alkok/core";
-import { JsonLdScript } from "@alkok/ui";
-import { ToolDetailPage } from "@/views/tools";
-import { fetchToolBySlug } from "../../../_lib/public-catalog";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { buildPageMetadata, buildToolJsonLd } from '@alkok/core';
+import { JsonLdScript } from '@alkok/ui';
+import { ToolDetailPage } from '@/views/tools';
+import { fetchToolBySlug } from '../../../_lib/public-catalog';
 
 export async function generateMetadata({
   params,
@@ -19,15 +19,11 @@ export async function generateMetadata({
     title: res.data.title,
     description: res.data.summary,
     path: `/tools/${slug}`,
-    category: "AI 도구·모델",
+    category: 'AI 도구·모델',
   });
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const res = await fetchToolBySlug(slug);
   if (!res?.data) {

@@ -1,21 +1,13 @@
-"use client";
+'use client';
 
-import { Check, Scale } from "lucide-react";
-import { useEffect } from "react";
-import { trackEvent } from "@/shared/lib/analytics";
-import { Button, toast } from "@alkok/ui";
-import { getCompareMaxLimit, useCompareStore } from "../model/compare.store";
+import { Check, Scale } from 'lucide-react';
+import { useEffect } from 'react';
+import { trackEvent } from '@/shared/lib/analytics';
+import { Button, toast } from '@alkok/ui';
+import { getCompareMaxLimit, useCompareStore } from '../model/compare.store';
 
-export const CompareToggleButton = ({
-  slug,
-  title,
-}: {
-  slug: string;
-  title: string;
-}) => {
-  const isSelected = useCompareStore((s) =>
-    s.selectedItems.some((i) => i.slug === slug),
-  );
+export const CompareToggleButton = ({ slug, title }: { slug: string; title: string }) => {
+  const isSelected = useCompareStore((s) => s.selectedItems.some((i) => i.slug === slug));
   const toggle = useCompareStore((s) => s.toggle);
 
   useEffect(() => {
@@ -26,9 +18,9 @@ export const CompareToggleButton = ({
     const wasSelected = isSelected;
     const ok = toggle({ slug, title });
     if (ok) {
-      trackEvent("tool_compare_toggle", {
+      trackEvent('tool_compare_toggle', {
         tool_slug: slug,
-        action: wasSelected ? "remove" : "add",
+        action: wasSelected ? 'remove' : 'add',
       });
       return;
     }
@@ -38,7 +30,7 @@ export const CompareToggleButton = ({
 
   return (
     <Button
-      variant={isSelected ? "default" : "outline"}
+      variant={isSelected ? 'default' : 'outline'}
       size="sm"
       onClick={handleToggle}
       aria-pressed={isSelected}

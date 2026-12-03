@@ -1,5 +1,5 @@
-import { z } from "zod";
-import { emailSchema, loginPasswordSchema } from "@alkok/core";
+import { z } from 'zod';
+import { emailSchema, loginPasswordSchema } from '@alkok/core';
 
 export const adminLoginSchema = z.object({
   email: emailSchema,

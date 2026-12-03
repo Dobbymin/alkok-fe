@@ -1,25 +1,19 @@
-"use client";
+'use client';
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Info,
-  Loader2,
-  XCircle,
-} from "lucide-react";
-import { useTheme } from "next-themes";
-import { useEffect, useState, type CSSProperties } from "react";
-import { Toaster, toast } from "sonner";
+import { AlertTriangle, CheckCircle2, Info, Loader2, XCircle } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { Toaster, toast } from 'sonner';
 
 export { toast };
 
-const MOBILE_MEDIA_QUERY = "(max-width: 767px)";
+const MOBILE_MEDIA_QUERY = '(max-width: 767px)';
 
 const useIsMobileToast = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return;
     }
     const mql = window.matchMedia(MOBILE_MEDIA_QUERY);
@@ -28,18 +22,18 @@ const useIsMobileToast = () => {
     const onChange = (event: MediaQueryListEvent) => {
       setIsMobile(event.matches);
     };
-    mql.addEventListener("change", onChange);
-    return () => mql.removeEventListener("change", onChange);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
   }, []);
 
   return isMobile;
 };
 
 const TOASTER_STYLE = {
-  "--normal-bg": "var(--popover)",
-  "--normal-text": "var(--popover-foreground)",
-  "--normal-border": "var(--border)",
-  "--border-radius": "var(--radius-xl)",
+  '--normal-bg': 'var(--popover)',
+  '--normal-text': 'var(--popover-foreground)',
+  '--normal-border': 'var(--border)',
+  '--border-radius': 'var(--radius-xl)',
 } as CSSProperties;
 
 export const SonnerToaster = () => {
@@ -48,10 +42,10 @@ export const SonnerToaster = () => {
 
   return (
     <Toaster
-      theme={resolvedTheme === "dark" ? "dark" : "light"}
-      position={isMobile ? "top-center" : "bottom-right"}
+      theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+      position={isMobile ? 'top-center' : 'bottom-right'}
       offset="20px"
-      mobileOffset={{ top: "64px", left: "16px", right: "16px" }}
+      mobileOffset={{ top: '64px', left: '16px', right: '16px' }}
       closeButton
       duration={3500}
       gap={10}
@@ -86,16 +80,16 @@ export const SonnerToaster = () => {
       toastOptions={{
         classNames: {
           toast:
-            "alkok-toast group font-sans text-sm border border-border bg-popover text-popover-foreground shadow-elevated rounded-xl",
-          title: "font-medium text-popover-foreground leading-snug",
-          description: "text-xs text-muted-foreground leading-relaxed",
-          icon: "!m-0 !mr-1 !h-6 !w-6 shrink-0",
+            'alkok-toast group font-sans text-sm border border-border bg-popover text-popover-foreground shadow-elevated rounded-xl',
+          title: 'font-medium text-popover-foreground leading-snug',
+          description: 'text-xs text-muted-foreground leading-relaxed',
+          icon: '!m-0 !mr-1 !h-6 !w-6 shrink-0',
           actionButton:
-            "!bg-primary !text-primary-foreground !rounded-md !text-xs !font-medium !px-3 !py-1",
+            '!bg-primary !text-primary-foreground !rounded-md !text-xs !font-medium !px-3 !py-1',
           cancelButton:
-            "!bg-secondary !text-secondary-foreground !rounded-md !text-xs !font-medium !px-3 !py-1",
+            '!bg-secondary !text-secondary-foreground !rounded-md !text-xs !font-medium !px-3 !py-1',
           closeButton:
-            "!border-border !bg-popover !text-muted-foreground hover:!bg-secondary hover:!text-foreground",
+            '!border-border !bg-popover !text-muted-foreground hover:!bg-secondary hover:!text-foreground',
         },
       }}
     />

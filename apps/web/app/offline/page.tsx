@@ -1,6 +1,6 @@
-import { WifiOff } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@alkok/ui";
-import { OfflineRetryButton } from "./OfflineRetryButton";
+import { WifiOff } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@alkok/ui';
+import { OfflineRetryButton } from './OfflineRetryButton';
 
 export default function OfflinePage() {
   return (

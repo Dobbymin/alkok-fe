@@ -1,4 +1,4 @@
-import { cn } from "@alkok/core";
+import { cn } from '@alkok/core';
 
 export interface NavIconProps {
   active?: boolean;
@@ -15,7 +15,7 @@ export const HomeNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
       <path
@@ -55,18 +55,10 @@ export const GuideNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
-      <rect
-        x="3.5"
-        y="3"
-        width="13"
-        height="14"
-        rx="2.5"
-        fill="currentColor"
-        fillOpacity={0.16}
-      />
+      <rect x="3.5" y="3" width="13" height="14" rx="2.5" fill="currentColor" fillOpacity={0.16} />
     ) : null}
     <rect
       x="3.5"
@@ -104,13 +96,37 @@ export const ToolsNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
       <>
-        <rect x="3.25" y="3.25" width="5.5" height="5.5" rx="1.4" fill="currentColor" fillOpacity={0.18} />
-        <rect x="3.25" y="11.25" width="5.5" height="5.5" rx="1.4" fill="currentColor" fillOpacity={0.18} />
-        <rect x="11.25" y="11.25" width="5.5" height="5.5" rx="1.4" fill="currentColor" fillOpacity={0.18} />
+        <rect
+          x="3.25"
+          y="3.25"
+          width="5.5"
+          height="5.5"
+          rx="1.4"
+          fill="currentColor"
+          fillOpacity={0.18}
+        />
+        <rect
+          x="3.25"
+          y="11.25"
+          width="5.5"
+          height="5.5"
+          rx="1.4"
+          fill="currentColor"
+          fillOpacity={0.18}
+        />
+        <rect
+          x="11.25"
+          y="11.25"
+          width="5.5"
+          height="5.5"
+          rx="1.4"
+          fill="currentColor"
+          fillOpacity={0.18}
+        />
         <rect
           x="14"
           y="2.4"
@@ -177,12 +193,28 @@ export const CompareNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
       <>
-        <rect x="3" y="3.5" width="5.5" height="13" rx="1.5" fill="currentColor" fillOpacity={0.16} />
-        <rect x="11.5" y="3.5" width="5.5" height="13" rx="1.5" fill="currentColor" fillOpacity={0.16} />
+        <rect
+          x="3"
+          y="3.5"
+          width="5.5"
+          height="13"
+          rx="1.5"
+          fill="currentColor"
+          fillOpacity={0.16}
+        />
+        <rect
+          x="11.5"
+          y="3.5"
+          width="5.5"
+          height="13"
+          rx="1.5"
+          fill="currentColor"
+          fillOpacity={0.16}
+        />
       </>
     ) : null}
     <rect
@@ -224,12 +256,28 @@ export const SkillsNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
       <>
-        <rect x="3.25" y="7" width="9.75" height="9.75" rx="2.2" fill="currentColor" fillOpacity={0.16} />
-        <rect x="10.25" y="3.25" width="6.5" height="6.5" rx="1.6" fill="currentColor" fillOpacity={0.26} />
+        <rect
+          x="3.25"
+          y="7"
+          width="9.75"
+          height="9.75"
+          rx="2.2"
+          fill="currentColor"
+          fillOpacity={0.16}
+        />
+        <rect
+          x="10.25"
+          y="3.25"
+          width="6.5"
+          height="6.5"
+          rx="1.6"
+          fill="currentColor"
+          fillOpacity={0.26}
+        />
       </>
     ) : null}
     <path
@@ -262,18 +310,10 @@ export const NewsNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
-      <rect
-        x="3"
-        y="3.5"
-        width="14"
-        height="13"
-        rx="2.5"
-        fill="currentColor"
-        fillOpacity={0.16}
-      />
+      <rect x="3" y="3.5" width="14" height="13" rx="2.5" fill="currentColor" fillOpacity={0.16} />
     ) : null}
     <rect
       x="3"
@@ -305,7 +345,7 @@ export const VaultNavIcon = ({ active = false, className }: NavIconProps) => (
     viewBox="0 0 20 20"
     fill="none"
     aria-hidden="true"
-    className={cn("shrink-0", className)}
+    className={cn('shrink-0', className)}
   >
     {active ? (
       <path
