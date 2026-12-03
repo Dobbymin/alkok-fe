@@ -1,6 +1,11 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import {
   ADMIN_QUERY_KEYS,
   GUIDE_QUERY_KEYS,
@@ -25,6 +30,7 @@ export function useAdminContentsList(params: AdminContentListParams) {
   return useQuery({
     queryKey: ADMIN_QUERY_KEYS.list("contents", { ...params }),
     queryFn: () => adminContentsApi.list(params),
+    placeholderData: keepPreviousData,
   });
 }
 

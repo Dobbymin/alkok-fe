@@ -1,6 +1,6 @@
 "use client";
 
-import { Archive, CheckCircle2, Plus, Trash2 } from "lucide-react";
+import { Archive, CheckCircle2, ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import type {
   ContentSummary,
@@ -55,11 +55,13 @@ export const AdminContentsManager = () => {
     VerificationStatus | "ALL"
   >("ALL");
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [page, setPage] = useState(1);
 
   const { data, isLoading, isError, refetch } = useAdminContentsList({
     type: typeFilter === "ALL" ? "" : typeFilter,
     publishStatus: publishFilter === "ALL" ? "" : publishFilter,
     verificationStatus: verificationFilter === "ALL" ? "" : verificationFilter,
+    page,
   });
 
   const createMutation = useCreateAdminContent();
@@ -68,6 +70,7 @@ export const AdminContentsManager = () => {
   const deleteMutation = useDeleteAdminContent();
 
   const rows = data?.data ?? [];
+  const totalPages = data?.meta?.totalPages ?? 1;
 
   const columns: DataTableColumn<ContentSummary>[] = [
     {
@@ -79,7 +82,7 @@ export const AdminContentsManager = () => {
       key: "title",
       header: "제목",
       cell: (row) => (
-        <div className="max-w-sm">
+        <div className="max-w-56">
           <p className="truncate font-medium text-foreground">{row.title}</p>
           <p className="truncate text-xs text-muted-foreground">{row.slug}</p>
         </div>
@@ -111,7 +114,7 @@ export const AdminContentsManager = () => {
       key: "actions",
       header: "작업",
       cell: (row) => (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 whitespace-nowrap">
           <Button
             variant="outline"
             size="sm"
@@ -164,7 +167,10 @@ export const AdminContentsManager = () => {
       <FilterBar>
         <Select
           value={typeFilter}
-          onValueChange={(v) => setTypeFilter(v as ContentType | "ALL")}
+          onValueChange={(v) => {
+            setTypeFilter(v as ContentType | "ALL");
+            setPage(1);
+          }}
         >
           <SelectTrigger aria-label="유형 필터" className="h-9 w-32">
             <SelectValue placeholder="유형">
@@ -182,7 +188,10 @@ export const AdminContentsManager = () => {
 
         <Select
           value={publishFilter}
-          onValueChange={(v) => setPublishFilter(v as PublishStatus | "ALL")}
+          onValueChange={(v) => {
+            setPublishFilter(v as PublishStatus | "ALL");
+            setPage(1);
+          }}
         >
           <SelectTrigger aria-label="발행 상태 필터" className="h-9 w-36">
             <SelectValue placeholder="발행 상태">
@@ -200,9 +209,10 @@ export const AdminContentsManager = () => {
 
         <Select
           value={verificationFilter}
-          onValueChange={(v) =>
-            setVerificationFilter(v as VerificationStatus | "ALL")
-          }
+          onValueChange={(v) => {
+            setVerificationFilter(v as VerificationStatus | "ALL");
+            setPage(1);
+          }}
         >
           <SelectTrigger aria-label="유효성 필터" className="h-9 w-36">
             <SelectValue placeholder="유효성">
@@ -249,6 +259,35 @@ export const AdminContentsManager = () => {
           />
         )}
       </div>
+
+      {totalPages > 1 ? (
+        <nav
+          aria-label="콘텐츠 목록 페이지"
+          className="flex items-center justify-end gap-2"
+        >
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setPage((p) => p - 1)}
+            disabled={page <= 1}
+          >
+            <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+            이전
+          </Button>
+          <span className="tabular-nums text-xs text-muted-foreground" aria-live="polite">
+            {page} / {totalPages}
+          </span>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setPage((p) => p + 1)}
+            disabled={page >= totalPages}
+          >
+            다음
+            <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+          </Button>
+        </nav>
+      ) : null}
 
       <AdminContentFormDialog
         open={dialogOpen}
