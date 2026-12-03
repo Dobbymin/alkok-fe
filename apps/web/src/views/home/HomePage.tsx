@@ -580,7 +580,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                   aria-hidden="true"
                   className={cn(
                     "tabular-nums text-[11px]",
-                    selected ? "text-primary-foreground/80" : "text-muted-foreground",
+                    selected ? "text-primary-foreground" : "text-muted-foreground",
                   )}
                 >
                   {tab.count}
@@ -655,7 +655,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
                 aria-hidden="true"
                 className={cn(
                   "tabular-nums text-[11px]",
-                  savedOnly ? "text-primary-foreground/80" : "text-muted-foreground",
+                  savedOnly ? "text-primary-foreground" : "text-muted-foreground",
                 )}
               >
                 {savedCount}
