@@ -10,10 +10,10 @@ import {
 } from '../api/admin-contents.api';
 
 function invalidateAllContentCaches(queryClient: ReturnType<typeof useQueryClient>) {
-  queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
-  queryClient.invalidateQueries({ queryKey: GUIDE_QUERY_KEYS.all() });
-  queryClient.invalidateQueries({ queryKey: TOOL_QUERY_KEYS.all() });
-  queryClient.invalidateQueries({ queryKey: NEWS_QUERY_KEYS.all() });
+  void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+  void queryClient.invalidateQueries({ queryKey: GUIDE_QUERY_KEYS.all() });
+  void queryClient.invalidateQueries({ queryKey: TOOL_QUERY_KEYS.all() });
+  void queryClient.invalidateQueries({ queryKey: NEWS_QUERY_KEYS.all() });
 }
 
 export function useAdminContentsList(params: AdminContentListParams) {

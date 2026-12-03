@@ -25,7 +25,7 @@ export function useManualUrlIngest() {
   return useMutation({
     mutationFn: (url: string) => adminInboxApi.manualUrl(url),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('URL 수집 및 AI 초안 생성이 요청되었습니다.');
     },
     onError: (err) => {
@@ -40,10 +40,10 @@ export function useApproveInboxItem() {
     mutationFn: ({ id, payload }: { id: string; payload: InboxDraftPatch }) =>
       adminInboxApi.approve(id, payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
-      queryClient.invalidateQueries({ queryKey: GUIDE_QUERY_KEYS.all() });
-      queryClient.invalidateQueries({ queryKey: TOOL_QUERY_KEYS.all() });
-      queryClient.invalidateQueries({ queryKey: NEWS_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: GUIDE_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: TOOL_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: NEWS_QUERY_KEYS.all() });
       toast.success('승인 및 즉시 공개 처리되었습니다.');
     },
     onError: (err) => {
@@ -58,7 +58,7 @@ export function useSaveInboxDraft() {
     mutationFn: ({ id, payload }: { id: string; payload: InboxDraftPatch }) =>
       adminInboxApi.saveDraft(id, payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('초안이 임시 저장되었습니다.');
     },
     onError: (err) => {
@@ -73,7 +73,7 @@ export function useRejectInboxItem() {
     mutationFn: ({ id, reason }: { id: string; reason?: string }) =>
       adminInboxApi.reject(id, reason),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('반려 처리되었습니다.');
     },
     onError: (err) => {

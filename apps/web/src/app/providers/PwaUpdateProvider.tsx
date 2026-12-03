@@ -34,7 +34,7 @@ export const PwaUpdateProvider = () => {
 
     wb.register()
       .then((registration) => {
-        registration?.update();
+        void registration?.update();
       })
       .catch(() => {
         // Ignore registration failures in unsupported contexts

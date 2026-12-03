@@ -24,7 +24,7 @@ export function useCreateAdminSource() {
   return useMutation({
     mutationFn: (payload: SourcePayload) => adminSourcesApi.create(payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('수집 출처가 등록되었습니다.');
     },
     onError: (err) => {
@@ -39,7 +39,7 @@ export function useUpdateAdminSource() {
     mutationFn: ({ id, payload }: { id: string; payload: Partial<SourcePayload> }) =>
       adminSourcesApi.update(id, payload),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('출처 설정이 저장되었습니다.');
     },
     onError: (err) => {
@@ -53,7 +53,7 @@ export function useDeleteAdminSource() {
   return useMutation({
     mutationFn: (id: string) => adminSourcesApi.remove(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('출처가 삭제되었습니다.');
     },
     onError: (err) => {
@@ -67,7 +67,7 @@ export function useTriggerSourceFetch() {
   return useMutation({
     mutationFn: (id: string) => adminSourcesApi.triggerFetch(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('수집 작업(Job)이 대기열에 등록되었습니다.');
     },
     onError: (err) => {
