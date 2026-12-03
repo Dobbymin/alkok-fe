@@ -1,3 +1,4 @@
+export * from "./BrandSymbol";
 export * from "./CopyableCodeBlock";
 export * from "./DataTable";
 export * from "./EmptyState";

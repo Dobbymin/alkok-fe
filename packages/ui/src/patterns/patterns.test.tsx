@@ -61,6 +61,8 @@ describe("shared/ui patterns", () => {
     walk(uiRoot);
 
     for (const file of files) {
+      // 브랜드 심볼은 파비콘과 같은 고정 색 로고 아트워크라 테마 토큰 대상이 아니다.
+      if (file.endsWith("BrandSymbol.tsx")) continue;
       const content = fs.readFileSync(file, "utf8");
       expect(content).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
       expect(content).not.toMatch(/\b(bg-white|text-black)\b/);

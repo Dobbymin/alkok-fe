@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AdminLoginForm } from "@/features/admin-auth";
 import { Skeleton } from "@alkok/ui";
+import { AdminBrandLogo } from "@/widgets/admin-shell";
 
 function AdminLoginSkeleton() {
   return (
@@ -29,21 +30,7 @@ function AdminLoginSkeleton() {
 export default function AdminLoginPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center justify-start bg-background px-6 pt-16 pb-12 sm:pt-[14vh]">
-      <div className="mb-6 flex items-center gap-2 font-semibold text-foreground text-lg tracking-tight">
-        <svg
-          width="32"
-          height="32"
-          viewBox="0 0 64 64"
-          fill="none"
-          aria-hidden="true"
-          className="h-8 w-8 shrink-0"
-        >
-          <rect width="64" height="64" rx="16" className="fill-primary" />
-          <circle cx="32" cy="32" r="14" className="fill-primary-foreground" />
-          <circle cx="32" cy="32" r="6" className="fill-status-valid-fg" />
-        </svg>
-        <span>Alkok Admin</span>
-      </div>
+      <AdminBrandLogo className="mb-6" symbolClassName="h-10 w-10" />
       <Suspense fallback={<AdminLoginSkeleton />}>
         <AdminLoginForm />
       </Suspense>
