@@ -51,7 +51,6 @@ export const AgentLogoStack = ({ agents }: { agents: string[] }) => {
 
   return (
     <div className="flex flex-wrap items-center gap-1">
-      <span className="text-[11px] text-muted-foreground">호환</span>
       {entries.length > 0 ? (
         <div className="flex items-center gap-0.5">
           {entries.slice(0, MAX_LOGOS).map(([logo, names]) => (
