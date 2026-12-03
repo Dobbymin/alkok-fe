@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { ContentCard, VerificationBadge } from '@/entities/content';
 import { GuideToc } from '@/entities/guide';
 import {
+  IN_HOUSE_AUTHOR_NAME,
   SKILL_KIND_LABELS,
   SkillInstallTabs,
   SkillMdPreview,
@@ -176,7 +177,11 @@ export default function SkillDetailPage({
           </CardHeader>
           <CardContent className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <Badge variant="outline">제작: {skill.authorName}</Badge>
+              <Badge variant="outline">
+                {skill.authorName === IN_HOUSE_AUTHOR_NAME
+                  ? `자체제작 (${skill.authorName})`
+                  : `제작: ${skill.authorName}`}
+              </Badge>
               {skill.license ? <Badge variant="outline">라이선스: {skill.license}</Badge> : null}
               <Badge variant="outline">난이도: {DIFFICULTY_LABELS[skill.difficulty]}</Badge>
               <Badge variant="outline">{PRICING_LABELS[skill.pricingModel]}</Badge>
