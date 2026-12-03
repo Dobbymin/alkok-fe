@@ -204,7 +204,7 @@ export const MobileHeader = ({ counts }: { counts?: PublicShellCounts }) => {
                   <Button
                     variant="outline"
                     onClick={() => {
-                      logout();
+                      void logout();
                       setOpen(false);
                     }}
                     className="h-11 justify-start gap-2"

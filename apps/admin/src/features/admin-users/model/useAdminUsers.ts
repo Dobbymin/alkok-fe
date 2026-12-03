@@ -19,7 +19,7 @@ export function useUpdateAdminUserRole() {
     mutationFn: ({ id, role }: { id: string; role: UserRole }) =>
       adminUsersApi.updateRole(id, role),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('회원 역할이 변경되었습니다.');
     },
     onError: (err) => {
@@ -39,7 +39,7 @@ export function useUpdateAdminUserStatus() {
       status: Extract<UserStatus, 'ACTIVE' | 'SUSPENDED'>;
     }) => adminUsersApi.updateStatus(id, status),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
+      void queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
       toast.success('계정 상태가 변경되었습니다.');
     },
     onError: (err) => {

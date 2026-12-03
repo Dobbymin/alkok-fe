@@ -1,17 +1,11 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
+import { alkokRules } from './alkok-rules.mjs';
 
 export const baseEslintConfig = tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  {
-    rules: {
-      '@typescript-eslint/no-unused-vars': [
-        'warn',
-        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
-      ],
-    },
-  },
+  ...alkokRules,
 );
 
 export default baseEslintConfig;
