@@ -76,6 +76,11 @@
   }
 }
 
+/* 가로 스크롤 행: 오른쪽 끝을 흐려 더 있음을 알린다. 마지막 항목이 묻히지 않게 pe-8과 함께 쓴다 */
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+}
+
 @layer base {
   html {
     scroll-padding-block-start: 4.5rem;

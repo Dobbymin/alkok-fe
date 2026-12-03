@@ -557,7 +557,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         <div
           role="tablist"
           aria-label="콘텐츠 유형"
-          className="scrollbar-hidden flex max-w-full items-center gap-1.5 overflow-x-auto p-1"
+          className="scrollbar-hidden scroll-fade-x flex max-w-full items-center gap-1.5 overflow-x-auto p-1 pe-8 sm:[mask-image:none] sm:pe-1"
         >
           {tabItems.map((tab) => {
             const selected = activeTab === tab.id;

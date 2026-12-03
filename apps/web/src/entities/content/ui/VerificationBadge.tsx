@@ -70,7 +70,7 @@ export const VerificationBadge = ({
     <button
       type="button"
       aria-label={`신뢰 상태 ${meta.label}${showDate && formattedDate ? ` ${formattedDate}` : ""}${showSourceBadge && sourceType ? ` ${SOURCE_LABELS[sourceType]}` : ""} (${meta.tooltip})`}
-      className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="inline-flex min-h-11 items-center gap-2 rounded-sm md:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Badge variant={meta.variant}>
         <Icon className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />

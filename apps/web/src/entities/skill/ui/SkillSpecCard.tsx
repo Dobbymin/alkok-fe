@@ -42,10 +42,13 @@ export const SkillSpecCard = ({ skill, bookmarkSlot }: SkillSpecCardProps) => {
         <div className="flex items-start justify-between gap-2">
           <div className="flex min-w-0 flex-col gap-1.5">
             {agents.length > 0 ? <AgentLogoStack agents={agents} /> : null}
-            <p className="truncate text-[11px] text-muted-foreground">
-              <span className="font-mono">{skill.skillSlug}</span>
-              {" · "}
-              {SKILL_KIND_LABELS[skill.skillKind]} · {SKILL_DIFFICULTY_LABELS[skill.difficulty]}
+            {/* 긴 슬러그만 말줄임하고 유형·난이도는 항상 보이게 둔다 */}
+            <p className="flex min-w-0 whitespace-pre text-[11px] text-muted-foreground">
+              <span className="truncate font-mono">{skill.skillSlug}</span>
+              <span className="shrink-0">
+                {" · "}
+                {SKILL_KIND_LABELS[skill.skillKind]} · {SKILL_DIFFICULTY_LABELS[skill.difficulty]}
+              </span>
             </p>
           </div>
           {bookmarkSlot ? (

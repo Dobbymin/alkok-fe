@@ -339,7 +339,7 @@ export const BookmarkAction = ({
       aria-label={ariaLabel}
       title={ariaLabel}
       className={cn(
-        "shrink-0 text-muted-foreground hover:text-foreground",
+        "size-11 shrink-0 text-muted-foreground hover:text-foreground md:size-8",
         isSaved && "text-primary hover:text-primary",
         className,
       )}
