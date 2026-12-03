@@ -99,7 +99,7 @@ export default function SkillsListPage({
         <p className="mt-1 text-sm text-muted-foreground">
           {domainName
             ? `${domainName} 업무에 바로 쓰는 스킬·플러그인·MCP의 설치 방법과 예시 요청을 확인하세요.`
-            : "에이전트에 바로 연결해 쓰는 스킬·플러그인·MCP의 설치 방법, 예시 요청, 비개발자 웹 AI 대안을 확인하세요."}
+            : "에이전트에 바로 연결해 쓰는 스킬·플러그인·MCP(AI를 외부 서비스와 잇는 연결 도구)의 설치 방법, 예시 요청, 비개발자 웹 AI 대안을 확인하세요."}
         </p>
       </div>
 

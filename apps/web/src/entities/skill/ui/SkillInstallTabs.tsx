@@ -30,6 +30,7 @@ export const SkillInstallTabs = ({
             title="자연어 설치 요청"
             code={installPrompt}
             copyLabel="설치 요청 복사"
+            copiedMessage="설치 요청을 복사했습니다."
           />
         </div>
       ) : null}
@@ -61,6 +62,7 @@ export const SkillInstallTabs = ({
                   title="설치·실행 명령어"
                   code={g.command}
                   copyLabel="명령어 복사"
+                  copiedMessage="명령어를 복사했습니다."
                 />
               ) : null}
               {g.invokeExample ? (
@@ -68,6 +70,7 @@ export const SkillInstallTabs = ({
                   title="호출 예시"
                   code={g.invokeExample}
                   copyLabel="예시 복사"
+                  copiedMessage="호출 예시를 복사했습니다."
                 />
               ) : null}
             </TabsContent>

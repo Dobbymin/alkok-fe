@@ -64,7 +64,7 @@ export const SkillSpecCard = ({ skill, bookmarkSlot }: SkillSpecCardProps) => {
         </Link>
 
         <p className="break-keep line-clamp-6 text-xs leading-[1.55] text-muted-foreground">
-          {skill.summary}
+          {skill.summary.replaceAll("`", "")}
         </p>
       </CardHeader>
 

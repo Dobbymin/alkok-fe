@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { cn } from "@alkok/core";
 import { Button } from "../primitives/Button";
 import { toast } from "../primitives/SonnerToaster";
@@ -11,6 +11,7 @@ export interface CopyableCodeBlockProps {
   code: string;
   renderedCode?: ReactNode;
   copyLabel?: string;
+  copiedMessage?: string;
   className?: string;
 }
 
@@ -19,10 +20,12 @@ export const CopyableCodeBlock = ({
   code,
   renderedCode,
   copyLabel = "복사",
+  copiedMessage = "프롬프트를 복사했습니다.",
   className,
 }: CopyableCodeBlockProps) => {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
+  const resetTimerRef = useRef<number | undefined>(undefined);
 
   const handleCopy = async () => {
     try {
@@ -32,8 +35,10 @@ export const CopyableCodeBlock = ({
       await navigator.clipboard.writeText(code);
       setCopied(true);
       setCopyFailed(false);
-      toast.success("프롬프트를 복사했습니다.");
-      window.setTimeout(() => setCopied(false), 2000);
+      toast.success(copiedMessage);
+      // 연속 클릭 시 이전 타이머가 "복사됨"을 일찍 되돌리지 않게 한다.
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopyFailed(true);
       toast.error("자동 복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.");

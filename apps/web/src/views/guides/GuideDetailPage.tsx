@@ -36,7 +36,7 @@ const PRICING_LABELS: Record<PricingModel, string> = {
 
 const MISTAKE_CATEGORY_LABELS: Record<GuideMistakeCategory, string> = {
   SECURITY: "보안 주의",
-  HALLUCINATION: "환각 방지",
+  HALLUCINATION: "거짓 정보(환각) 방지",
   FREE_LIMIT: "무료 한도",
   WORKFLOW: "워크플로",
 };

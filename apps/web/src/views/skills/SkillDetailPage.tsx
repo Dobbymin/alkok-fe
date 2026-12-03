@@ -48,8 +48,24 @@ const EXECUTION_VERIFICATION_LABELS: Record<
   { label: string; variant: "valid" | "review" | "outline" }
 > = {
   VERIFIED: { label: "실제 실행 검증됨", variant: "valid" },
-  SOURCE_CHECKED: { label: "원본 SKILL.md 확인", variant: "review" },
+  SOURCE_CHECKED: { label: "원본 설명서 확인", variant: "review" },
   UNVERIFIED: { label: "실제 실행 미검증", variant: "outline" },
+};
+
+// 웹 AI 대안은 slug만 내려와 대표 도구는 브랜드명으로 보여 준다.
+const TOOL_BRAND_NAMES: Record<string, string> = {
+  chatgpt: "ChatGPT",
+  claude: "Claude",
+  gemini: "Gemini",
+  "microsoft-copilot": "Microsoft Copilot",
+  perplexity: "Perplexity",
+  notebooklm: "NotebookLM",
+  "notion-ai": "Notion AI",
+  gamma: "Gamma",
+  "canva-magic-studio": "Canva Magic Studio",
+  "clova-note": "클로바노트",
+  wrtn: "뤼튼",
+  deepl: "DeepL",
 };
 
 export interface SkillDetailPageProps {
@@ -121,7 +137,7 @@ export default function SkillDetailPage({
             ? [{ id: "web-alternative", text: "설치 없이 웹 AI로 따라 하기", level: 2 }]
             : []),
           ...(skill.skillMdPreview || fileStructure.length > 0
-            ? [{ id: "source-preview", text: "파일 구성 및 SKILL.md 미리보기", level: 2 }]
+            ? [{ id: "source-preview", text: "파일 구성 및 원본 설명서 미리보기", level: 2 }]
             : []),
         ];
 
@@ -403,6 +419,7 @@ export default function SkillDetailPage({
                     title={ex.label}
                     code={ex.prompt}
                     copyLabel="요청 복사"
+                    copiedMessage="예시 요청을 복사했습니다."
                   />
                 ))}
               </div>
@@ -555,7 +572,7 @@ export default function SkillDetailPage({
                     </span>
                     {skill.webAlternative.recommendedTools.map((slug) => (
                       <Link key={slug} href={`/tools/${slug}`}>
-                        <Badge variant="official">{slug}</Badge>
+                        <Badge variant="official">{TOOL_BRAND_NAMES[slug] ?? slug}</Badge>
                       </Link>
                     ))}
                   </div>
