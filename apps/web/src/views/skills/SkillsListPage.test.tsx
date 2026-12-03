@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { SkillDetailData } from "@alkok/core";
 import { TooltipProvider } from "@alkok/ui";
-import { skillApi } from "@/entities/skill/api/skill.api";
+import { skillApi } from "@/entities/skill";
 import SkillsListPage from "./SkillsListPage";
 
 vi.mock("@/features/vault-save", () => ({ BookmarkAction: () => null }));
@@ -35,8 +35,12 @@ describe("SkillsListPage", () => {
       };
     });
 
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
     render(
-      <QueryClientProvider client={new QueryClient()}>
+      <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <SkillsListPage />
         </TooltipProvider>
@@ -74,5 +78,79 @@ describe("SkillsListPage", () => {
     await waitFor(() =>
       expect(list).toHaveBeenCalledWith(expect.objectContaining({ workDomain: "career" })),
     );
+  });
+
+  it("fetchNextPage 실패 시 오류 알림을 표시하고 기존 목록을 유지한다", async () => {
+    vi.spyOn(skillApi, "list").mockImplementation(async (params) => {
+      const page = params?.page ?? 1;
+      if (page === 2) {
+        throw new Error("network failure");
+      }
+      return {
+        data: [makeSkill(1)],
+        meta: { page: 1, limit: 50, total: 2, totalPages: 2, hasNext: true },
+      };
+    });
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <SkillsListPage />
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    await userEvent.click(await screen.findByRole("button", { name: "더 보기" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "다음 목록을 불러오지 못했습니다.",
+    );
+    expect(screen.getByText("스킬 1")).toBeInTheDocument();
+  });
+
+  it("모바일 도메인 칩 scrollIntoView 는 마운트·workDomain 변경 시에만 호출된다", async () => {
+    const scrollIntoView = vi.fn();
+    const originalScrollIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = scrollIntoView;
+
+    try {
+      vi.spyOn(skillApi, "list").mockImplementation(async (params) => {
+        const page = params?.page ?? 1;
+        return {
+          data: [makeSkill(page)],
+          meta: { page, limit: 50, total: 2, totalPages: 2, hasNext: page < 2 },
+        };
+      });
+
+      const { rerender } = render(
+        <QueryClientProvider client={new QueryClient()}>
+          <TooltipProvider>
+            <SkillsListPage workDomain="career" />
+          </TooltipProvider>
+        </QueryClientProvider>,
+      );
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+
+      await userEvent.click(await screen.findByRole("button", { name: "더 보기" }));
+      expect(await screen.findByText("스킬 2")).toBeInTheDocument();
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+
+      rerender(
+        <QueryClientProvider client={new QueryClient()}>
+          <TooltipProvider>
+            <SkillsListPage workDomain="research" />
+          </TooltipProvider>
+        </QueryClientProvider>,
+      );
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    } finally {
+      Element.prototype.scrollIntoView = originalScrollIntoView;
+    }
   });
 });

@@ -83,8 +83,12 @@ export const LoginForm = () => {
   const handleResend = async () => {
     const email = getValues("email").trim();
     if (cooldown > 0 || !email) return;
-    await resendMutation.mutateAsync(email);
-    setCooldown(60);
+    try {
+      await resendMutation.mutateAsync(email);
+      setCooldown(60);
+    } catch {
+      // onError in useResendVerificationMutation handles toast feedback
+    }
   };
 
   return (

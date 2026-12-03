@@ -56,7 +56,7 @@ vi.mock("@alkok/core/server", () => ({
   }),
 }));
 
-vi.mock("./og-font", () => ({
+vi.mock("./og-font.server", () => ({
   loadKoreanOgFonts: vi.fn().mockResolvedValue([]),
 }));
 

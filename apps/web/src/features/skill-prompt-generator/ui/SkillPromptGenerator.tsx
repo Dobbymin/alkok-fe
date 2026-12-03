@@ -109,7 +109,7 @@ export const SkillPromptGenerator = ({
                     >
                       <SelectTrigger {...a11yProps} className="h-11 sm:h-10">
                         <SelectValue placeholder={field.placeholder ?? "선택해 주세요"}>
-                          {values[field.key]}
+                          {values[field.key] || undefined}
                         </SelectValue>
                       </SelectTrigger>
                       <SelectContent>

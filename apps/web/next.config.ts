@@ -10,6 +10,7 @@ const ISR_PAGES = [
   "/news",
   "/search",
   "/skills",
+  "/skills/category/:domain",
   "/tools",
 ];
 
