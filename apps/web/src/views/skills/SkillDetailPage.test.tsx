@@ -88,7 +88,7 @@ describe("SkillDetailPage", () => {
     );
 
     expect(screen.getByText("Humanize KR (AI 글 사람처럼 윤문하기)")).toBeInTheDocument();
-    expect(screen.getByText("원본 SKILL.md 확인")).toBeInTheDocument();
+    expect(screen.getByText("원본 설명서 확인")).toBeInTheDocument();
     expect(screen.getByText("딱 봐도 AI 같다")).toBeInTheDocument();
     expect(screen.getByText("자연스러운 한국어 리듬")).toBeInTheDocument();
     expect(screen.getByText("점수 측정")).toBeInTheDocument();

@@ -25,6 +25,7 @@ export const SkillMdPreview = ({
         title={`원본 설정 미리보기 (${lines.length}줄)`}
         code={displayedCode}
         copyLabel="원본 복사"
+        copiedMessage="원본 설정을 복사했습니다."
       />
       {isTruncated ? (
         <div className="flex items-center justify-between text-xs text-muted-foreground">

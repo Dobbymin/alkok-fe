@@ -96,7 +96,7 @@ const USAGE_STEPS = [
     step: "02",
     title: "프롬프트·도구 바로 적용",
     description:
-      "가이드의 변수 프롬프트를 복사해 쓰거나, AI 도구 비교에서 무료 한도·한국어 지원을 확인합니다.",
+      "가이드의 빈칸만 채우면 되는 프롬프트를 복사해 쓰거나, AI 도구 비교에서 무료 한도·한국어 지원을 확인합니다.",
   },
   {
     step: "03",
@@ -420,6 +420,9 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
                 <div className="flex flex-wrap items-center gap-2">
                   <Button asChild size="sm" className="min-h-11 sm:min-h-9">
+                    <Link href="/guides">업무 가이드 찾아보기</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="sm" className="min-h-11 sm:min-h-9">
                     <Link href="/tools/compare">AI 도구 한눈에 비교하기</Link>
                   </Button>
                   <Button asChild variant="outline" size="sm" className="min-h-11 sm:min-h-9">

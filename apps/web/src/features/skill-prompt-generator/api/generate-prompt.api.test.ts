@@ -69,6 +69,31 @@ describe("generate-prompt api", () => {
     expect(events.map((e) => e.event)).toEqual(["chunk", "complete"]);
   });
 
+  it("reads to EOF after a terminal event instead of cancelling the body", async () => {
+    const encoder = new TextEncoder();
+    const cancel = vi.fn();
+    let controller!: ReadableStreamDefaultController<Uint8Array>;
+    const stream = new ReadableStream<Uint8Array>({
+      start(c) {
+        controller = c;
+        c.enqueue(
+          encoder.encode(
+            'event: complete\ndata: {"prompt":"끝","cached":false,"model":"m","latencyMs":3}\n\n',
+          ),
+        );
+      },
+      cancel,
+    });
+
+    const events = readGeneratePromptEvents(stream);
+    // 서버가 종료 이벤트 직후 연결을 닫는 상황
+    setTimeout(() => controller.close(), 0);
+    expect((await events.next()).value?.event).toBe("complete");
+    // 소비자가 종료 이벤트에서 멈추면 cancel 대신 EOF까지 읽는다.
+    await events.return(undefined);
+    expect(cancel).not.toHaveBeenCalled();
+  });
+
   it("rejects an event that breaks the contract", async () => {
     const bytes = new TextEncoder().encode('event: chunk\ndata: {"x":1}\n\n');
     await expect(

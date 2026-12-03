@@ -78,6 +78,7 @@ export async function* readGeneratePromptEvents(
   const reader = stream.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  let terminal = false;
   try {
     while (true) {
       const { done, value } = await reader.read();
@@ -90,12 +91,24 @@ export async function* readGeneratePromptEvents(
       if (!done) buffer = blocks.pop() ?? "";
       for (const block of blocks) {
         const parsed = parseSseBlock(block);
-        if (parsed) yield parsed;
+        if (!parsed) continue;
+        if (parsed.event !== "chunk") terminal = true;
+        yield parsed;
       }
       if (done) return;
     }
   } finally {
-    reader.cancel().catch(() => {});
+    if (terminal) {
+      // 종료 이벤트 뒤에는 서버가 닫을 때까지 읽는다. EOF 전에 cancel()하면
+      // 정상 완료된 요청도 net::ERR_ABORTED로 남는다.
+      try {
+        while (!(await reader.read()).done);
+      } catch {
+        // 언마운트 abort 등으로 읽기가 끊겨도 이미 받은 결과는 유효하다.
+      }
+    } else {
+      reader.cancel().catch(() => {});
+    }
   }
 }
 
