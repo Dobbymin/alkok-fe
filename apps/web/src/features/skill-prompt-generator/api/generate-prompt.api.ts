@@ -1,14 +1,14 @@
-import { z } from "zod";
-import { postAiStream } from "./http-client";
+import { z } from 'zod';
+import { postAiStream } from './http-client';
 
 // alkok-ai `POST /v1/skills/{slug}/generate-prompt` SSE 응답 계약
-const generatePromptEventSchema = z.discriminatedUnion("event", [
+const generatePromptEventSchema = z.discriminatedUnion('event', [
   z.object({
-    event: z.literal("chunk"),
+    event: z.literal('chunk'),
     data: z.object({ text: z.string() }),
   }),
   z.object({
-    event: z.literal("complete"),
+    event: z.literal('complete'),
     data: z.object({
       prompt: z.string(),
       cached: z.boolean(),
@@ -17,13 +17,13 @@ const generatePromptEventSchema = z.discriminatedUnion("event", [
     }),
   }),
   z.object({
-    event: z.literal("rejected"),
-    data: z.object({ code: z.literal("OUT_OF_SCOPE"), message: z.string() }),
+    event: z.literal('rejected'),
+    data: z.object({ code: z.literal('OUT_OF_SCOPE'), message: z.string() }),
   }),
   z.object({
-    event: z.literal("error"),
+    event: z.literal('error'),
     data: z.object({
-      code: z.literal("UPSTREAM_UNAVAILABLE"),
+      code: z.literal('UPSTREAM_UNAVAILABLE'),
       message: z.string(),
     }),
   }),
@@ -47,28 +47,27 @@ export class GeneratePromptError extends Error {
     body: z.infer<typeof httpErrorSchema>,
     retryAfterHeader: string | null,
   ) {
-    super(body.message ?? "프롬프트를 생성하지 못했어요.");
-    this.name = "GeneratePromptError";
+    super(body.message ?? '프롬프트를 생성하지 못했어요.');
+    this.name = 'GeneratePromptError';
     this.status = status;
     this.code = body.code;
     // Retry-After는 CORS에서 노출되지 않을 수 있어 바디 값을 우선한다.
-    this.retryAfterSec =
-      body.retryAfterSec ?? (Number(retryAfterHeader) || undefined);
+    this.retryAfterSec = body.retryAfterSec ?? (Number(retryAfterHeader) || undefined);
   }
 }
 
 const parseSseBlock = (block: string): GeneratePromptEvent | null => {
-  let event = "";
+  let event = '';
   const data: string[] = [];
   for (const line of block.split(/\r?\n/)) {
-    if (line.startsWith("event:")) event = line.slice(6).trim();
-    else if (line.startsWith("data:")) data.push(line.slice(5).trimStart());
+    if (line.startsWith('event:')) event = line.slice(6).trim();
+    else if (line.startsWith('data:')) data.push(line.slice(5).trimStart());
   }
   // keep-alive 주석 등 data 없는 블록은 건너뛴다.
   if (data.length === 0) return null;
   return generatePromptEventSchema.parse({
     event,
-    data: JSON.parse(data.join("\n")),
+    data: JSON.parse(data.join('\n')),
   });
 };
 
@@ -77,22 +76,20 @@ export async function* readGeneratePromptEvents(
 ): AsyncGenerator<GeneratePromptEvent> {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
-  let buffer = "";
+  let buffer = '';
   let terminal = false;
   try {
     while (true) {
       const { done, value } = await reader.read();
       // 인자 없는 decode()는 디코더에 남은 바이트를 내보낸다.
-      buffer += done
-        ? decoder.decode()
-        : decoder.decode(value, { stream: true });
+      buffer += done ? decoder.decode() : decoder.decode(value, { stream: true });
       const blocks = buffer.split(/\r?\n\r?\n/);
       // 종료 전 마지막 조각은 아직 끝나지 않은 블록이다.
-      if (!done) buffer = blocks.pop() ?? "";
+      if (!done) buffer = blocks.pop() ?? '';
       for (const block of blocks) {
         const parsed = parseSseBlock(block);
         if (!parsed) continue;
-        if (parsed.event !== "chunk") terminal = true;
+        if (parsed.event !== 'chunk') terminal = true;
         yield parsed;
       }
       if (done) return;
@@ -124,13 +121,11 @@ export async function* createPromptStream(
   );
 
   if (!response.ok || !response.body) {
-    const body = httpErrorSchema.safeParse(
-      await response.json().catch(() => null),
-    );
+    const body = httpErrorSchema.safeParse(await response.json().catch(() => null));
     throw new GeneratePromptError(
       response.status,
       body.success ? body.data : {},
-      response.headers.get("Retry-After"),
+      response.headers.get('Retry-After'),
     );
   }
 

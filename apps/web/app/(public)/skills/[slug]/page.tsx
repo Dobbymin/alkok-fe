@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { buildPageMetadata, buildSkillJsonLd } from "@alkok/core";
-import { JsonLdScript } from "@alkok/ui";
-import { SkillDetailPage } from "@/views/skills";
-import { fetchSkillPromptSpec } from "../../../_lib/public-ai-spec";
-import { fetchSkillBySlug } from "../../../_lib/public-catalog";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { buildPageMetadata, buildSkillJsonLd } from '@alkok/core';
+import { JsonLdScript } from '@alkok/ui';
+import { SkillDetailPage } from '@/views/skills';
+import { fetchSkillPromptSpec } from '../../../_lib/public-ai-spec';
+import { fetchSkillBySlug } from '../../../_lib/public-catalog';
 
 export async function generateMetadata({
   params,
@@ -20,20 +20,13 @@ export async function generateMetadata({
     title: res.data.title,
     description: res.data.summary,
     path: `/skills/${slug}`,
-    category: "플러그인·스킬",
+    category: '플러그인·스킬',
   });
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const [res, promptSpec] = await Promise.all([
-    fetchSkillBySlug(slug),
-    fetchSkillPromptSpec(slug),
-  ]);
+  const [res, promptSpec] = await Promise.all([fetchSkillBySlug(slug), fetchSkillPromptSpec(slug)]);
   if (!res?.data) {
     notFound();
   }

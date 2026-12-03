@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
-import { LoginPage } from "@/views/auth";
+import type { Metadata } from 'next';
+import { LoginPage } from '@/views/auth';
 
 export const metadata: Metadata = {
-  title: "로그인",
+  title: '로그인',
 };
 
 export default function Page() {

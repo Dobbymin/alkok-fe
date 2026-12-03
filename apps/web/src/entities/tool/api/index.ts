@@ -1,1 +1,1 @@
-export * from "./tool.api";
+export * from './tool.api';

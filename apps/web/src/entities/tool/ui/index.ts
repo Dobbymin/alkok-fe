@@ -1,1 +1,1 @@
-export * from "./ToolSpecCard";
+export * from './ToolSpecCard';

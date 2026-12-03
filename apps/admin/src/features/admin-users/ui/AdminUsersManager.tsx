@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { Search } from "lucide-react";
-import { useState } from "react";
-import type { UserProfile, UserRole, UserStatus } from "@alkok/core";
+import { Search } from 'lucide-react';
+import { useState } from 'react';
+import type { UserProfile, UserRole, UserStatus } from '@alkok/core';
 import {
   Badge,
   DataTable,
@@ -17,15 +17,15 @@ import {
   SelectValue,
   Skeleton,
   type DataTableColumn,
-} from "@alkok/ui";
+} from '@alkok/ui';
 import {
   useAdminUsersList,
   useUpdateAdminUserRole,
   useUpdateAdminUserStatus,
-} from "../model/useAdminUsers";
+} from '../model/useAdminUsers';
 
 export const AdminUsersManager = () => {
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState('');
   const { data, isLoading, isError, refetch } = useAdminUsersList({
     q: searchText.trim(),
   });
@@ -36,8 +36,8 @@ export const AdminUsersManager = () => {
 
   const columns: DataTableColumn<UserProfile>[] = [
     {
-      key: "user",
-      header: "회원",
+      key: 'user',
+      header: '회원',
       cell: (row) => (
         <div>
           <p className="font-medium text-foreground">{row.nickname}</p>
@@ -46,8 +46,8 @@ export const AdminUsersManager = () => {
       ),
     },
     {
-      key: "verified",
-      header: "이메일 인증",
+      key: 'verified',
+      header: '이메일 인증',
       cell: (row) =>
         row.emailVerifiedAt ? (
           <Badge variant="valid">인증 완료</Badge>
@@ -56,20 +56,15 @@ export const AdminUsersManager = () => {
         ),
     },
     {
-      key: "role",
-      header: "역할",
+      key: 'role',
+      header: '역할',
       cell: (row) => (
         <Select
           value={row.role}
-          onValueChange={(v) =>
-            roleMutation.mutate({ id: row.id, role: v as UserRole })
-          }
+          onValueChange={(v) => roleMutation.mutate({ id: row.id, role: v as UserRole })}
           disabled={roleMutation.isPending}
         >
-          <SelectTrigger
-            aria-label={`${row.nickname} 역할`}
-            className="h-9 w-28"
-          >
+          <SelectTrigger aria-label={`${row.nickname} 역할`} className="h-9 w-28">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -80,23 +75,20 @@ export const AdminUsersManager = () => {
       ),
     },
     {
-      key: "status",
-      header: "계정 상태",
+      key: 'status',
+      header: '계정 상태',
       cell: (row) => (
         <Select
-          value={row.status === "SUSPENDED" ? "SUSPENDED" : "ACTIVE"}
+          value={row.status === 'SUSPENDED' ? 'SUSPENDED' : 'ACTIVE'}
           onValueChange={(v) =>
             statusMutation.mutate({
               id: row.id,
-              status: v as Extract<UserStatus, "ACTIVE" | "SUSPENDED">,
+              status: v as Extract<UserStatus, 'ACTIVE' | 'SUSPENDED'>,
             })
           }
           disabled={statusMutation.isPending}
         >
-          <SelectTrigger
-            aria-label={`${row.nickname} 계정 상태`}
-            className="h-9 w-32"
-          >
+          <SelectTrigger aria-label={`${row.nickname} 계정 상태`} className="h-9 w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

@@ -1,4 +1,4 @@
-import { AdminSourcesManager } from "@/features/admin-sources";
+import { AdminSourcesManager } from '@/features/admin-sources';
 
 export default function AdminSourcesPage() {
   return <AdminSourcesManager />;

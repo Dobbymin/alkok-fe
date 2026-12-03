@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useQuery } from "@tanstack/react-query";
-import { TOOL_QUERY_KEYS } from "@alkok/core";
-import { toolApi, type ToolListParams } from "../api/tool.api";
+import { useQuery } from '@tanstack/react-query';
+import { TOOL_QUERY_KEYS } from '@alkok/core';
+import { toolApi, type ToolListParams } from '../api/tool.api';
 
 export function useToolsList(params: ToolListParams) {
   return useQuery({

@@ -2,7 +2,7 @@
 export interface SkillPromptField {
   key: string;
   label: string;
-  type: "select" | "text";
+  type: 'select' | 'text';
   required: boolean;
   default?: string;
   options?: string[];

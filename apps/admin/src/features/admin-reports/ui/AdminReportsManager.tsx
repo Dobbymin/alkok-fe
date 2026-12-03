@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
-import type { ReportReason, ReportStatus } from "@alkok/core";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
+import type { ReportReason, ReportStatus } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -27,33 +27,30 @@ import {
   Textarea,
   toast,
   type DataTableColumn,
-} from "@alkok/ui";
-import type { AdminReportItem } from "../api/admin-reports.api";
+} from '@alkok/ui';
+import type { AdminReportItem } from '../api/admin-reports.api';
 import {
   adminReportFormSchema,
   type AdminReportFormValues,
-} from "../model/admin-report-form.schema";
-import {
-  useAdminReportsQuery,
-  useUpdateAdminReportMutation,
-} from "../model/useAdminReports";
+} from '../model/admin-report-form.schema';
+import { useAdminReportsQuery, useUpdateAdminReportMutation } from '../model/useAdminReports';
 
 const REASON_LABEL: Record<ReportReason, string> = {
-  PRICING_CHANGED: "요금 변경",
-  BROKEN_LINK: "링크 깨짐",
-  CONTENT_ERROR: "내용 오류",
-  OUTDATED_OTHER: "오래된 정보/기타",
+  PRICING_CHANGED: '요금 변경',
+  BROKEN_LINK: '링크 깨짐',
+  CONTENT_ERROR: '내용 오류',
+  OUTDATED_OTHER: '오래된 정보/기타',
 };
 
 const STATUS_LABEL: Record<ReportStatus, string> = {
-  OPEN: "접수됨",
-  IN_PROGRESS: "확인 중",
-  RESOLVED: "해결됨",
-  DISMISSED: "반려됨",
+  OPEN: '접수됨',
+  IN_PROGRESS: '확인 중',
+  RESOLVED: '해결됨',
+  DISMISSED: '반려됨',
 };
 
 export const AdminReportsManager = () => {
-  const [statusFilter, setStatusFilter] = useState<ReportStatus | "">("");
+  const [statusFilter, setStatusFilter] = useState<ReportStatus | ''>('');
   const [selected, setSelected] = useState<AdminReportItem | null>(null);
 
   const reportsQuery = useAdminReportsQuery(statusFilter || undefined);
@@ -67,19 +64,19 @@ export const AdminReportsManager = () => {
     formState: { errors },
   } = useForm<AdminReportFormValues>({
     resolver: zodResolver(adminReportFormSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      status: "RESOLVED",
-      resolutionMemo: "",
+      status: 'RESOLVED',
+      resolutionMemo: '',
     },
   });
 
   const openModal = (item: AdminReportItem) => {
     setSelected(item);
     reset({
-      status: item.status === "OPEN" ? "RESOLVED" : item.status,
-      resolutionMemo: item.resolutionMemo ?? "",
+      status: item.status === 'OPEN' ? 'RESOLVED' : item.status,
+      resolutionMemo: item.resolutionMemo ?? '',
     });
   };
 
@@ -92,9 +89,9 @@ export const AdminReportsManager = () => {
         resolutionMemo: values.resolutionMemo.trim() || undefined,
       });
       setSelected(null);
-      toast.success("제보 처리 상태가 업데이트되었습니다.");
+      toast.success('제보 처리 상태가 업데이트되었습니다.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "처리에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : '처리에 실패했습니다.');
     }
   };
 
@@ -102,13 +99,11 @@ export const AdminReportsManager = () => {
 
   const columns: DataTableColumn<AdminReportItem>[] = [
     {
-      key: "content",
-      header: "콘텐츠 / 사유",
+      key: 'content',
+      header: '콘텐츠 / 사유',
       cell: (row) => (
         <div className="flex flex-col gap-1">
-          <span className="font-medium text-foreground">
-            {row.contentTitle ?? row.contentId}
-          </span>
+          <span className="font-medium text-foreground">{row.contentTitle ?? row.contentId}</span>
           <span className="text-xs text-muted-foreground">
             {REASON_LABEL[row.reason]} · {row.detail}
           </span>
@@ -116,16 +111,12 @@ export const AdminReportsManager = () => {
       ),
     },
     {
-      key: "status",
-      header: "상태",
+      key: 'status',
+      header: '상태',
       cell: (row) => (
         <Badge
           variant={
-            row.status === "RESOLVED"
-              ? "valid"
-              : row.status === "OPEN"
-                ? "review"
-                : "outline"
+            row.status === 'RESOLVED' ? 'valid' : row.status === 'OPEN' ? 'review' : 'outline'
           }
         >
           {STATUS_LABEL[row.status]}
@@ -133,15 +124,10 @@ export const AdminReportsManager = () => {
       ),
     },
     {
-      key: "action",
-      header: "처리",
+      key: 'action',
+      header: '처리',
       cell: (row) => (
-        <Button
-          type="button"
-          size="sm"
-          variant="outline"
-          onClick={() => openModal(row)}
-        >
+        <Button type="button" size="sm" variant="outline" onClick={() => openModal(row)}>
           상태 변경
         </Button>
       ),
@@ -153,11 +139,11 @@ export const AdminReportsManager = () => {
       <FilterBar>
         {(
           [
-            { value: "", label: "전체" },
-            { value: "OPEN", label: "접수됨" },
-            { value: "IN_PROGRESS", label: "확인 중" },
-            { value: "RESOLVED", label: "해결됨" },
-            { value: "DISMISSED", label: "반려됨" },
+            { value: '', label: '전체' },
+            { value: 'OPEN', label: '접수됨' },
+            { value: 'IN_PROGRESS', label: '확인 중' },
+            { value: 'RESOLVED', label: '해결됨' },
+            { value: 'DISMISSED', label: '반려됨' },
           ] as const
         ).map((opt) => (
           <Button
@@ -166,7 +152,7 @@ export const AdminReportsManager = () => {
             size="sm"
             className="h-9"
             aria-pressed={statusFilter === opt.value}
-            variant={statusFilter === opt.value ? "default" : "outline"}
+            variant={statusFilter === opt.value ? 'default' : 'outline'}
             onClick={() => setStatusFilter(opt.value)}
           >
             {opt.label}
@@ -213,9 +199,7 @@ export const AdminReportsManager = () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>제보 상태 처리</DialogTitle>
-            <DialogDescription>
-              처리 상태를 선택하고 메모를 남겨 주세요.
-            </DialogDescription>
+            <DialogDescription>처리 상태를 선택하고 메모를 남겨 주세요.</DialogDescription>
           </DialogHeader>
           <form
             noValidate
@@ -253,28 +237,17 @@ export const AdminReportsManager = () => {
                 rows={3}
                 placeholder="조치 내역 또는 반려 사유"
                 aria-invalid={Boolean(errors.resolutionMemo)}
-                aria-describedby={
-                  errors.resolutionMemo ? "admin-report-memo-error" : undefined
-                }
-                {...register("resolutionMemo")}
+                aria-describedby={errors.resolutionMemo ? 'admin-report-memo-error' : undefined}
+                {...register('resolutionMemo')}
               />
             </FieldGroup>
 
             <DialogFooter>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setSelected(null)}
-              >
+              <Button type="button" variant="outline" size="sm" onClick={() => setSelected(null)}>
                 취소
               </Button>
-              <Button
-                type="submit"
-                size="sm"
-                disabled={updateMutation.isPending}
-              >
-                {updateMutation.isPending ? "저장 중..." : "저장"}
+              <Button type="submit" size="sm" disabled={updateMutation.isPending}>
+                {updateMutation.isPending ? '저장 중...' : '저장'}
               </Button>
             </DialogFooter>
           </form>

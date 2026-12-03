@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+packages/core/src/api/generated/
+apps/web/public/sw.js
+.claude/
+.agents/

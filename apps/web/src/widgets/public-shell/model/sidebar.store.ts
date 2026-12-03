@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
-export const SIDEBAR_STORAGE_KEY = "alkok-sidebar-storage";
+export const SIDEBAR_STORAGE_KEY = 'alkok-sidebar-storage';
 
 export interface SidebarState {
   collapsed: boolean;
@@ -29,7 +29,7 @@ export const useSidebarStore = create<SidebarState>()(
 
 export function resetSidebarStore(): void {
   useSidebarStore.setState({ collapsed: false });
-  if (typeof window !== "undefined") {
+  if (typeof window !== 'undefined') {
     useSidebarStore.persist.clearStorage();
   }
 }

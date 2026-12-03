@@ -1,11 +1,11 @@
-import "server-only";
+import 'server-only';
 
 function getInternalApiBaseUrl(): string {
   return (
     process.env.INTERNAL_API_BASE_URL ??
     process.env.NEXT_PUBLIC_API_BASE_URL ??
-    "http://localhost:8080"
-  ).replace(/\/$/, "");
+    'http://localhost:8080'
+  ).replace(/\/$/, '');
 }
 
 export async function serverApiGet<T>(
@@ -16,23 +16,23 @@ export async function serverApiGet<T>(
     headers?: Record<string, string>;
   },
 ): Promise<T | null> {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
   const searchParams = new URLSearchParams();
   if (options?.params) {
     for (const [k, v] of Object.entries(options.params)) {
-      if (v !== undefined && v !== null && v !== "") {
+      if (v !== undefined && v !== null && v !== '') {
         searchParams.set(k, String(v));
       }
     }
   }
   const qs = searchParams.toString();
-  const url = `${getInternalApiBaseUrl()}${normalizedPath}${qs ? `?${qs}` : ""}`;
+  const url = `${getInternalApiBaseUrl()}${normalizedPath}${qs ? `?${qs}` : ''}`;
 
   try {
     const response = await fetch(url, {
-      method: "GET",
+      method: 'GET',
       headers: {
-        Accept: "application/json",
+        Accept: 'application/json',
         ...(options?.headers ?? {}),
       },
       next:

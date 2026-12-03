@@ -1,29 +1,23 @@
-import type { GaEventName, GaEventParamsMap } from "./ga4.types";
+import type { GaEventName, GaEventParamsMap } from './ga4.types';
 
 const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{6,}$/i;
 const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 const TOKEN_VALUE_PATTERN = /^(Bearer\s+|eyJ[A-Za-z0-9_-]+\.)/i;
 
 const FORBIDDEN_PARAM_KEYS = new Set([
-  "email",
-  "password",
-  "token",
-  "authorization",
-  "phone",
-  "name",
-  "nickname",
-  "user_email",
-  "access_token",
-  "refresh_token",
+  'email',
+  'password',
+  'token',
+  'authorization',
+  'phone',
+  'name',
+  'nickname',
+  'user_email',
+  'access_token',
+  'refresh_token',
 ]);
 
-const SENSITIVE_QUERY_KEYS = new Set([
-  "token",
-  "code",
-  "email",
-  "key",
-  "password",
-]);
+const SENSITIVE_QUERY_KEYS = new Set(['token', 'code', 'email', 'key', 'password']);
 
 const MAX_PARAM_STRING_LENGTH = 100;
 
@@ -39,12 +33,10 @@ export const getGaMeasurementId = (): string | null => {
   return isValidGaMeasurementId(raw) ? raw : null;
 };
 
-export const isGaDebugMode = (): boolean =>
-  process.env.NEXT_PUBLIC_GA_DEBUG === "true";
+export const isGaDebugMode = (): boolean => process.env.NEXT_PUBLIC_GA_DEBUG === 'true';
 
 export const isGaEnabled = (): boolean =>
-  getGaMeasurementId() !== null &&
-  (process.env.NODE_ENV === "production" || isGaDebugMode());
+  getGaMeasurementId() !== null && (process.env.NODE_ENV === 'production' || isGaDebugMode());
 
 export const sanitizeGaParams = (
   params: Record<string, unknown>,
@@ -61,7 +53,7 @@ export const sanitizeGaParams = (
       continue;
     }
 
-    if (typeof value === "string") {
+    if (typeof value === 'string') {
       const trimmed = value.trim();
       if (!trimmed) {
         continue;
@@ -73,12 +65,12 @@ export const sanitizeGaParams = (
       continue;
     }
 
-    if (typeof value === "number" && Number.isFinite(value)) {
+    if (typeof value === 'number' && Number.isFinite(value)) {
       sanitized[key] = value;
       continue;
     }
 
-    if (typeof value === "boolean") {
+    if (typeof value === 'boolean') {
       sanitized[key] = value;
     }
   }
@@ -90,14 +82,14 @@ export const sanitizePagePath = (
   pathname: string,
   searchParams?: URLSearchParams | string | null,
 ): string => {
-  const cleanPathname = pathname || "/";
+  const cleanPathname = pathname || '/';
   if (!searchParams) {
     return cleanPathname;
   }
 
   const rawParams =
-    typeof searchParams === "string"
-      ? new URLSearchParams(searchParams.startsWith("?") ? searchParams.slice(1) : searchParams)
+    typeof searchParams === 'string'
+      ? new URLSearchParams(searchParams.startsWith('?') ? searchParams.slice(1) : searchParams)
       : new URLSearchParams(searchParams.toString());
 
   const safeParams = new URLSearchParams();
@@ -116,14 +108,14 @@ export const sanitizePagePath = (
 };
 
 export const trackPageView = (pagePath: string): void => {
-  if (typeof window === "undefined" || !isGaEnabled()) {
+  if (typeof window === 'undefined' || !isGaEnabled()) {
     return;
   }
-  if (typeof window.gtag !== "function") {
+  if (typeof window.gtag !== 'function') {
     return;
   }
 
-  window.gtag("event", "page_view", {
+  window.gtag('event', 'page_view', {
     page_path: pagePath,
     page_location: `${window.location.origin}${pagePath}`,
     ...(isGaDebugMode() ? { debug_mode: true } : {}),
@@ -134,15 +126,15 @@ export const trackEvent = <K extends GaEventName>(
   eventName: K,
   params: GaEventParamsMap[K],
 ): void => {
-  if (typeof window === "undefined" || !isGaEnabled()) {
+  if (typeof window === 'undefined' || !isGaEnabled()) {
     return;
   }
-  if (typeof window.gtag !== "function") {
+  if (typeof window.gtag !== 'function') {
     return;
   }
 
   const sanitized = sanitizeGaParams(params as Record<string, unknown>);
-  window.gtag("event", eventName, {
+  window.gtag('event', eventName, {
     ...sanitized,
     ...(isGaDebugMode() ? { debug_mode: true } : {}),
   });

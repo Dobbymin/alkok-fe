@@ -1,5 +1,5 @@
-import type { ApiEnvelope, ContentSummary } from "@alkok/core";
-import { serverApiGet } from "@alkok/core/server";
+import type { ApiEnvelope, ContentSummary } from '@alkok/core';
+import { serverApiGet } from '@alkok/core/server';
 
 const MAX_PAGES = 10;
 const PAGE_LIMIT = 50;
@@ -21,12 +21,12 @@ async function fetchPublishedByEndpoint(endpoint: string): Promise<ContentSummar
 
     const collected: ContentSummary[] = [...first.data];
     if (!first.meta?.hasNext) {
-      return collected.filter((item) => item.publishStatus === "PUBLISHED");
+      return collected.filter((item) => item.publishStatus === 'PUBLISHED');
     }
 
     const totalPages =
       first.meta.totalPages ??
-      (typeof first.meta.total === "number" && first.meta.total > 0
+      (typeof first.meta.total === 'number' && first.meta.total > 0
         ? Math.ceil(first.meta.total / (first.meta.limit || PAGE_LIMIT))
         : 0);
 
@@ -56,7 +56,7 @@ async function fetchPublishedByEndpoint(endpoint: string): Promise<ContentSummar
       }
     }
 
-    return collected.filter((item) => item.publishStatus === "PUBLISHED");
+    return collected.filter((item) => item.publishStatus === 'PUBLISHED');
   } catch {
     return [];
   }
@@ -64,10 +64,10 @@ async function fetchPublishedByEndpoint(endpoint: string): Promise<ContentSummar
 
 export async function fetchSyndicationCatalog(): Promise<SyndicationCatalog> {
   const [guides, tools, skills, news] = await Promise.all([
-    fetchPublishedByEndpoint("/api/v1/guides"),
-    fetchPublishedByEndpoint("/api/v1/tools"),
-    fetchPublishedByEndpoint("/api/v1/skills"),
-    fetchPublishedByEndpoint("/api/v1/news"),
+    fetchPublishedByEndpoint('/api/v1/guides'),
+    fetchPublishedByEndpoint('/api/v1/tools'),
+    fetchPublishedByEndpoint('/api/v1/skills'),
+    fetchPublishedByEndpoint('/api/v1/news'),
   ]);
   return { guides, tools, skills, news };
 }

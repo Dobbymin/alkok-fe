@@ -1,23 +1,14 @@
-import type { SkillInstallGuide } from "@alkok/core";
-import {
-  CopyableCodeBlock,
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@alkok/ui";
+import type { SkillInstallGuide } from '@alkok/core';
+import { CopyableCodeBlock, Tabs, TabsContent, TabsList, TabsTrigger } from '@alkok/ui';
 
 export interface SkillInstallTabsProps {
   installPrompt?: string | null;
   installGuides?: SkillInstallGuide[];
 }
 
-export const SkillInstallTabs = ({
-  installPrompt,
-  installGuides = [],
-}: SkillInstallTabsProps) => {
+export const SkillInstallTabs = ({ installPrompt, installGuides = [] }: SkillInstallTabsProps) => {
   const safeGuides = installGuides ?? [];
-  const defaultEnv = safeGuides[0]?.environment ?? "default";
+  const defaultEnv = safeGuides[0]?.environment ?? 'default';
 
   return (
     <div className="flex flex-col gap-4">
@@ -39,7 +30,11 @@ export const SkillInstallTabs = ({
         <Tabs defaultValue={defaultEnv} className="w-full">
           <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
             {safeGuides.map((g) => (
-              <TabsTrigger className="h-11 shrink-0 sm:h-8" key={g.environment} value={g.environment}>
+              <TabsTrigger
+                className="h-11 shrink-0 sm:h-8"
+                key={g.environment}
+                value={g.environment}
+              >
                 {g.label}
               </TabsTrigger>
             ))}

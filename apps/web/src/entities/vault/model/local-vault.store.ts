@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
-import type { ContentType } from "@alkok/core";
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import type { ContentType } from '@alkok/core';
 
-export const LOCAL_VAULT_STORAGE_KEY = "alkok-local-vault-storage";
+export const LOCAL_VAULT_STORAGE_KEY = 'alkok-local-vault-storage';
 
 export interface LocalVaultItem {
   contentId: string;
@@ -18,10 +18,10 @@ export interface LocalVaultItem {
 
 export interface LocalVaultState {
   items: LocalVaultItem[];
-  saveItem: (item: Omit<LocalVaultItem, "savedAt"> & { savedAt?: string }) => void;
+  saveItem: (item: Omit<LocalVaultItem, 'savedAt'> & { savedAt?: string }) => void;
   removeItem: (contentId: string) => void;
   updateMemo: (contentId: string, memo: string) => void;
-  toggleItem: (item: Omit<LocalVaultItem, "savedAt">) => boolean;
+  toggleItem: (item: Omit<LocalVaultItem, 'savedAt'>) => boolean;
   clearItems: () => void;
 }
 
@@ -35,9 +35,7 @@ export const useLocalVaultStore = create<LocalVaultState>()(
         if (exists) {
           set({
             items: current.map((i) =>
-              i.contentId === item.contentId
-                ? { ...i, ...item, savedAt: i.savedAt }
-                : i,
+              i.contentId === item.contentId ? { ...i, ...item, savedAt: i.savedAt } : i,
             ),
           });
           return;
@@ -55,9 +53,7 @@ export const useLocalVaultStore = create<LocalVaultState>()(
       },
       updateMemo: (contentId, memo) => {
         set((state) => ({
-          items: state.items.map((i) =>
-            i.contentId === contentId ? { ...i, memo } : i,
-          ),
+          items: state.items.map((i) => (i.contentId === contentId ? { ...i, memo } : i)),
         }));
       },
       toggleItem: (item) => {
@@ -84,7 +80,7 @@ export const useLocalVaultStore = create<LocalVaultState>()(
 
 export function resetLocalVaultStore(): void {
   useLocalVaultStore.setState({ items: [] });
-  if (typeof window !== "undefined") {
+  if (typeof window !== 'undefined') {
     useLocalVaultStore.persist.clearStorage();
   }
 }

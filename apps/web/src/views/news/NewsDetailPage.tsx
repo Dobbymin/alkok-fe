@@ -1,20 +1,12 @@
-import { ExternalLink } from "lucide-react";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { ContentCard, VerificationBadge } from "@/entities/content";
-import { HelpfulButton } from "@/features/content-helpful";
-import { ReportModal } from "@/features/content-report";
-import { BookmarkAction } from "@/features/vault-save";
-import type { NewsDetailData } from "@alkok/core";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  ErrorState,
-} from "@alkok/ui";
+import { ExternalLink } from 'lucide-react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { ContentCard, VerificationBadge } from '@/entities/content';
+import { HelpfulButton } from '@/features/content-helpful';
+import { ReportModal } from '@/features/content-report';
+import { BookmarkAction } from '@/features/vault-save';
+import type { NewsDetailData } from '@alkok/core';
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, ErrorState } from '@alkok/ui';
 
 export interface NewsDetailPageProps {
   news: NewsDetailData | null;
@@ -63,9 +55,7 @@ export default function NewsDetailPage({
               />
             )}
           </div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {news.title}
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{news.title}</h1>
           <p className="text-base leading-[1.6] text-muted-foreground">{news.summary}</p>
         </CardHeader>
         {news.tags && news.tags.length > 0 ? (
@@ -101,29 +91,20 @@ export default function NewsDetailPage({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm leading-relaxed text-foreground">
-            {news.workImpact}
-          </p>
+          <p className="text-sm leading-relaxed text-foreground">{news.workImpact}</p>
         </CardContent>
       </Card>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-transparent bg-surface-sunken p-4 dark:border-border">
         <Button asChild>
-          <a
-            href={news.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={news.sourceUrl} target="_blank" rel="noopener noreferrer">
             원문 출처 확인하기
             <ExternalLink className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
           </a>
         </Button>
         {engagementSlot ?? (
           <div className="flex flex-wrap items-center gap-2">
-            <HelpfulButton
-              contentId={news.id}
-              initialCount={news.helpfulCount}
-            />
+            <HelpfulButton contentId={news.id} initialCount={news.helpfulCount} />
             <ReportModal contentId={news.id} contentTitle={news.title} />
           </div>
         )}

@@ -1,1 +1,1 @@
-export * from "./format-compare-summary";
+export * from './format-compare-summary';

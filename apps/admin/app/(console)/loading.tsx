@@ -1,12 +1,8 @@
-import { Skeleton } from "@alkok/ui";
+import { Skeleton } from '@alkok/ui';
 
 export default function AdminLoading() {
   return (
-    <div
-      role="status"
-      aria-label="관리자 화면 불러오는 중"
-      className="flex flex-col gap-6"
-    >
+    <div role="status" aria-label="관리자 화면 불러오는 중" className="flex flex-col gap-6">
       <div className="space-y-2">
         <Skeleton className="h-7 w-44" />
         <Skeleton className="h-4 w-72" />

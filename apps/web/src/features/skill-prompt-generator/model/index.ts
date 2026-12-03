@@ -1,1 +1,1 @@
-export * from "./useSkillPromptGenerator";
+export * from './useSkillPromptGenerator';

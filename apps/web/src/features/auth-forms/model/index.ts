@@ -1,2 +1,2 @@
-export * from "./auth-forms.schema";
-export * from "./useAuthMutations";
+export * from './auth-forms.schema';
+export * from './useAuthMutations';

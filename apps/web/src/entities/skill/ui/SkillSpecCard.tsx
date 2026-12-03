@@ -1,19 +1,19 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import type { DifficultyLevel, SkillDetailData, SkillKind } from "@alkok/core";
-import { Card, CardContent, CardHeader } from "@alkok/ui";
-import { AgentLogoStack } from "./AgentLogoStack";
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import type { DifficultyLevel, SkillDetailData, SkillKind } from '@alkok/core';
+import { Card, CardContent, CardHeader } from '@alkok/ui';
+import { AgentLogoStack } from './AgentLogoStack';
 
 export const SKILL_KIND_LABELS: Record<SkillKind, string> = {
-  SKILL: "에이전트 스킬",
-  PLUGIN: "플러그인",
-  MCP: "MCP 서버",
+  SKILL: '에이전트 스킬',
+  PLUGIN: '플러그인',
+  MCP: 'MCP 서버',
 };
 
 const SKILL_DIFFICULTY_LABELS: Record<DifficultyLevel, string> = {
-  BEGINNER: "입문",
-  PRACTICAL: "실무",
-  ADVANCED: "응용",
+  BEGINNER: '입문',
+  PRACTICAL: '실무',
+  ADVANCED: '응용',
 };
 
 export const formatSkillCardTitle = (title: string): string => {
@@ -46,14 +46,12 @@ export const SkillSpecCard = ({ skill, bookmarkSlot }: SkillSpecCardProps) => {
             <p className="flex min-w-0 whitespace-pre text-[11px] text-muted-foreground">
               <span className="truncate font-mono">{skill.skillSlug}</span>
               <span className="shrink-0">
-                {" · "}
+                {' · '}
                 {SKILL_KIND_LABELS[skill.skillKind]} · {SKILL_DIFFICULTY_LABELS[skill.difficulty]}
               </span>
             </p>
           </div>
-          {bookmarkSlot ? (
-            <div className="flex shrink-0 items-center">{bookmarkSlot}</div>
-          ) : null}
+          {bookmarkSlot ? <div className="flex shrink-0 items-center">{bookmarkSlot}</div> : null}
         </div>
 
         <Link
@@ -64,7 +62,7 @@ export const SkillSpecCard = ({ skill, bookmarkSlot }: SkillSpecCardProps) => {
         </Link>
 
         <p className="break-keep line-clamp-6 text-xs leading-[1.55] text-muted-foreground">
-          {skill.summary.replaceAll("`", "")}
+          {skill.summary.replaceAll('`', '')}
         </p>
       </CardHeader>
 

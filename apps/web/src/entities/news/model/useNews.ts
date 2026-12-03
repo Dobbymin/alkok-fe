@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useQuery } from "@tanstack/react-query";
-import { NEWS_QUERY_KEYS } from "@alkok/core";
-import { newsApi, type NewsListParams } from "../api/news.api";
+import { useQuery } from '@tanstack/react-query';
+import { NEWS_QUERY_KEYS } from '@alkok/core';
+import { newsApi, type NewsListParams } from '../api/news.api';
 
 export function useNewsList(params: NewsListParams) {
   return useQuery({

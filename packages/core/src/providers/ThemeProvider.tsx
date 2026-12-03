@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { ThemeProvider as NextThemesProvider } from "next-themes";
-import type { ReactNode } from "react";
+import { ThemeProvider as NextThemesProvider } from 'next-themes';
+import type { ReactNode } from 'react';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   return (
@@ -9,7 +9,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       attribute="class"
       defaultTheme="light"
       enableSystem={false}
-      themes={["light", "dark"]}
+      themes={['light', 'dark']}
       storageKey="alkok-theme"
       disableTransitionOnChange
     >

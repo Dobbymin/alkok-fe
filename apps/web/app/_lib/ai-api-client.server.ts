@@ -1,4 +1,4 @@
-import { env } from "@alkok/core";
+import { env } from '@alkok/core';
 
 // serverApiGet은 alkok-be 전용이라 alkok-ai 서버 조회 진입점을 분리. 실패는 모두 null
 export async function aiServerApiGet(
@@ -7,7 +7,7 @@ export async function aiServerApiGet(
 ): Promise<unknown> {
   try {
     const response = await fetch(`${env.internalAiApiBaseUrl}${path}`, {
-      headers: { Accept: "application/json" },
+      headers: { Accept: 'application/json' },
       signal: AbortSignal.timeout(timeoutMs),
       next: { revalidate },
     });

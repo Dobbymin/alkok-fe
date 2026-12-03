@@ -1,30 +1,21 @@
-export type UserRole = "USER" | "ADMIN";
-export type UserStatus = "PENDING_VERIFICATION" | "ACTIVE" | "SUSPENDED";
-export type ContentType = "GUIDE" | "TOOL" | "NEWS" | "SKILL";
-export type SkillKind = "SKILL" | "PLUGIN" | "MCP";
-export type SkillExecutionVerification = "VERIFIED" | "SOURCE_CHECKED" | "UNVERIFIED";
-export type PublishStatus = "DRAFT" | "IN_REVIEW" | "PUBLISHED" | "REJECTED" | "ARCHIVED";
-export type VerificationStatus = "VALID" | "NEEDS_REVIEW" | "EXPIRED";
-export type SourceType = "OFFICIAL" | "MEDIA" | "COMMUNITY";
-export type CategoryGroup = "WORK_DOMAIN" | "AI_USE";
-export type DifficultyLevel = "BEGINNER" | "PRACTICAL" | "ADVANCED";
-export type PricingModel = "FREE" | "FREEMIUM" | "PAID";
-export type ToolKind = "TOOL" | "MODEL";
-export type KoreanSupportLevel = "FULL" | "PARTIAL" | "NONE";
-export type ReportReason =
-  | "PRICING_CHANGED"
-  | "BROKEN_LINK"
-  | "CONTENT_ERROR"
-  | "OUTDATED_OTHER";
-export type ReportStatus = "OPEN" | "IN_PROGRESS" | "RESOLVED" | "DISMISSED";
-export type VaultItemType = "INTERNAL_CONTENT" | "EXTERNAL_URL";
-export type JobType =
-  | "RSS_FETCH"
-  | "URL_INGEST"
-  | "AI_DRAFT"
-  | "FRESHNESS_CHECK"
-  | "TOKEN_CLEANUP";
-export type JobStatus = "PENDING" | "RUNNING" | "SUCCEEDED" | "FAILED" | "DEAD_LETTER";
+export type UserRole = 'USER' | 'ADMIN';
+export type UserStatus = 'PENDING_VERIFICATION' | 'ACTIVE' | 'SUSPENDED';
+export type ContentType = 'GUIDE' | 'TOOL' | 'NEWS' | 'SKILL';
+export type SkillKind = 'SKILL' | 'PLUGIN' | 'MCP';
+export type SkillExecutionVerification = 'VERIFIED' | 'SOURCE_CHECKED' | 'UNVERIFIED';
+export type PublishStatus = 'DRAFT' | 'IN_REVIEW' | 'PUBLISHED' | 'REJECTED' | 'ARCHIVED';
+export type VerificationStatus = 'VALID' | 'NEEDS_REVIEW' | 'EXPIRED';
+export type SourceType = 'OFFICIAL' | 'MEDIA' | 'COMMUNITY';
+export type CategoryGroup = 'WORK_DOMAIN' | 'AI_USE';
+export type DifficultyLevel = 'BEGINNER' | 'PRACTICAL' | 'ADVANCED';
+export type PricingModel = 'FREE' | 'FREEMIUM' | 'PAID';
+export type ToolKind = 'TOOL' | 'MODEL';
+export type KoreanSupportLevel = 'FULL' | 'PARTIAL' | 'NONE';
+export type ReportReason = 'PRICING_CHANGED' | 'BROKEN_LINK' | 'CONTENT_ERROR' | 'OUTDATED_OTHER';
+export type ReportStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'DISMISSED';
+export type VaultItemType = 'INTERNAL_CONTENT' | 'EXTERNAL_URL';
+export type JobType = 'RSS_FETCH' | 'URL_INGEST' | 'AI_DRAFT' | 'FRESHNESS_CHECK' | 'TOKEN_CLEANUP';
+export type JobStatus = 'PENDING' | 'RUNNING' | 'SUCCEEDED' | 'FAILED' | 'DEAD_LETTER';
 
 export interface PaginationMeta {
   page: number;
@@ -93,11 +84,7 @@ export interface GuideBeforeAfterExample {
   improvementPoints: string[];
 }
 
-export type GuideMistakeCategory =
-  | "SECURITY"
-  | "HALLUCINATION"
-  | "FREE_LIMIT"
-  | "WORKFLOW";
+export type GuideMistakeCategory = 'SECURITY' | 'HALLUCINATION' | 'FREE_LIMIT' | 'WORKFLOW';
 
 export interface GuideCommonMistake {
   id: string;
@@ -131,7 +118,7 @@ export interface ContentSummary {
 }
 
 export interface GuideDetailData extends ContentSummary {
-  type: "GUIDE";
+  type: 'GUIDE';
   difficulty: DifficultyLevel;
   estimatedMinutes?: number | null;
   pricingModel: PricingModel;
@@ -170,7 +157,7 @@ export interface FaqItem {
 }
 
 export interface ToolDetailData extends ContentSummary {
-  type: "TOOL";
+  type: 'TOOL';
   toolKind: ToolKind;
   providerName: string;
   officialUrl: string;
@@ -193,7 +180,7 @@ export interface ToolDetailData extends ContentSummary {
 }
 
 export interface NewsDetailData extends ContentSummary {
-  type: "NEWS";
+  type: 'NEWS';
   keyPoints: string[];
   workImpact: string;
   originalPublishedAt?: string | null;
@@ -245,7 +232,7 @@ export interface SkillWebAlternative {
 }
 
 export interface SkillDetailData extends ContentSummary {
-  type: "SKILL";
+  type: 'SKILL';
   skillKind: SkillKind;
   skillSlug: string;
   authorName: string;

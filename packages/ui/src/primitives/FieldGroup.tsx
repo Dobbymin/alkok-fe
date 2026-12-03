@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
-import { cn } from "@alkok/core";
-import { Label } from "./Label";
+import type { ReactNode } from 'react';
+import { cn } from '@alkok/core';
+import { Label } from './Label';
 
 export interface FieldGroupProps {
   htmlFor?: string;
@@ -23,8 +23,12 @@ export const FieldGroup = ({
   className,
   children,
 }: FieldGroupProps) => (
-  <div className={cn("flex flex-col gap-2", className)}>
-    <Label htmlFor={htmlFor} id={htmlFor ? `${htmlFor}-label` : undefined} className="flex items-center gap-1">
+  <div className={cn('flex flex-col gap-2', className)}>
+    <Label
+      htmlFor={htmlFor}
+      id={htmlFor ? `${htmlFor}-label` : undefined}
+      className="flex items-center gap-1"
+    >
       <span>{label}</span>
       {required ? (
         <span className="text-destructive" aria-hidden="true">
@@ -33,9 +37,7 @@ export const FieldGroup = ({
       ) : null}
     </Label>
     {children}
-    {hint && !error ? (
-      <p className="text-xs text-muted-foreground">{hint}</p>
-    ) : null}
+    {hint && !error ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
     {error ? (
       <p id={errorId} role="alert" className="text-xs text-destructive">
         {error}

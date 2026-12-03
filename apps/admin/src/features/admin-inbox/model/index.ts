@@ -1,2 +1,2 @@
-export * from "./manual-ingest.schema";
-export * from "./useAdminInbox";
+export * from './manual-ingest.schema';
+export * from './useAdminInbox';

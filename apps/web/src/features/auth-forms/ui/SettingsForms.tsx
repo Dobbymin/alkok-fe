@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useTheme } from "next-themes";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { WORK_DOMAINS } from "@/entities/taxonomy";
-import { useAuthStore } from "@alkok/core";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTheme } from 'next-themes';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { WORK_DOMAINS } from '@/entities/taxonomy';
+import { useAuthStore } from '@alkok/core';
 import {
   Button,
   Card,
@@ -25,15 +25,15 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   toast,
-} from "@alkok/ui";
-import { authApi } from "../api/auth.api";
+} from '@alkok/ui';
+import { authApi } from '../api/auth.api';
 import {
   changePasswordSchema,
   updateProfileSchema,
   type ChangePasswordFormValues,
   type UpdateProfileFormValues,
-} from "../model/auth-forms.schema";
-import { useDeleteAccountMutation } from "../model/useAuthMutations";
+} from '../model/auth-forms.schema';
+import { useDeleteAccountMutation } from '../model/useAuthMutations';
 
 export const SettingsForms = () => {
   const router = useRouter();
@@ -41,43 +41,41 @@ export const SettingsForms = () => {
   const updateUser = useAuthStore((s) => s.updateUser);
   const { theme, setTheme } = useTheme();
 
-  const [interests, setInterests] = useState<string[]>(
-    user?.interestCategorySlugs ?? [],
-  );
+  const [interests, setInterests] = useState<string[]>(user?.interestCategorySlugs ?? []);
   const [deleteOpen, setDeleteOpen] = useState(false);
 
   const deleteMutation = useDeleteAccountMutation();
 
   const profileForm = useForm<UpdateProfileFormValues>({
     resolver: zodResolver(updateProfileSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      nickname: user?.nickname ?? "",
+      nickname: user?.nickname ?? '',
     },
   });
 
   const passwordForm = useForm<ChangePasswordFormValues>({
     resolver: zodResolver(changePasswordSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      currentPassword: "",
-      newPassword: "",
+      currentPassword: '',
+      newPassword: '',
     },
   });
 
   useEffect(() => {
-    profileForm.reset({ nickname: user?.nickname ?? "" });
+    profileForm.reset({ nickname: user?.nickname ?? '' });
   }, [user?.nickname, profileForm]);
 
   const handleSaveProfile = async (values: UpdateProfileFormValues) => {
     try {
       const res = await authApi.updateProfile(values.nickname.trim());
       updateUser(res.data);
-      toast.success("프로필을 저장했어요.");
+      toast.success('프로필을 저장했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "프로필 저장에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '프로필 저장에 실패했어요.');
     }
   };
 
@@ -85,9 +83,9 @@ export const SettingsForms = () => {
     try {
       const res = await authApi.updateInterests(interests);
       updateUser(res.data);
-      toast.success("관심 업무 도메인을 저장했어요.");
+      toast.success('관심 업무 도메인을 저장했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "관심 도메인 저장에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '관심 도메인 저장에 실패했어요.');
     }
   };
 
@@ -98,9 +96,9 @@ export const SettingsForms = () => {
         newPassword: values.newPassword,
       });
       passwordForm.reset();
-      toast.success("비밀번호를 변경했어요.");
+      toast.success('비밀번호를 변경했어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "비밀번호 변경에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '비밀번호 변경에 실패했어요.');
     }
   };
 
@@ -108,7 +106,7 @@ export const SettingsForms = () => {
     try {
       await deleteMutation.mutateAsync();
       setDeleteOpen(false);
-      router.replace("/");
+      router.replace('/');
     } catch {
       // onError in useDeleteAccountMutation handles toast feedback
     }
@@ -121,10 +119,7 @@ export const SettingsForms = () => {
           <CardTitle as="h2">프로필 설정</CardTitle>
         </CardHeader>
         <CardContent>
-          <form
-            noValidate
-            onSubmit={profileForm.handleSubmit(handleSaveProfile)}
-          >
+          <form noValidate onSubmit={profileForm.handleSubmit(handleSaveProfile)}>
             <FieldGroup
               htmlFor="settings-nickname"
               label="닉네임"
@@ -137,11 +132,9 @@ export const SettingsForms = () => {
                   className="min-w-0 flex-1"
                   aria-invalid={Boolean(profileForm.formState.errors.nickname)}
                   aria-describedby={
-                    profileForm.formState.errors.nickname
-                      ? "settings-nickname-error"
-                      : undefined
+                    profileForm.formState.errors.nickname ? 'settings-nickname-error' : undefined
                   }
-                  {...profileForm.register("nickname")}
+                  {...profileForm.register('nickname')}
                 />
                 <Button
                   type="submit"
@@ -159,16 +152,10 @@ export const SettingsForms = () => {
       <Card>
         <CardHeader>
           <CardTitle as="h2">관심 업무 도메인</CardTitle>
-          <CardDescription>
-            선택한 도메인 가이드를 홈 화면 상단에 먼저 보여드려요.
-          </CardDescription>
+          <CardDescription>선택한 도메인 가이드를 홈 화면 상단에 먼저 보여드려요.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <ToggleGroup
-            type="multiple"
-            value={interests}
-            onValueChange={setInterests}
-          >
+          <ToggleGroup type="multiple" value={interests} onValueChange={setInterests}>
             {WORK_DOMAINS.map((d) => (
               <ToggleGroupItem key={d.slug} value={d.slug}>
                 {d.name}
@@ -176,9 +163,7 @@ export const SettingsForms = () => {
             ))}
           </ToggleGroup>
           <div>
-            <Button onClick={handleSaveInterests}>
-              관심 도메인 저장
-            </Button>
+            <Button onClick={handleSaveInterests}>관심 도메인 저장</Button>
           </div>
         </CardContent>
       </Card>
@@ -190,7 +175,7 @@ export const SettingsForms = () => {
         <CardContent>
           <ToggleGroup
             type="single"
-            value={theme === "dark" ? "dark" : "light"}
+            value={theme === 'dark' ? 'dark' : 'light'}
             onValueChange={(v) => v && setTheme(v)}
           >
             <ToggleGroupItem value="light">라이트</ToggleGroupItem>
@@ -220,15 +205,11 @@ export const SettingsForms = () => {
                 id="cur-pw"
                 type="password"
                 autoComplete="current-password"
-                aria-invalid={Boolean(
-                  passwordForm.formState.errors.currentPassword,
-                )}
+                aria-invalid={Boolean(passwordForm.formState.errors.currentPassword)}
                 aria-describedby={
-                  passwordForm.formState.errors.currentPassword
-                    ? "cur-pw-error"
-                    : undefined
+                  passwordForm.formState.errors.currentPassword ? 'cur-pw-error' : undefined
                 }
-                {...passwordForm.register("currentPassword")}
+                {...passwordForm.register('currentPassword')}
               />
             </FieldGroup>
             <FieldGroup
@@ -245,18 +226,13 @@ export const SettingsForms = () => {
                 autoComplete="new-password"
                 aria-invalid={Boolean(passwordForm.formState.errors.newPassword)}
                 aria-describedby={
-                  passwordForm.formState.errors.newPassword
-                    ? "new-pw-error"
-                    : undefined
+                  passwordForm.formState.errors.newPassword ? 'new-pw-error' : undefined
                 }
-                {...passwordForm.register("newPassword")}
+                {...passwordForm.register('newPassword')}
               />
             </FieldGroup>
             <div>
-              <Button
-                type="submit"
-                disabled={passwordForm.formState.isSubmitting}
-              >
+              <Button type="submit" disabled={passwordForm.formState.isSubmitting}>
                 비밀번호 변경
               </Button>
             </div>
@@ -274,10 +250,7 @@ export const SettingsForms = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button
-            variant="destructive"
-            onClick={() => setDeleteOpen(true)}
-          >
+          <Button variant="destructive" onClick={() => setDeleteOpen(true)}>
             회원 탈퇴
           </Button>
         </CardContent>
@@ -292,11 +265,7 @@ export const SettingsForms = () => {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setDeleteOpen(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => setDeleteOpen(false)}>
               취소
             </Button>
             <Button
@@ -305,7 +274,7 @@ export const SettingsForms = () => {
               disabled={deleteMutation.isPending}
               onClick={handleConfirmDelete}
             >
-              {deleteMutation.isPending ? "처리 중..." : "영구 탈퇴 확인"}
+              {deleteMutation.isPending ? '처리 중...' : '영구 탈퇴 확인'}
             </Button>
           </DialogFooter>
         </DialogContent>

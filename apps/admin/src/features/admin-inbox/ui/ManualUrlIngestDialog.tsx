@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
 import {
   Button,
   Dialog,
@@ -13,11 +13,8 @@ import {
   DialogTitle,
   FieldGroup,
   Input,
-} from "@alkok/ui";
-import {
-  manualIngestSchema,
-  type ManualIngestFormValues,
-} from "../model/manual-ingest.schema";
+} from '@alkok/ui';
+import { manualIngestSchema, type ManualIngestFormValues } from '../model/manual-ingest.schema';
 
 interface ManualUrlIngestDialogProps {
   open: boolean;
@@ -39,18 +36,18 @@ export const ManualUrlIngestDialog = ({
     formState: { errors },
   } = useForm<ManualIngestFormValues>({
     resolver: zodResolver(manualIngestSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
-    defaultValues: { url: "" },
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    defaultValues: { url: '' },
   });
 
   useEffect(() => {
-    if (!open) reset({ url: "" });
+    if (!open) reset({ url: '' });
   }, [open, reset]);
 
   const handleValidSubmit = async (values: ManualIngestFormValues) => {
     await onSubmit(values.url.trim());
-    reset({ url: "" });
+    reset({ url: '' });
     onOpenChange(false);
   };
 
@@ -63,11 +60,7 @@ export const ManualUrlIngestDialog = ({
             공식 블로그나 문서 URL을 입력하면 원문을 추출해 AI 한국어 초안을 생성합니다.
           </DialogDescription>
         </DialogHeader>
-        <form
-          noValidate
-          onSubmit={handleSubmit(handleValidSubmit)}
-          className="flex flex-col gap-4"
-        >
+        <form noValidate onSubmit={handleSubmit(handleValidSubmit)} className="flex flex-col gap-4">
           <FieldGroup
             htmlFor="manual-ingest-url"
             label="원문 URL"
@@ -80,23 +73,16 @@ export const ManualUrlIngestDialog = ({
               type="url"
               placeholder="https://openai.com/index/..."
               aria-invalid={Boolean(errors.url)}
-              aria-describedby={
-                errors.url ? "manual-ingest-url-error" : undefined
-              }
-              {...register("url")}
+              aria-describedby={errors.url ? 'manual-ingest-url-error' : undefined}
+              {...register('url')}
             />
           </FieldGroup>
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => onOpenChange(false)}
-            >
+            <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
               취소
             </Button>
             <Button type="submit" size="sm" disabled={isPending}>
-              {isPending ? "수집 요청 중..." : "수집·초안 생성"}
+              {isPending ? '수집 요청 중...' : '수집·초안 생성'}
             </Button>
           </DialogFooter>
         </form>

@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import {
   Button,
   Dialog,
@@ -18,12 +18,9 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@alkok/ui";
-import type { SourceItem, SourcePayload } from "../api/admin-sources.api";
-import {
-  sourceFormSchema,
-  type SourceFormValues,
-} from "../model/source-form.schema";
+} from '@alkok/ui';
+import type { SourceItem, SourcePayload } from '../api/admin-sources.api';
+import { sourceFormSchema, type SourceFormValues } from '../model/source-form.schema';
 
 interface SourceFormDialogProps {
   open: boolean;
@@ -48,12 +45,12 @@ export const SourceFormDialog = ({
     formState: { errors },
   } = useForm<SourceFormValues>({
     resolver: zodResolver(sourceFormSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      name: initialData?.name ?? "",
-      feedUrl: initialData?.feedUrl ?? "",
-      sourceType: initialData?.sourceType ?? "OFFICIAL",
+      name: initialData?.name ?? '',
+      feedUrl: initialData?.feedUrl ?? '',
+      sourceType: initialData?.sourceType ?? 'OFFICIAL',
       fetchIntervalHours: initialData?.fetchIntervalHours ?? 12,
     },
   });
@@ -61,9 +58,9 @@ export const SourceFormDialog = ({
   useEffect(() => {
     if (!open) return;
     reset({
-      name: initialData?.name ?? "",
-      feedUrl: initialData?.feedUrl ?? "",
-      sourceType: initialData?.sourceType ?? "OFFICIAL",
+      name: initialData?.name ?? '',
+      feedUrl: initialData?.feedUrl ?? '',
+      sourceType: initialData?.sourceType ?? 'OFFICIAL',
       fetchIntervalHours: initialData?.fetchIntervalHours ?? 12,
     });
   }, [open, initialData, reset]);
@@ -82,18 +79,12 @@ export const SourceFormDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>
-            {initialData ? "수집 출처 수정" : "새 수집 출처 등록"}
-          </DialogTitle>
+          <DialogTitle>{initialData ? '수집 출처 수정' : '새 수집 출처 등록'}</DialogTitle>
           <DialogDescription>
             화이트리스트 RSS/Atom 또는 공식 API 피드 URL을 등록합니다.
           </DialogDescription>
         </DialogHeader>
-        <form
-          noValidate
-          onSubmit={handleSubmit(handleValidSubmit)}
-          className="flex flex-col gap-4"
-        >
+        <form noValidate onSubmit={handleSubmit(handleValidSubmit)} className="flex flex-col gap-4">
           <FieldGroup
             htmlFor="source-name"
             label="출처명"
@@ -105,8 +96,8 @@ export const SourceFormDialog = ({
               id="source-name"
               placeholder="예: OpenAI News"
               aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "source-name-error" : undefined}
-              {...register("name")}
+              aria-describedby={errors.name ? 'source-name-error' : undefined}
+              {...register('name')}
             />
           </FieldGroup>
 
@@ -122,8 +113,8 @@ export const SourceFormDialog = ({
               type="url"
               placeholder="https://openai.com/news/rss.xml"
               aria-invalid={Boolean(errors.feedUrl)}
-              aria-describedby={errors.feedUrl ? "source-url-error" : undefined}
-              {...register("feedUrl")}
+              aria-describedby={errors.feedUrl ? 'source-url-error' : undefined}
+              {...register('feedUrl')}
             />
           </FieldGroup>
 
@@ -143,9 +134,7 @@ export const SourceFormDialog = ({
                     <SelectTrigger
                       id="source-type"
                       aria-invalid={Boolean(errors.sourceType)}
-                      aria-describedby={
-                        errors.sourceType ? "source-type-error" : undefined
-                      }
+                      aria-describedby={errors.sourceType ? 'source-type-error' : undefined}
                     >
                       <SelectValue />
                     </SelectTrigger>
@@ -172,25 +161,18 @@ export const SourceFormDialog = ({
                 min={1}
                 max={168}
                 aria-invalid={Boolean(errors.fetchIntervalHours)}
-                aria-describedby={
-                  errors.fetchIntervalHours ? "source-interval-error" : undefined
-                }
-                {...register("fetchIntervalHours", { valueAsNumber: true })}
+                aria-describedby={errors.fetchIntervalHours ? 'source-interval-error' : undefined}
+                {...register('fetchIntervalHours', { valueAsNumber: true })}
               />
             </FieldGroup>
           </div>
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => onOpenChange(false)}
-            >
+            <Button type="button" variant="outline" size="sm" onClick={() => onOpenChange(false)}>
               취소
             </Button>
             <Button type="submit" size="sm" disabled={isPending}>
-              {isPending ? "저장 중..." : "저장"}
+              {isPending ? '저장 중...' : '저장'}
             </Button>
           </DialogFooter>
         </form>

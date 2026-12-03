@@ -1,23 +1,23 @@
-import { Badge } from "@alkok/ui";
+import { Badge } from '@alkok/ui';
 
 const MAX_LOGOS = 4;
 
 const LOGO_BY_AGENT: Record<string, string> = {
-  claudecode: "claude",
-  claudeai: "claude",
-  claudedesktop: "claude",
-  codex: "openai",
-  chatgpt: "openai",
-  cursor: "cursor",
-  antigravity: "antigravity",
-  windsurf: "windsurf",
-  githubcopilot: "copilot",
-  geminicli: "gemini",
-  grok: "grok",
+  claudecode: 'claude',
+  claudeai: 'claude',
+  claudedesktop: 'claude',
+  codex: 'openai',
+  chatgpt: 'openai',
+  cursor: 'cursor',
+  antigravity: 'antigravity',
+  windsurf: 'windsurf',
+  githubcopilot: 'copilot',
+  geminicli: 'gemini',
+  grok: 'grok',
 };
 
 const getAgentLogo = (name: string): string | undefined =>
-  LOGO_BY_AGENT[name.toLowerCase().replace(/[\s.]/g, "")];
+  LOGO_BY_AGENT[name.toLowerCase().replace(/[\s.]/g, '')];
 
 // 흰 칩 위에 올려 단색(검정) 로고도 다크 모드에서 보이게 한다.
 const LogoChip = ({ logo, label }: { logo: string; label: string }) => (
@@ -54,7 +54,7 @@ export const AgentLogoStack = ({ agents }: { agents: string[] }) => {
       {entries.length > 0 ? (
         <div className="flex items-center gap-0.5">
           {entries.slice(0, MAX_LOGOS).map(([logo, names]) => (
-            <LogoChip key={logo} logo={logo} label={names.join(", ")} />
+            <LogoChip key={logo} logo={logo} label={names.join(', ')} />
           ))}
           {extra > 0 ? (
             <span className="relative z-10 pl-2.5 text-[11px] text-muted-foreground">+{extra}</span>

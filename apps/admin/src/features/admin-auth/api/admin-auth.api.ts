@@ -1,4 +1,4 @@
-import { apiClient, type ApiEnvelope, type UserProfile } from "@alkok/core";
+import { apiClient, type ApiEnvelope, type UserProfile } from '@alkok/core';
 
 export interface AdminLoginPayload {
   email: string;
@@ -12,10 +12,8 @@ export interface AdminLoginResponse {
 
 export const adminAuthApi = {
   login(payload: AdminLoginPayload) {
-    return apiClient.post<ApiEnvelope<AdminLoginResponse>>(
-      "/api/v1/auth/login",
-      payload,
-      { skipAuthRefresh: true },
-    );
+    return apiClient.post<ApiEnvelope<AdminLoginResponse>>('/api/v1/auth/login', payload, {
+      skipAuthRefresh: true,
+    });
   },
 };

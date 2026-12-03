@@ -1,16 +1,12 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import {
-  SIDEBAR_STORAGE_KEY,
-  resetSidebarStore,
-  useSidebarStore,
-} from "./sidebar.store";
+import { beforeEach, describe, expect, it } from 'vitest';
+import { SIDEBAR_STORAGE_KEY, resetSidebarStore, useSidebarStore } from './sidebar.store';
 
-describe("useSidebarStore", () => {
+describe('useSidebarStore', () => {
   beforeEach(() => {
     resetSidebarStore();
   });
 
-  it("toggles and sets collapsed state", () => {
+  it('toggles and sets collapsed state', () => {
     expect(useSidebarStore.getState().collapsed).toBe(false);
 
     useSidebarStore.getState().toggleCollapsed();
@@ -20,7 +16,7 @@ describe("useSidebarStore", () => {
     expect(useSidebarStore.getState().collapsed).toBe(false);
   });
 
-  it("persists collapsed state to localStorage and rehydrates", async () => {
+  it('persists collapsed state to localStorage and rehydrates', async () => {
     useSidebarStore.getState().setCollapsed(true);
 
     const raw = window.localStorage.getItem(SIDEBAR_STORAGE_KEY);

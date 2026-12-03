@@ -1,38 +1,26 @@
-import type { ComparePresetDefinition } from "@/entities/taxonomy";
-import { Skeleton } from "@alkok/ui";
-import { ToolCompareSummary } from "./ToolCompareSummary";
-import { ToolCompareTable } from "./ToolCompareTable";
+import type { ComparePresetDefinition } from '@/entities/taxonomy';
+import { Skeleton } from '@alkok/ui';
+import { ToolCompareSummary } from './ToolCompareSummary';
+import { ToolCompareTable } from './ToolCompareTable';
 
-const PRESET_CHIP_WIDTHS = [
-  "w-24",
-  "w-24",
-  "w-28",
-  "w-28",
-  "w-24",
-  "w-24",
-  "w-28",
-] as const;
+const PRESET_CHIP_WIDTHS = ['w-24', 'w-24', 'w-28', 'w-28', 'w-24', 'w-24', 'w-28'] as const;
 
 export interface ToolComparePageSkeletonProps {
-  mode?: "hub" | "compare";
+  mode?: 'hub' | 'compare';
   toolCount?: number;
   matchedPreset?: ComparePresetDefinition;
 }
 
 export const ToolComparePageSkeleton = ({
-  mode = "hub",
+  mode = 'hub',
   toolCount = 3,
   matchedPreset,
 }: ToolComparePageSkeletonProps) => {
-  const isCompare = mode === "compare";
+  const isCompare = mode === 'compare';
   const badgeCount = Math.min(Math.max(toolCount, 1), 4);
 
   return (
-    <div
-      role="status"
-      aria-label="도구 비교표 불러오는 중"
-      className="flex flex-col gap-6"
-    >
+    <div role="status" aria-label="도구 비교표 불러오는 중" className="flex flex-col gap-6">
       <div className="space-y-2">
         <Skeleton className="h-8 w-56" />
         <Skeleton className="h-4 w-96 max-w-full" />
@@ -42,10 +30,7 @@ export const ToolComparePageSkeleton = ({
       <div className="flex flex-wrap items-center gap-2">
         <Skeleton className="h-4 w-24" />
         {PRESET_CHIP_WIDTHS.map((widthCls, i) => (
-          <Skeleton
-            key={i}
-            className={`min-h-11 ${widthCls} rounded-md sm:min-h-8`}
-          />
+          <Skeleton key={i} className={`min-h-11 ${widthCls} rounded-md sm:min-h-8`} />
         ))}
       </div>
 

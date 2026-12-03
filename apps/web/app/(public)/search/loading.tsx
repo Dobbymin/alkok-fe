@@ -1,13 +1,9 @@
-import { ContentCardSkeleton } from "@/entities/content";
-import { Skeleton } from "@alkok/ui";
+import { ContentCardSkeleton } from '@/entities/content';
+import { Skeleton } from '@alkok/ui';
 
 export default function SearchLoading() {
   return (
-    <div
-      role="status"
-      aria-label="통합 검색 불러오는 중"
-      className="flex flex-col gap-6"
-    >
+    <div role="status" aria-label="통합 검색 불러오는 중" className="flex flex-col gap-6">
       <div className="space-y-2">
         <Skeleton className="h-8 w-36" />
         <Skeleton className="h-4 w-64" />

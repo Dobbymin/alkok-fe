@@ -1,12 +1,12 @@
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from '@playwright/test';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(__dirname, "..");
-const webPublicDir = resolve(repoRoot, "apps/web/public");
-const symbolSvgPath = resolve(webPublicDir, "brand/alkok-symbol.svg");
+const repoRoot = resolve(__dirname, '..');
+const webPublicDir = resolve(repoRoot, 'apps/web/public');
+const symbolSvgPath = resolve(webPublicDir, 'brand/alkok-symbol.svg');
 
 function encodeIcoFromPng(pngBuf, size) {
   const header = Buffer.alloc(6);
@@ -29,9 +29,9 @@ function encodeIcoFromPng(pngBuf, size) {
 
 function buildMaskableSvg(symbolSvg) {
   const inner = symbolSvg
-    .replace(/^<svg[^>]*>/i, "")
-    .replace(/<\/svg>\s*$/i, "")
-    .replace(/<rect width="64" height="64" rx="16" fill="#2563EB"\s*\/>/, "");
+    .replace(/^<svg[^>]*>/i, '')
+    .replace(/<\/svg>\s*$/i, '')
+    .replace(/<rect width="64" height="64" rx="16" fill="#2563EB"\s*\/>/, '');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <rect width="64" height="64" fill="#2563EB" />
@@ -60,18 +60,18 @@ async function renderSvgToPng(page, svgMarkup, size, { omitBackground = true } =
     ${scaledSvg}
   </body>
 </html>`,
-    { waitUntil: "load" },
+    { waitUntil: 'load' },
   );
 
   return page.screenshot({
-    type: "png",
+    type: 'png',
     omitBackground,
     clip: { x: 0, y: 0, width: size, height: size },
   });
 }
 
 async function main() {
-  const symbolSvg = readFileSync(symbolSvgPath, "utf8");
+  const symbolSvg = readFileSync(symbolSvgPath, 'utf8');
   const maskableSvg = buildMaskableSvg(symbolSvg);
 
   const browser = await chromium.launch();
@@ -84,15 +84,15 @@ async function main() {
     });
     const faviconPng32 = await renderSvgToPng(page, symbolSvg, 32, { omitBackground: true });
 
-    writeOut("icons/icon-192.png", icon192);
-    writeOut("icons/icon-512.png", icon512);
-    writeOut("icons/icon-maskable-512.png", iconMaskable512);
-    writeOut("favicon.ico", encodeIcoFromPng(faviconPng32, 32));
+    writeOut('icons/icon-192.png', icon192);
+    writeOut('icons/icon-512.png', icon512);
+    writeOut('icons/icon-maskable-512.png', iconMaskable512);
+    writeOut('favicon.ico', encodeIcoFromPng(faviconPng32, 32));
   } finally {
     await browser.close();
   }
 
-  console.log("Generated brand PNG/ICO icons successfully.");
+  console.log('Generated brand PNG/ICO icons successfully.');
 }
 
 await main();

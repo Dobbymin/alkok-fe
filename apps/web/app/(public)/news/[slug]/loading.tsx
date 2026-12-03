@@ -1,12 +1,8 @@
-import { Skeleton } from "@alkok/ui";
+import { Skeleton } from '@alkok/ui';
 
 export default function NewsDetailLoading() {
   return (
-    <div
-      role="status"
-      aria-label="AI 소식 상세 불러오는 중"
-      className="flex w-full flex-col gap-6"
-    >
+    <div role="status" aria-label="AI 소식 상세 불러오는 중" className="flex w-full flex-col gap-6">
       <div className="rounded-2xl border border-border bg-surface-sunken/70 p-6">
         <div className="flex items-center justify-between gap-2">
           <Skeleton className="h-5 w-40" />

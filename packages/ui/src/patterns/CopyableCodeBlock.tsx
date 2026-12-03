@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { Check, Copy } from "lucide-react";
-import { useRef, useState, type ReactNode } from "react";
-import { cn } from "@alkok/core";
-import { Button } from "../primitives/Button";
-import { toast } from "../primitives/SonnerToaster";
+import { Check, Copy } from 'lucide-react';
+import { useRef, useState, type ReactNode } from 'react';
+import { cn } from '@alkok/core';
+import { Button } from '../primitives/Button';
+import { toast } from '../primitives/SonnerToaster';
 
 export interface CopyableCodeBlockProps {
   title?: string;
@@ -19,8 +19,8 @@ export const CopyableCodeBlock = ({
   title,
   code,
   renderedCode,
-  copyLabel = "복사",
-  copiedMessage = "프롬프트를 복사했습니다.",
+  copyLabel = '복사',
+  copiedMessage = '프롬프트를 복사했습니다.',
   className,
 }: CopyableCodeBlockProps) => {
   const [copied, setCopied] = useState(false);
@@ -30,7 +30,7 @@ export const CopyableCodeBlock = ({
   const handleCopy = async () => {
     try {
       if (!navigator?.clipboard?.writeText) {
-        throw new Error("Clipboard API unavailable");
+        throw new Error('Clipboard API unavailable');
       }
       await navigator.clipboard.writeText(code);
       setCopied(true);
@@ -41,26 +41,24 @@ export const CopyableCodeBlock = ({
       resetTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopyFailed(true);
-      toast.error("자동 복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.");
+      toast.error('자동 복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
     }
   };
 
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-prompt-border bg-prompt-surface",
+        'overflow-hidden rounded-xl border border-prompt-border bg-prompt-surface',
         className,
       )}
     >
       <div className="flex items-center justify-between border-b border-prompt-border px-4 py-2">
-        <span className="text-xs font-semibold text-foreground">
-          {title ?? "코드 / 프롬프트"}
-        </span>
+        <span className="text-xs font-semibold text-foreground">{title ?? '코드 / 프롬프트'}</span>
         <Button
           variant="outline"
           size="sm"
           onClick={handleCopy}
-          aria-label={copied ? "복사 완료" : `${title ?? "내용"} ${copyLabel}`}
+          aria-label={copied ? '복사 완료' : `${title ?? '내용'} ${copyLabel}`}
           className="h-11 gap-2 px-3 text-xs md:h-8"
         >
           {copied ? (
@@ -87,7 +85,7 @@ export const CopyableCodeBlock = ({
         </Button>
       </div>
       <span className="sr-only" role="status" aria-live="polite">
-        {copied ? "클립보드에 복사되었습니다." : ""}
+        {copied ? '클립보드에 복사되었습니다.' : ''}
       </span>
       <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-foreground select-all whitespace-pre-wrap break-words">
         <code>{renderedCode ?? code}</code>

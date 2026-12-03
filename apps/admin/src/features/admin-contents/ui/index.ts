@@ -1,2 +1,2 @@
-export * from "./AdminContentFormDialog";
-export * from "./AdminContentsManager";
+export * from './AdminContentFormDialog';
+export * from './AdminContentsManager';

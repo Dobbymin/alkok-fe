@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { X } from "lucide-react";
-import Link from "next/link";
-import { useEffect } from "react";
-import { Badge, Button } from "@alkok/ui";
-import { useCompareStore } from "../model/compare.store";
+import { X } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { Badge, Button } from '@alkok/ui';
+import { useCompareStore } from '../model/compare.store';
 
 export const CompareTray = () => {
   const items = useCompareStore((s) => s.selectedItems);
@@ -17,7 +17,7 @@ export const CompareTray = () => {
 
   if (items.length === 0) return null;
 
-  const compareHref = `/tools/compare?slugs=${items.map((i) => i.slug).join(",")}`;
+  const compareHref = `/tools/compare?slugs=${items.map((i) => i.slug).join(',')}`;
 
   return (
     <>

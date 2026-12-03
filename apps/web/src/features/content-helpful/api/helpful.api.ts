@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope } from '@alkok/core';
 
 export interface HelpfulResult {
   helpfulCount: number;
@@ -8,12 +8,8 @@ export interface HelpfulResult {
 
 export const helpfulApi = {
   markHelpful: (contentId: string) =>
-    apiClient.post<ApiEnvelope<HelpfulResult>>(
-      `/api/v1/contents/${contentId}/helpful`,
-    ),
+    apiClient.post<ApiEnvelope<HelpfulResult>>(`/api/v1/contents/${contentId}/helpful`),
 
   unmarkHelpful: (contentId: string) =>
-    apiClient.delete<ApiEnvelope<HelpfulResult>>(
-      `/api/v1/contents/${contentId}/helpful`,
-    ),
+    apiClient.delete<ApiEnvelope<HelpfulResult>>(`/api/v1/contents/${contentId}/helpful`),
 };

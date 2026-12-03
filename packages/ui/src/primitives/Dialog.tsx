@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
-import type { ComponentPropsWithoutRef, HTMLAttributes } from "react";
-import { cn } from "@alkok/core";
+import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { X } from 'lucide-react';
+import type { ComponentPropsWithoutRef, HTMLAttributes } from 'react';
+import { cn } from '@alkok/core';
 
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
@@ -15,10 +15,7 @@ export const DialogOverlay = ({
   ...props
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>) => (
   <DialogPrimitive.Overlay
-    className={cn(
-      "fixed inset-0 z-50 bg-overlay-scrim",
-      className,
-    )}
+    className={cn('fixed inset-0 z-50 bg-overlay-scrim', className)}
     {...props}
   />
 );
@@ -26,7 +23,7 @@ export const DialogOverlay = ({
 export const DialogContent = ({
   className,
   children,
-  closeLabel = "닫기",
+  closeLabel = '닫기',
   ...props
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
   closeLabel?: string;
@@ -36,7 +33,7 @@ export const DialogContent = ({
     <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4">
       <DialogPrimitive.Content
         className={cn(
-          "pointer-events-auto flex max-h-[90dvh] w-full max-w-lg flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl border border-transparent bg-surface-raised p-6 text-popover-foreground shadow-elevated focus-visible:outline-none",
+          'pointer-events-auto flex max-h-[90dvh] w-full max-w-lg flex-col gap-4 overflow-y-auto overscroll-contain rounded-xl border border-transparent bg-surface-raised p-6 text-popover-foreground shadow-elevated focus-visible:outline-none',
           className,
         )}
         {...props}
@@ -55,19 +52,13 @@ export const DialogContent = ({
   </DialogPortal>
 );
 
-export const DialogHeader = ({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex flex-col gap-2 text-start", className)} {...props} />
+export const DialogHeader = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn('flex flex-col gap-2 text-start', className)} {...props} />
 );
 
-export const DialogFooter = ({
-  className,
-  ...props
-}: HTMLAttributes<HTMLDivElement>) => (
+export const DialogFooter = ({ className, ...props }: HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+    className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
     {...props}
   />
 );
@@ -78,7 +69,7 @@ export const DialogTitle = ({
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Title>) => (
   <DialogPrimitive.Title
     className={cn(
-      "text-balance text-lg font-semibold leading-[1.25] tracking-[-0.015em]",
+      'text-balance text-lg font-semibold leading-[1.25] tracking-[-0.015em]',
       className,
     )}
     {...props}
@@ -90,7 +81,7 @@ export const DialogDescription = ({
   ...props
 }: ComponentPropsWithoutRef<typeof DialogPrimitive.Description>) => (
   <DialogPrimitive.Description
-    className={cn("text-pretty text-sm leading-[1.5] text-muted-foreground", className)}
+    className={cn('text-pretty text-sm leading-[1.5] text-muted-foreground', className)}
     {...props}
   />
 );

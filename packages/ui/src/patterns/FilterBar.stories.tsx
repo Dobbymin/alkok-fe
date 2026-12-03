@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Button } from "../primitives/Button";
-import { Input } from "../primitives/Input";
-import { FilterBar } from "./FilterBar";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from '../primitives/Button';
+import { Input } from '../primitives/Input';
+import { FilterBar } from './FilterBar';
 
 const meta: Meta<typeof FilterBar> = {
-  title: "Shared/Patterns/FilterBar",
+  title: 'Shared/Patterns/FilterBar',
   component: FilterBar,
-  tags: ["autodocs"],
+  tags: ['autodocs'],
   args: {
     children: (
       <>
@@ -27,6 +27,6 @@ export const Default: Story = {};
 
 export const Mobile390: Story = {
   globals: {
-    viewport: { value: "mobile390", isRotated: false },
+    viewport: { value: 'mobile390', isRotated: false },
   },
 };

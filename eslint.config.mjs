@@ -1,20 +1,20 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import { defineConfig, globalIgnores } from 'eslint/config';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
-    ".next/**",
-    "out/**",
-    "build/**",
-    "storybook-static/**",
-    "playwright-report/**",
-    "test-results/**",
-    "src/shared/api/generated/**",
-    "public/sw.js",
-    "next-env.d.ts",
+    '.next/**',
+    'out/**',
+    'build/**',
+    'storybook-static/**',
+    'playwright-report/**',
+    'test-results/**',
+    'src/shared/api/generated/**',
+    'public/sw.js',
+    'next-env.d.ts',
   ]),
 ]);
 

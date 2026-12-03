@@ -1,13 +1,8 @@
-"use client";
+'use client';
 
-import { Archive, CheckCircle2, ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
-import type {
-  ContentSummary,
-  ContentType,
-  PublishStatus,
-  VerificationStatus,
-} from "@alkok/core";
+import { Archive, CheckCircle2, ChevronLeft, ChevronRight, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import type { ContentSummary, ContentType, PublishStatus, VerificationStatus } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -22,46 +17,44 @@ import {
   SelectValue,
   Skeleton,
   type DataTableColumn,
-} from "@alkok/ui";
+} from '@alkok/ui';
 import {
   useAdminContentsList,
   useArchiveAdminContent,
   useCreateAdminContent,
   useDeleteAdminContent,
   useVerifyAdminContent,
-} from "../model/useAdminContents";
-import { formatContentTitle } from "../model/format-content-title";
-import { AdminContentFormDialog } from "./AdminContentFormDialog";
+} from '../model/useAdminContents';
+import { formatContentTitle } from '../model/format-content-title';
+import { AdminContentFormDialog } from './AdminContentFormDialog';
 
-const VERIFICATION_FILTER_LABELS: Record<VerificationStatus | "ALL", string> = {
-  ALL: "전체 유효성",
-  VALID: "유효",
-  NEEDS_REVIEW: "확인 필요",
-  EXPIRED: "만료",
+const VERIFICATION_FILTER_LABELS: Record<VerificationStatus | 'ALL', string> = {
+  ALL: '전체 유효성',
+  VALID: '유효',
+  NEEDS_REVIEW: '확인 필요',
+  EXPIRED: '만료',
 };
 
 const VERIFICATION_LABEL: Record<
   VerificationStatus,
-  { label: string; variant: "valid" | "review" | "expired" }
+  { label: string; variant: 'valid' | 'review' | 'expired' }
 > = {
-  VALID: { label: "유효", variant: "valid" },
-  NEEDS_REVIEW: { label: "확인 필요", variant: "review" },
-  EXPIRED: { label: "만료", variant: "expired" },
+  VALID: { label: '유효', variant: 'valid' },
+  NEEDS_REVIEW: { label: '확인 필요', variant: 'review' },
+  EXPIRED: { label: '만료', variant: 'expired' },
 };
 
 export const AdminContentsManager = () => {
-  const [typeFilter, setTypeFilter] = useState<ContentType | "ALL">("ALL");
-  const [publishFilter, setPublishFilter] = useState<PublishStatus | "ALL">("ALL");
-  const [verificationFilter, setVerificationFilter] = useState<
-    VerificationStatus | "ALL"
-  >("ALL");
+  const [typeFilter, setTypeFilter] = useState<ContentType | 'ALL'>('ALL');
+  const [publishFilter, setPublishFilter] = useState<PublishStatus | 'ALL'>('ALL');
+  const [verificationFilter, setVerificationFilter] = useState<VerificationStatus | 'ALL'>('ALL');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [page, setPage] = useState(1);
 
   const { data, isLoading, isError, refetch } = useAdminContentsList({
-    type: typeFilter === "ALL" ? "" : typeFilter,
-    publishStatus: publishFilter === "ALL" ? "" : publishFilter,
-    verificationStatus: verificationFilter === "ALL" ? "" : verificationFilter,
+    type: typeFilter === 'ALL' ? '' : typeFilter,
+    publishStatus: publishFilter === 'ALL' ? '' : publishFilter,
+    verificationStatus: verificationFilter === 'ALL' ? '' : verificationFilter,
     page,
   });
 
@@ -75,13 +68,13 @@ export const AdminContentsManager = () => {
 
   const columns: DataTableColumn<ContentSummary>[] = [
     {
-      key: "type",
-      header: "유형",
+      key: 'type',
+      header: '유형',
       cell: (row) => <Badge variant="secondary">{row.type}</Badge>,
     },
     {
-      key: "title",
-      header: "제목",
+      key: 'title',
+      header: '제목',
       cell: (row) => (
         <div className="max-w-56">
           <p className="truncate font-medium text-foreground">{formatContentTitle(row.title)}</p>
@@ -90,30 +83,30 @@ export const AdminContentsManager = () => {
       ),
     },
     {
-      key: "publishStatus",
-      header: "발행",
+      key: 'publishStatus',
+      header: '발행',
       cell: (row) => <Badge variant="outline">{row.publishStatus}</Badge>,
     },
     {
-      key: "verificationStatus",
-      header: "유효성",
+      key: 'verificationStatus',
+      header: '유효성',
       cell: (row) => {
         const meta = VERIFICATION_LABEL[row.verificationStatus];
         return <Badge variant={meta.variant}>{meta.label}</Badge>;
       },
     },
     {
-      key: "verifiedAt",
-      header: "확인일",
+      key: 'verifiedAt',
+      header: '확인일',
       cell: (row) => (
         <span className="tabular-nums text-xs text-muted-foreground">
-          {row.verifiedAt ? row.verifiedAt.slice(0, 10) : "-"}
+          {row.verifiedAt ? row.verifiedAt.slice(0, 10) : '-'}
         </span>
       ),
     },
     {
-      key: "actions",
-      header: "작업",
+      key: 'actions',
+      header: '작업',
       cell: (row) => (
         <div className="flex items-center gap-2 whitespace-nowrap">
           <Button
@@ -125,7 +118,7 @@ export const AdminContentsManager = () => {
             <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} />
             확인 완료
           </Button>
-          {row.publishStatus !== "ARCHIVED" ? (
+          {row.publishStatus !== 'ARCHIVED' ? (
             <Button
               variant="ghost"
               size="icon-sm"
@@ -160,8 +153,7 @@ export const AdminContentsManager = () => {
           </p>
         </div>
         <Button size="sm" onClick={() => setDialogOpen(true)}>
-          <Plus className="h-4 w-4" strokeWidth={1.75} />
-          새 콘텐츠 작성
+          <Plus className="h-4 w-4" strokeWidth={1.75} />새 콘텐츠 작성
         </Button>
       </div>
 
@@ -169,13 +161,13 @@ export const AdminContentsManager = () => {
         <Select
           value={typeFilter}
           onValueChange={(v) => {
-            setTypeFilter(v as ContentType | "ALL");
+            setTypeFilter(v as ContentType | 'ALL');
             setPage(1);
           }}
         >
           <SelectTrigger aria-label="유형 필터" className="h-9 w-32">
             <SelectValue placeholder="유형">
-              {typeFilter === "ALL" ? "전체 유형" : typeFilter}
+              {typeFilter === 'ALL' ? '전체 유형' : typeFilter}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -190,13 +182,13 @@ export const AdminContentsManager = () => {
         <Select
           value={publishFilter}
           onValueChange={(v) => {
-            setPublishFilter(v as PublishStatus | "ALL");
+            setPublishFilter(v as PublishStatus | 'ALL');
             setPage(1);
           }}
         >
           <SelectTrigger aria-label="발행 상태 필터" className="h-9 w-36">
             <SelectValue placeholder="발행 상태">
-              {publishFilter === "ALL" ? "전체 발행 상태" : publishFilter}
+              {publishFilter === 'ALL' ? '전체 발행 상태' : publishFilter}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -211,7 +203,7 @@ export const AdminContentsManager = () => {
         <Select
           value={verificationFilter}
           onValueChange={(v) => {
-            setVerificationFilter(v as VerificationStatus | "ALL");
+            setVerificationFilter(v as VerificationStatus | 'ALL');
             setPage(1);
           }}
         >
@@ -262,10 +254,7 @@ export const AdminContentsManager = () => {
       </div>
 
       {totalPages > 1 ? (
-        <nav
-          aria-label="콘텐츠 목록 페이지"
-          className="flex items-center justify-end gap-2"
-        >
+        <nav aria-label="콘텐츠 목록 페이지" className="flex items-center justify-end gap-2">
           <Button
             variant="outline"
             size="sm"

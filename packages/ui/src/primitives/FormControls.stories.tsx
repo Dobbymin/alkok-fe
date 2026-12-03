@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Search } from "lucide-react";
-import { Button } from "./Button";
-import { Checkbox } from "./Checkbox";
-import { Input } from "./Input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./Select";
-import { Switch } from "./Switch";
-import { Textarea } from "./Textarea";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Search } from 'lucide-react';
+import { Button } from './Button';
+import { Checkbox } from './Checkbox';
+import { Input } from './Input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './Select';
+import { Switch } from './Switch';
+import { Textarea } from './Textarea';
 
 const meta: Meta = {
-  title: "Shared/Primitives/FormControls",
+  title: 'Shared/Primitives/FormControls',
 };
 
 export default meta;

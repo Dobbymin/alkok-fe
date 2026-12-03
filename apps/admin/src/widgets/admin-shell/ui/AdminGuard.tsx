@@ -1,20 +1,17 @@
-"use client";
+'use client';
 
-import { ShieldAlert } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
-import { getWebUrl, selectIsAuthenticated, useAuthStore } from "@alkok/core";
-import { Button, Card, CardContent, CardHeader, CardTitle, Skeleton } from "@alkok/ui";
+import { ShieldAlert } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, type ReactNode } from 'react';
+import { getWebUrl, selectIsAuthenticated, useAuthStore } from '@alkok/core';
+import { Button, Card, CardContent, CardHeader, CardTitle, Skeleton } from '@alkok/ui';
 
 export interface AdminGuardProps {
   children: ReactNode;
   onRedirectToLogin?: (url: string) => void;
 }
 
-export const AdminGuard = ({
-  children,
-  onRedirectToLogin,
-}: AdminGuardProps) => {
+export const AdminGuard = ({ children, onRedirectToLogin }: AdminGuardProps) => {
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
@@ -24,7 +21,7 @@ export const AdminGuard = ({
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
-      const normalized = !pathname || pathname === "/" ? "/" : pathname;
+      const normalized = !pathname || pathname === '/' ? '/' : pathname;
       const loginUrl = `/login?next=${encodeURIComponent(normalized)}`;
       if (onRedirectToLogin) {
         onRedirectToLogin(loginUrl);
@@ -91,14 +88,12 @@ export const AdminGuard = ({
   if (!isAuthenticated) {
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-6xl items-center justify-center px-6 py-12">
-        <p className="text-sm text-muted-foreground">
-          로그인 페이지로 이동 중입니다...
-        </p>
+        <p className="text-sm text-muted-foreground">로그인 페이지로 이동 중입니다...</p>
       </div>
     );
   }
 
-  if (user?.role !== "ADMIN") {
+  if (user?.role !== 'ADMIN') {
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-6xl items-center justify-center px-6 py-12">
         <Card className="w-full max-w-md border-status-expired-border">
@@ -118,7 +113,7 @@ export const AdminGuard = ({
                 size="sm"
                 onClick={async () => {
                   await logout();
-                  router.replace("/login");
+                  router.replace('/login');
                 }}
               >
                 다른 계정으로 로그인

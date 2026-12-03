@@ -1,1 +1,1 @@
-export * from "./QuickSearchModal";
+export * from './QuickSearchModal';

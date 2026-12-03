@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { CopyableCodeBlock } from "@alkok/ui";
+import type { ReactNode } from 'react';
+import { CopyableCodeBlock } from '@alkok/ui';
 
 export interface PromptCopyBlockProps {
   title?: string;
@@ -12,7 +12,7 @@ export interface PromptCopyBlockProps {
 }
 
 function highlightVariables(text: string): ReactNode[] {
-  const safeText = text ?? "";
+  const safeText = text ?? '';
   const parts = safeText.split(/(\{\{[^}\n]+\}\}|\[[^\]\n]+\])/g);
   return parts.map((part, idx) => {
     if (/^(\{\{[^}\n]+\}\}|\[[^\]\n]+\])$/.test(part)) {
@@ -30,15 +30,15 @@ function highlightVariables(text: string): ReactNode[] {
 }
 
 export const PromptCopyBlock = ({
-  title = "실행 프롬프트",
-  content = "",
+  title = '실행 프롬프트',
+  content = '',
   variables = [],
   variableExamples,
   expectedOutput,
   tips,
   className,
 }: PromptCopyBlockProps) => {
-  const safeContent = content ?? "";
+  const safeContent = content ?? '';
   const exampleEntries = variableExamples
     ? Object.entries(variableExamples).filter(([, v]) => Boolean(v))
     : [];
@@ -53,7 +53,7 @@ export const PromptCopyBlock = ({
       />
       {variables.length > 0 ? (
         <p className="mt-2 text-xs text-muted-foreground">
-          입력 변수: {variables.map((v) => `{{${v}}}`).join(", ")}
+          입력 변수: {variables.map((v) => `{{${v}}}`).join(', ')}
         </p>
       ) : null}
       {exampleEntries.length > 0 ? (
@@ -62,9 +62,7 @@ export const PromptCopyBlock = ({
           <dl className="mt-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {exampleEntries.map(([key, val]) => (
               <div key={key} className="flex flex-wrap gap-1.5">
-                <dt className="font-mono font-semibold text-primary">
-                  {`{{${key}}}`}
-                </dt>
+                <dt className="font-mono font-semibold text-primary">{`{{${key}}}`}</dt>
                 <dd className="text-muted-foreground">{val}</dd>
               </div>
             ))}

@@ -1,15 +1,9 @@
-"use client";
+'use client';
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Flag,
-  Inbox,
-  Rss,
-} from "lucide-react";
-import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle, ErrorState, Skeleton } from "@alkok/ui";
-import { useAdminDashboardQuery } from "../model/useAdminDashboard";
+import { AlertTriangle, CheckCircle2, Flag, Inbox, Rss } from 'lucide-react';
+import Link from 'next/link';
+import { Card, CardContent, CardHeader, CardTitle, ErrorState, Skeleton } from '@alkok/ui';
+import { useAdminDashboardQuery } from '../model/useAdminDashboard';
 
 export const AdminDashboardOverview = () => {
   const query = useAdminDashboardQuery();
@@ -33,32 +27,32 @@ export const AdminDashboardOverview = () => {
 
   const cards = [
     {
-      label: "검수 대기열",
+      label: '검수 대기열',
       value: stats.pendingInboxCount,
-      href: "/inbox",
+      href: '/inbox',
       icon: Inbox,
-      description: "AI 초안 검수 대기 항목",
+      description: 'AI 초안 검수 대기 항목',
     },
     {
-      label: "재확인 필요·만료",
+      label: '재확인 필요·만료',
       value: stats.staleContentCount,
-      href: "/contents",
+      href: '/contents',
       icon: CheckCircle2,
-      description: "유효성 점검 대상 콘텐츠",
+      description: '유효성 점검 대상 콘텐츠',
     },
     {
-      label: "미처리 오류 제보",
+      label: '미처리 오류 제보',
       value: stats.openReportCount,
-      href: "/reports",
+      href: '/reports',
       icon: Flag,
-      description: "사용자 제보 확인 필요",
+      description: '사용자 제보 확인 필요',
     },
     {
-      label: "24시간 수집·작업 실패",
+      label: '24시간 수집·작업 실패',
       value: stats.failedJobs24hCount,
-      href: "/sources",
+      href: '/sources',
       icon: AlertTriangle,
-      description: "소스 수집 및 배치 상태",
+      description: '소스 수집 및 배치 상태',
     },
   ];
 
@@ -78,10 +72,7 @@ export const AdminDashboardOverview = () => {
                   <CardTitle as="h2" className="text-sm font-medium text-muted-foreground">
                     {card.label}
                   </CardTitle>
-                  <Icon
-                    className="h-4 w-4 text-muted-foreground"
-                    aria-hidden="true"
-                  />
+                  <Icon className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 </CardHeader>
                 <CardContent>
                   <div className="text-2xl font-bold tabular-nums">
@@ -91,9 +82,7 @@ export const AdminDashboardOverview = () => {
                       card.value
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {card.description}
-                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">{card.description}</p>
                 </CardContent>
               </Card>
             </Link>

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import type { ReactNode } from "react";
-import { AuthProvider, QueryProvider, ThemeProvider } from "@alkok/core";
-import { SonnerToaster, TooltipProvider } from "@alkok/ui";
-import { GoogleAnalyticsProvider } from "./GoogleAnalyticsProvider";
-import { PwaUpdateProvider } from "./PwaUpdateProvider";
+import type { ReactNode } from 'react';
+import { AuthProvider, QueryProvider, ThemeProvider } from '@alkok/core';
+import { SonnerToaster, TooltipProvider } from '@alkok/ui';
+import { GoogleAnalyticsProvider } from './GoogleAnalyticsProvider';
+import { PwaUpdateProvider } from './PwaUpdateProvider';
 
 export const AppProviders = ({ children }: { children: ReactNode }) => {
   return (

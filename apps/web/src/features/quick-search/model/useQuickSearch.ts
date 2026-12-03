@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import { SEARCH_QUERY_KEYS } from "@alkok/core";
-import { searchApi, type SearchParams } from "../api/search.api";
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { SEARCH_QUERY_KEYS } from '@alkok/core';
+import { searchApi, type SearchParams } from '../api/search.api';
 
 export function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = useState(value);

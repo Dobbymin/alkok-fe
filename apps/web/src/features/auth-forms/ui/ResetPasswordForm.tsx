@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import {
   Button,
   Card,
@@ -14,42 +14,42 @@ import {
   FieldGroup,
   Input,
   toast,
-} from "@alkok/ui";
-import { authApi } from "../api/auth.api";
+} from '@alkok/ui';
+import { authApi } from '../api/auth.api';
 import {
   resetPasswordConfirmSchema,
   resetPasswordRequestSchema,
   type ResetPasswordConfirmFormValues,
   type ResetPasswordRequestFormValues,
-} from "../model/auth-forms.schema";
+} from '../model/auth-forms.schema';
 
 export const ResetPasswordForm = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const token = searchParams.get("token");
+  const token = searchParams.get('token');
   const [isPending, setIsPending] = useState(false);
 
   const requestForm = useForm<ResetPasswordRequestFormValues>({
     resolver: zodResolver(resetPasswordRequestSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
-    defaultValues: { email: "" },
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    defaultValues: { email: '' },
   });
 
   const confirmForm = useForm<ResetPasswordConfirmFormValues>({
     resolver: zodResolver(resetPasswordConfirmSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
-    defaultValues: { newPassword: "" },
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+    defaultValues: { newPassword: '' },
   });
 
   const handleRequest = async (values: ResetPasswordRequestFormValues) => {
     setIsPending(true);
     try {
       await authApi.requestPasswordReset(values.email.trim());
-      toast.success("비밀번호 재설정 링크를 보냈어요.");
+      toast.success('비밀번호 재설정 링크를 보냈어요.');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "요청에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '요청에 실패했어요.');
     } finally {
       setIsPending(false);
     }
@@ -63,10 +63,10 @@ export const ResetPasswordForm = () => {
         token,
         newPassword: values.newPassword,
       });
-      toast.success("비밀번호를 재설정했어요.");
-      router.replace("/login");
+      toast.success('비밀번호를 재설정했어요.');
+      router.replace('/login');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "재설정에 실패했어요.");
+      toast.error(err instanceof Error ? err.message : '재설정에 실패했어요.');
     } finally {
       setIsPending(false);
     }
@@ -79,9 +79,7 @@ export const ResetPasswordForm = () => {
           비밀번호 재설정
         </CardTitle>
         <CardDescription>
-          {token
-            ? "새 비밀번호를 입력해 주세요."
-            : "가입한 이메일로 재설정 링크를 보내드려요."}
+          {token ? '새 비밀번호를 입력해 주세요.' : '가입한 이메일로 재설정 링크를 보내드려요.'}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -105,15 +103,13 @@ export const ResetPasswordForm = () => {
                 autoComplete="new-password"
                 aria-invalid={Boolean(confirmForm.formState.errors.newPassword)}
                 aria-describedby={
-                  confirmForm.formState.errors.newPassword
-                    ? "reset-new-pw-error"
-                    : undefined
+                  confirmForm.formState.errors.newPassword ? 'reset-new-pw-error' : undefined
                 }
-                {...confirmForm.register("newPassword")}
+                {...confirmForm.register('newPassword')}
               />
             </FieldGroup>
             <Button type="submit" disabled={isPending}>
-              {isPending ? "변경 중..." : "새 비밀번호 확정"}
+              {isPending ? '변경 중...' : '새 비밀번호 확정'}
             </Button>
           </form>
         ) : (
@@ -135,15 +131,13 @@ export const ResetPasswordForm = () => {
                 autoComplete="email"
                 aria-invalid={Boolean(requestForm.formState.errors.email)}
                 aria-describedby={
-                  requestForm.formState.errors.email
-                    ? "reset-email-error"
-                    : undefined
+                  requestForm.formState.errors.email ? 'reset-email-error' : undefined
                 }
-                {...requestForm.register("email")}
+                {...requestForm.register('email')}
               />
             </FieldGroup>
             <Button type="submit" disabled={isPending}>
-              {isPending ? "발송 중..." : "재설정 메일 발송"}
+              {isPending ? '발송 중...' : '재설정 메일 발송'}
             </Button>
           </form>
         )}

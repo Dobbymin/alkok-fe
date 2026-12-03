@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { Pencil, Play, Plus, Trash2 } from "lucide-react";
-import { useState } from "react";
-import type { JobStatus } from "@alkok/core";
+import { Pencil, Play, Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import type { JobStatus } from '@alkok/core';
 import {
   Badge,
   Button,
@@ -18,8 +18,8 @@ import {
   Skeleton,
   Switch,
   type DataTableColumn,
-} from "@alkok/ui";
-import type { JobRunItem, SourceItem } from "../api/admin-sources.api";
+} from '@alkok/ui';
+import type { JobRunItem, SourceItem } from '../api/admin-sources.api';
 import {
   useAdminJobsList,
   useAdminSourcesList,
@@ -27,18 +27,18 @@ import {
   useDeleteAdminSource,
   useTriggerSourceFetch,
   useUpdateAdminSource,
-} from "../model/useAdminSources";
-import { SourceFormDialog } from "./SourceFormDialog";
+} from '../model/useAdminSources';
+import { SourceFormDialog } from './SourceFormDialog';
 
 const JOB_STATUS_BADGE: Record<
   JobStatus,
-  { label: string; variant: "valid" | "review" | "expired" | "secondary" }
+  { label: string; variant: 'valid' | 'review' | 'expired' | 'secondary' }
 > = {
-  PENDING: { label: "대기", variant: "secondary" },
-  RUNNING: { label: "실행 중", variant: "review" },
-  SUCCEEDED: { label: "성공", variant: "valid" },
-  FAILED: { label: "실패", variant: "expired" },
-  DEAD_LETTER: { label: "영구 실패", variant: "expired" },
+  PENDING: { label: '대기', variant: 'secondary' },
+  RUNNING: { label: '실행 중', variant: 'review' },
+  SUCCEEDED: { label: '성공', variant: 'valid' },
+  FAILED: { label: '실패', variant: 'expired' },
+  DEAD_LETTER: { label: '영구 실패', variant: 'expired' },
 };
 
 export const AdminSourcesManager = () => {
@@ -59,8 +59,8 @@ export const AdminSourcesManager = () => {
 
   const sourceColumns: DataTableColumn<SourceItem>[] = [
     {
-      key: "name",
-      header: "출처명",
+      key: 'name',
+      header: '출처명',
       cell: (row) => (
         <div className="max-w-xs">
           <p className="font-medium text-foreground">{row.name}</p>
@@ -69,20 +69,18 @@ export const AdminSourcesManager = () => {
       ),
     },
     {
-      key: "sourceType",
-      header: "유형",
+      key: 'sourceType',
+      header: '유형',
       cell: (row) => <Badge variant="official">{row.sourceType}</Badge>,
     },
     {
-      key: "interval",
-      header: "주기",
-      cell: (row) => (
-        <span className="tabular-nums text-xs">{row.fetchIntervalHours}시간</span>
-      ),
+      key: 'interval',
+      header: '주기',
+      cell: (row) => <span className="tabular-nums text-xs">{row.fetchIntervalHours}시간</span>,
     },
     {
-      key: "active",
-      header: "활성",
+      key: 'active',
+      header: '활성',
       cell: (row) => (
         <Switch
           checked={row.isActive}
@@ -94,12 +92,12 @@ export const AdminSourcesManager = () => {
       ),
     },
     {
-      key: "status",
-      header: "최근 수집 / 오류",
+      key: 'status',
+      header: '최근 수집 / 오류',
       cell: (row) => (
         <div className="max-w-xs text-xs">
           <p className="tabular-nums text-muted-foreground">
-            {row.lastFetchedAt ? row.lastFetchedAt.slice(0, 16).replace("T", " ") : "미수집"}
+            {row.lastFetchedAt ? row.lastFetchedAt.slice(0, 16).replace('T', ' ') : '미수집'}
           </p>
           {row.lastError ? (
             <p className="truncate text-status-expired-fg">{row.lastError}</p>
@@ -108,8 +106,8 @@ export const AdminSourcesManager = () => {
       ),
     },
     {
-      key: "actions",
-      header: "작업",
+      key: 'actions',
+      header: '작업',
       cell: (row) => (
         <div className="flex items-center gap-2">
           <Button
@@ -146,18 +144,18 @@ export const AdminSourcesManager = () => {
   ];
 
   const jobColumns: DataTableColumn<JobRunItem>[] = [
-    { key: "type", header: "Job 유형", cell: (j) => <Badge variant="secondary">{j.type}</Badge> },
+    { key: 'type', header: 'Job 유형', cell: (j) => <Badge variant="secondary">{j.type}</Badge> },
     {
-      key: "status",
-      header: "상태",
+      key: 'status',
+      header: '상태',
       cell: (j) => {
         const meta = JOB_STATUS_BADGE[j.status];
         return <Badge variant={meta.variant}>{meta.label}</Badge>;
       },
     },
     {
-      key: "attempts",
-      header: "시도",
+      key: 'attempts',
+      header: '시도',
       cell: (j) => (
         <span className="tabular-nums text-xs">
           {j.attempts}/{j.maxAttempts}
@@ -165,22 +163,18 @@ export const AdminSourcesManager = () => {
       ),
     },
     {
-      key: "createdAt",
-      header: "생성 시각",
+      key: 'createdAt',
+      header: '생성 시각',
       cell: (j) => (
         <span className="tabular-nums text-xs text-muted-foreground">
-          {j.createdAt.slice(0, 16).replace("T", " ")}
+          {j.createdAt.slice(0, 16).replace('T', ' ')}
         </span>
       ),
     },
     {
-      key: "error",
-      header: "메시지",
-      cell: (j) => (
-        <span className="text-xs text-muted-foreground">
-          {j.errorMessage ?? "-"}
-        </span>
-      ),
+      key: 'error',
+      header: '메시지',
+      cell: (j) => <span className="text-xs text-muted-foreground">{j.errorMessage ?? '-'}</span>,
     },
   ];
 
@@ -200,8 +194,7 @@ export const AdminSourcesManager = () => {
             setFormOpen(true);
           }}
         >
-          <Plus className="h-4 w-4" strokeWidth={1.75} />
-          새 출처 등록
+          <Plus className="h-4 w-4" strokeWidth={1.75} />새 출처 등록
         </Button>
       </div>
 
@@ -258,7 +251,7 @@ export const AdminSourcesManager = () => {
       </section>
 
       <SourceFormDialog
-        key={editing?.id ?? "new"}
+        key={editing?.id ?? 'new'}
         open={formOpen}
         onOpenChange={setFormOpen}
         initialData={editing}

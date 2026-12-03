@@ -12,30 +12,28 @@ import {
   Table2,
   ThumbsUp,
   Wrench,
-} from "lucide-react";
-import Link from "next/link";
-import type { ReactNode } from "react";
-import type { ContentSummary, ContentType } from "@alkok/core";
-import { Card, CardContent, CardHeader, Skeleton } from "@alkok/ui";
-import { VerificationBadge } from "./VerificationBadge";
+} from 'lucide-react';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import type { ContentSummary, ContentType } from '@alkok/core';
+import { Card, CardContent, CardHeader, Skeleton } from '@alkok/ui';
+import { VerificationBadge } from './VerificationBadge';
 
-const TYPE_META: Record<
-  ContentType,
-  { label: string; hrefPrefix: string; Icon: typeof BookOpen }
-> = {
-  GUIDE: { label: "업무 가이드", hrefPrefix: "/guides", Icon: BookOpen },
-  TOOL: { label: "도구·모델", hrefPrefix: "/tools", Icon: Wrench },
-  SKILL: { label: "스킬·플러그인", hrefPrefix: "/skills", Icon: Puzzle },
-  NEWS: { label: "AI 소식", hrefPrefix: "/news", Icon: Newspaper },
-};
+const TYPE_META: Record<ContentType, { label: string; hrefPrefix: string; Icon: typeof BookOpen }> =
+  {
+    GUIDE: { label: '업무 가이드', hrefPrefix: '/guides', Icon: BookOpen },
+    TOOL: { label: '도구·모델', hrefPrefix: '/tools', Icon: Wrench },
+    SKILL: { label: '스킬·플러그인', hrefPrefix: '/skills', Icon: Puzzle },
+    NEWS: { label: 'AI 소식', hrefPrefix: '/news', Icon: Newspaper },
+  };
 
 const DOMAIN_ICON_MAP: Record<string, typeof FileText> = {
-  "docs-reports": FileText,
-  "meetings-comms": MessageSquare,
+  'docs-reports': FileText,
+  'meetings-comms': MessageSquare,
   research: Search,
-  "data-sheets": Table2,
-  "planning-slides": Presentation,
-  "content-design": Palette,
+  'data-sheets': Table2,
+  'planning-slides': Presentation,
+  'content-design': Palette,
   career: Briefcase,
 };
 
@@ -63,7 +61,7 @@ export const ContentCard = ({
 }: ContentCardProps) => {
   const typeMeta = TYPE_META[item.type];
   const href = `${typeMeta.hrefPrefix}/${item.slug}`;
-  const primaryDomain = item.categories?.find((c) => c.group === "WORK_DOMAIN");
+  const primaryDomain = item.categories?.find((c) => c.group === 'WORK_DOMAIN');
   const secondaryCategories = (item.categories ?? [])
     .filter((c) => c.id !== primaryDomain?.id)
     .slice(0, 2);
@@ -96,7 +94,7 @@ export const ContentCard = ({
             </span>
             <span className="truncate text-xs font-medium text-muted-foreground">
               {headerLabel}
-              {showTypeSuffix ? ` · ${typeMeta.label}` : ""}
+              {showTypeSuffix ? ` · ${typeMeta.label}` : ''}
             </span>
           </div>
           {bookmarkSlot}
@@ -117,9 +115,7 @@ export const ContentCard = ({
       <CardContent className="flex flex-col gap-3 pt-0">
         {highlightLine ? (
           <p className="break-keep line-clamp-2 rounded-md bg-surface-sunken px-3 py-2 text-xs leading-[1.5] text-foreground">
-            <span className="font-semibold text-primary">
-              {highlightLine.label}:{" "}
-            </span>
+            <span className="font-semibold text-primary">{highlightLine.label}: </span>
             {highlightLine.text}
           </p>
         ) : null}

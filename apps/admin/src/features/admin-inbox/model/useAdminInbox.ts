@@ -1,25 +1,20 @@
-"use client";
+'use client';
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ADMIN_QUERY_KEYS,
-  GUIDE_QUERY_KEYS,
-  NEWS_QUERY_KEYS,
-  TOOL_QUERY_KEYS,
-} from "@alkok/core";
-import { toast } from "@alkok/ui";
-import { adminInboxApi, type InboxDraftPatch } from "../api/admin-inbox.api";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ADMIN_QUERY_KEYS, GUIDE_QUERY_KEYS, NEWS_QUERY_KEYS, TOOL_QUERY_KEYS } from '@alkok/core';
+import { toast } from '@alkok/ui';
+import { adminInboxApi, type InboxDraftPatch } from '../api/admin-inbox.api';
 
 export function useAdminInboxList() {
   return useQuery({
-    queryKey: ADMIN_QUERY_KEYS.list("inbox"),
+    queryKey: ADMIN_QUERY_KEYS.list('inbox'),
     queryFn: () => adminInboxApi.list(),
   });
 }
 
 export function useAdminInboxDetail(id: string | null) {
   return useQuery({
-    queryKey: ADMIN_QUERY_KEYS.detail("inbox", id ?? "none"),
+    queryKey: ADMIN_QUERY_KEYS.detail('inbox', id ?? 'none'),
     queryFn: () => adminInboxApi.getDetail(id as string),
     enabled: Boolean(id),
   });
@@ -31,10 +26,10 @@ export function useManualUrlIngest() {
     mutationFn: (url: string) => adminInboxApi.manualUrl(url),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
-      toast.success("URL 수집 및 AI 초안 생성이 요청되었습니다.");
+      toast.success('URL 수집 및 AI 초안 생성이 요청되었습니다.');
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "URL 수동 투입에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : 'URL 수동 투입에 실패했습니다.');
     },
   });
 }
@@ -49,10 +44,10 @@ export function useApproveInboxItem() {
       queryClient.invalidateQueries({ queryKey: GUIDE_QUERY_KEYS.all() });
       queryClient.invalidateQueries({ queryKey: TOOL_QUERY_KEYS.all() });
       queryClient.invalidateQueries({ queryKey: NEWS_QUERY_KEYS.all() });
-      toast.success("승인 및 즉시 공개 처리되었습니다.");
+      toast.success('승인 및 즉시 공개 처리되었습니다.');
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "승인 처리에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : '승인 처리에 실패했습니다.');
     },
   });
 }
@@ -64,10 +59,10 @@ export function useSaveInboxDraft() {
       adminInboxApi.saveDraft(id, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
-      toast.success("초안이 임시 저장되었습니다.");
+      toast.success('초안이 임시 저장되었습니다.');
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "임시 저장에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : '임시 저장에 실패했습니다.');
     },
   });
 }
@@ -79,10 +74,10 @@ export function useRejectInboxItem() {
       adminInboxApi.reject(id, reason),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ADMIN_QUERY_KEYS.all() });
-      toast.success("반려 처리되었습니다.");
+      toast.success('반려 처리되었습니다.');
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "반려 처리에 실패했습니다.");
+      toast.error(err instanceof Error ? err.message : '반려 처리에 실패했습니다.');
     },
   });
 }

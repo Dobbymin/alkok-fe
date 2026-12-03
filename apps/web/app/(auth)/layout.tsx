@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import type { ReactNode } from "react";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 export const metadata: Metadata = {
-  title: "계정",
+  title: '계정',
   robots: {
     index: false,
     follow: false,

@@ -1,1 +1,1 @@
-export * from "./server-api-client.server";
+export * from './server-api-client.server';

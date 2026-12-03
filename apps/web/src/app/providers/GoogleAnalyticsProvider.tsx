@@ -1,26 +1,26 @@
-"use client";
+'use client';
 
-import { Suspense, useEffect, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
-import Script from "next/script";
+import { Suspense, useEffect, useState } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import Script from 'next/script';
 import {
   getGaMeasurementId,
   isGaDebugMode,
   isGaEnabled,
   sanitizePagePath,
   trackPageView,
-} from "@/shared/lib/analytics";
+} from '@/shared/lib/analytics';
 
 const GaPageViewTracker = ({ ready }: { ready: boolean }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const search = searchParams?.toString() ?? "";
+  const search = searchParams?.toString() ?? '';
 
   useEffect(() => {
     if (!ready) {
       return;
     }
-    const pagePath = sanitizePagePath(pathname ?? "/", search);
+    const pagePath = sanitizePagePath(pathname ?? '/', search);
     trackPageView(pagePath);
   }, [ready, pathname, search]);
 
@@ -41,8 +41,8 @@ export const GoogleAnalyticsProvider = () => {
 
   const debugMode = isGaDebugMode();
   const configOptions = debugMode
-    ? "{ send_page_view: false, debug_mode: true }"
-    : "{ send_page_view: false }";
+    ? '{ send_page_view: false, debug_mode: true }'
+    : '{ send_page_view: false }';
 
   return (
     <>
@@ -51,11 +51,7 @@ export const GoogleAnalyticsProvider = () => {
         strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`}
       />
-      <Script
-        id="ga4-gtag-init"
-        strategy="afterInteractive"
-        onReady={() => setScriptReady(true)}
-      >
+      <Script id="ga4-gtag-init" strategy="afterInteractive" onReady={() => setScriptReady(true)}>
         {`
           window.dataLayer = window.dataLayer || [];
           function gtag(){window.dataLayer.push(arguments);}

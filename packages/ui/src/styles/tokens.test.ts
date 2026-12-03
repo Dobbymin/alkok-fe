@@ -1,6 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
-import { describe, expect, it } from "vitest";
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
 
 type Oklch = [number, number, number];
 
@@ -42,7 +42,7 @@ function parseBlockTokens(blockBody: string): Record<string, string> {
     const key = match[1];
     const value = match[2];
     if (key && value) {
-      map[`--${key}`] = value.replace(/\s+/g, " ").trim();
+      map[`--${key}`] = value.replace(/\s+/g, ' ').trim();
     }
   }
   return map;
@@ -50,7 +50,7 @@ function parseBlockTokens(blockBody: string): Record<string, string> {
 
 function resolveOklch(nameOrValue: string | undefined, vars: Record<string, string>): Oklch {
   if (!nameOrValue) {
-    throw new Error("Missing CSS token value");
+    throw new Error('Missing CSS token value');
   }
   let current = nameOrValue.trim();
   for (let i = 0; i < 6; i++) {
@@ -68,22 +68,22 @@ function resolveOklch(nameOrValue: string | undefined, vars: Record<string, stri
   return [Number(oklchMatch[1]), Number(oklchMatch[2]), Number(oklchMatch[3])];
 }
 
-describe("Design System OKLCH tokens", () => {
-  const css = fs.readFileSync(path.resolve(__dirname, "tokens.css"), "utf8");
+describe('Design System OKLCH tokens', () => {
+  const css = fs.readFileSync(path.resolve(__dirname, 'tokens.css'), 'utf8');
   const rootMatch = /:root\s*\{([\s\S]*?)\n\}/.exec(css);
   const darkMatch = /\.dark\s*\{([\s\S]*?)\n\}/.exec(css);
 
-  it("defines both :root and .dark theme blocks", () => {
+  it('defines both :root and .dark theme blocks', () => {
     expect(rootMatch).not.toBeNull();
     expect(darkMatch).not.toBeNull();
   });
 
-  const lightVars = parseBlockTokens(rootMatch?.[1] ?? "");
-  const darkVars = { ...lightVars, ...parseBlockTokens(darkMatch?.[1] ?? "") };
+  const lightVars = parseBlockTokens(rootMatch?.[1] ?? '');
+  const darkVars = { ...lightVars, ...parseBlockTokens(darkMatch?.[1] ?? '') };
 
-  it("keeps all Layer 1 primitives inside the sRGB gamut", () => {
+  it('keeps all Layer 1 primitives inside the sRGB gamut', () => {
     for (const [key, val] of Object.entries(lightVars)) {
-      if (!key.startsWith("--alkok-")) continue;
+      if (!key.startsWith('--alkok-')) continue;
       const rgb = oklchToLinearRgb(resolveOklch(val, lightVars));
       for (const ch of rgb) {
         expect(ch, `${key} out of sRGB gamut`).toBeGreaterThanOrEqual(-0.002);
@@ -92,42 +92,42 @@ describe("Design System OKLCH tokens", () => {
     }
   });
 
-  it("keeps form control borders at 3:1 under prefers-contrast: more", () => {
-    const more = css.slice(css.indexOf("@media (prefers-contrast: more)"));
-    const moreRoot = parseBlockTokens(/:root\s*\{([^}]*)\}/.exec(more)?.[1] ?? "");
-    const moreDark = parseBlockTokens(/\.dark\s*\{([^}]*)\}/.exec(more)?.[1] ?? "");
+  it('keeps form control borders at 3:1 under prefers-contrast: more', () => {
+    const more = css.slice(css.indexOf('@media (prefers-contrast: more)'));
+    const moreRoot = parseBlockTokens(/:root\s*\{([^}]*)\}/.exec(more)?.[1] ?? '');
+    const moreDark = parseBlockTokens(/\.dark\s*\{([^}]*)\}/.exec(more)?.[1] ?? '');
     const themes = {
       light: { ...lightVars, ...moreRoot },
       dark: { ...darkVars, ...moreDark },
     };
 
     for (const [theme, vars] of Object.entries(themes)) {
-      for (const key of ["--input", "--input-hover"]) {
+      for (const key of ['--input', '--input-hover']) {
         const ratio = contrastRatio(
           resolveOklch(vars[key], vars),
-          resolveOklch(vars["--card"], vars),
+          resolveOklch(vars['--card'], vars),
         );
         expect(ratio, `${theme} more ${key}`).toBeGreaterThanOrEqual(3);
       }
     }
   });
 
-  it("passes WCAG 2.2 AA contrast for light and dark semantic pairs", () => {
+  it('passes WCAG 2.2 AA contrast for light and dark semantic pairs', () => {
     const textPairs: Array<[string, string, number]> = [
-      ["--foreground", "--background", 4.5],
-      ["--foreground", "--surface-sunken", 4.5],
-      ["--muted-foreground", "--background", 4.5],
-      ["--muted-foreground", "--card", 4.5],
-      ["--muted-foreground", "--surface-sunken", 4.5],
-      ["--muted-foreground", "--sidebar", 4.5],
-      ["--primary-foreground", "--primary", 4.5],
-      ["--destructive-foreground", "--destructive", 4.5],
-      ["--accent-foreground", "--accent", 4.5],
-      ["--sidebar-accent-foreground", "--sidebar-accent", 4.5],
-      ["--status-valid-fg", "--status-valid-bg", 4.5],
-      ["--status-review-fg", "--status-review-bg", 4.5],
-      ["--status-expired-fg", "--status-expired-bg", 4.5],
-      ["--ring", "--card", 3.0],
+      ['--foreground', '--background', 4.5],
+      ['--foreground', '--surface-sunken', 4.5],
+      ['--muted-foreground', '--background', 4.5],
+      ['--muted-foreground', '--card', 4.5],
+      ['--muted-foreground', '--surface-sunken', 4.5],
+      ['--muted-foreground', '--sidebar', 4.5],
+      ['--primary-foreground', '--primary', 4.5],
+      ['--destructive-foreground', '--destructive', 4.5],
+      ['--accent-foreground', '--accent', 4.5],
+      ['--sidebar-accent-foreground', '--sidebar-accent', 4.5],
+      ['--status-valid-fg', '--status-valid-bg', 4.5],
+      ['--status-review-fg', '--status-review-bg', 4.5],
+      ['--status-expired-fg', '--status-expired-bg', 4.5],
+      ['--ring', '--card', 3.0],
     ];
 
     for (const [fgKey, bgKey, min] of textPairs) {

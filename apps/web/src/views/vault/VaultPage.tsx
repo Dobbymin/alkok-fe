@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useQueryClient } from "@tanstack/react-query";
-import { BookmarkCheck, Search, Trash2 } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useQueryClient } from '@tanstack/react-query';
+import { BookmarkCheck, Search, Trash2 } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   syncLocalVaultToServer,
   useDeleteVaultTagMutation,
@@ -12,15 +12,15 @@ import {
   useVaultItemsQuery,
   useVaultTagsQuery,
   type LocalVaultItem,
-} from "@/entities/vault";
-import { VaultFolderSidebar, VaultItemCard } from "@/features/vault-manage";
-import { ExternalUrlModal } from "@/features/vault-save";
+} from '@/entities/vault';
+import { VaultFolderSidebar, VaultItemCard } from '@/features/vault-manage';
+import { ExternalUrlModal } from '@/features/vault-save';
 import {
   selectIsAuthenticated,
   useAuthStore,
   type ContentType,
   type VaultItemType,
-} from "@alkok/core";
+} from '@alkok/core';
 import {
   Badge,
   Button,
@@ -34,20 +34,20 @@ import {
   Input,
   Skeleton,
   toast,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
 const TYPE_LABELS: Record<ContentType, string> = {
-  GUIDE: "업무 가이드",
-  TOOL: "도구·모델",
-  SKILL: "스킬·플러그인",
-  NEWS: "AI 소식",
+  GUIDE: '업무 가이드',
+  TOOL: '도구·모델',
+  SKILL: '스킬·플러그인',
+  NEWS: 'AI 소식',
 };
 
 function getLocalItemHref(item: LocalVaultItem): string {
-  if (!item.slug) return "/guides";
-  if (item.contentType === "TOOL") return `/tools/${item.slug}`;
-  if (item.contentType === "SKILL") return `/skills/${item.slug}`;
-  if (item.contentType === "NEWS") return `/news/${item.slug}`;
+  if (!item.slug) return '/guides';
+  if (item.contentType === 'TOOL') return `/tools/${item.slug}`;
+  if (item.contentType === 'SKILL') return `/skills/${item.slug}`;
+  if (item.contentType === 'NEWS') return `/news/${item.slug}`;
   return `/guides/${item.slug}`;
 }
 
@@ -55,9 +55,7 @@ export interface VaultPageProps {
   initialHasSessionHint?: boolean;
 }
 
-export default function VaultPage({
-  initialHasSessionHint,
-}: VaultPageProps = {}) {
+export default function VaultPage({ initialHasSessionHint }: VaultPageProps = {}) {
   const queryClient = useQueryClient();
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const isLoading = useAuthStore((s) => s.isLoading);
@@ -65,11 +63,11 @@ export default function VaultPage({
   const localItems = useLocalVaultStore((s) => s.items);
   const removeLocalItem = useLocalVaultStore((s) => s.removeItem);
 
-  const [selectedFolderId, setSelectedFolderId] = useState("");
-  const [selectedTag, setSelectedTag] = useState("");
-  const [itemType, setItemType] = useState<VaultItemType | "">("");
-  const [guestContentType, setGuestContentType] = useState<ContentType | "">("");
-  const [searchText, setSearchText] = useState("");
+  const [selectedFolderId, setSelectedFolderId] = useState('');
+  const [selectedTag, setSelectedTag] = useState('');
+  const [itemType, setItemType] = useState<VaultItemType | ''>('');
+  const [guestContentType, setGuestContentType] = useState<ContentType | ''>('');
+  const [searchText, setSearchText] = useState('');
   const syncedOnAuthRef = useRef(false);
 
   useEffect(() => {
@@ -85,9 +83,7 @@ export default function VaultPage({
     syncedOnAuthRef.current = true;
     void syncLocalVaultToServer(queryClient).then((result) => {
       if (result.syncedCount > 0) {
-        toast.success(
-          `로컬 보관함 ${result.syncedCount}건을 서버 보관함에 동기화했습니다.`,
-        );
+        toast.success(`로컬 보관함 ${result.syncedCount}건을 서버 보관함에 동기화했습니다.`);
       }
     });
   }, [isAuthenticated, localItems.length, queryClient]);
@@ -122,11 +118,7 @@ export default function VaultPage({
 
   if (showAuthLoading) {
     return (
-      <div
-        role="status"
-        aria-label="보관함 불러오는 중"
-        className="flex w-full flex-col gap-6"
-      >
+      <div role="status" aria-label="보관함 불러오는 중" className="flex w-full flex-col gap-6">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h1 className="text-2xl font-bold tracking-tight">내 보관함</h1>
@@ -203,18 +195,18 @@ export default function VaultPage({
           <div className="scrollbar-hidden flex max-w-full items-center gap-2 overflow-x-auto p-1">
             {(
               [
-                { value: "", label: "전체" },
-                { value: "GUIDE", label: "업무 가이드" },
-                { value: "TOOL", label: "도구·모델" },
-                { value: "SKILL", label: "스킬·플러그인" },
-                { value: "NEWS", label: "AI 소식" },
+                { value: '', label: '전체' },
+                { value: 'GUIDE', label: '업무 가이드' },
+                { value: 'TOOL', label: '도구·모델' },
+                { value: 'SKILL', label: '스킬·플러그인' },
+                { value: 'NEWS', label: 'AI 소식' },
               ] as const
             ).map((opt) => (
               <Button
                 key={opt.label}
                 type="button"
                 size="sm"
-                variant={guestContentType === opt.value ? "default" : "outline"}
+                variant={guestContentType === opt.value ? 'default' : 'outline'}
                 onClick={() => setGuestContentType(opt.value)}
                 className="h-11 shrink-0 sm:h-9"
               >
@@ -245,7 +237,7 @@ export default function VaultPage({
                 <CardHeader className="gap-2">
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="secondary">
-                      {item.contentType ? TYPE_LABELS[item.contentType] : "알콕 자료"}
+                      {item.contentType ? TYPE_LABELS[item.contentType] : '알콕 자료'}
                     </Badge>
                     <span className="tabular-nums text-xs text-muted-foreground">
                       {item.savedAt.slice(0, 10)}
@@ -262,9 +254,7 @@ export default function VaultPage({
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3">
                   {item.summary ? (
-                    <p className="line-clamp-2 text-xs text-muted-foreground">
-                      {item.summary}
-                    </p>
+                    <p className="line-clamp-2 text-xs text-muted-foreground">{item.summary}</p>
                   ) : null}
                   <div className="flex items-center justify-end border-t border-separator pt-2">
                     <Button
@@ -274,7 +264,7 @@ export default function VaultPage({
                       aria-label={`${item.title} 삭제`}
                       onClick={() => {
                         removeLocalItem(item.contentId);
-                        toast.success("브라우저 보관함에서 제거했습니다.");
+                        toast.success('브라우저 보관함에서 제거했습니다.');
                       }}
                       className="min-h-11 text-destructive hover:text-destructive sm:min-h-8"
                     >
@@ -317,9 +307,7 @@ export default function VaultPage({
           />
 
           <div className="flex min-h-[76px] flex-col gap-2 rounded-xl border border-transparent bg-surface-sunken p-3 dark:border-border">
-            <h2 className="text-xs font-semibold text-muted-foreground">
-              태그
-            </h2>
+            <h2 className="text-xs font-semibold text-muted-foreground">태그</h2>
             {tagsQuery.isLoading ? (
               <div className="flex flex-wrap gap-2" aria-hidden="true">
                 <Skeleton className="h-6 w-16 rounded-sm" />
@@ -330,16 +318,12 @@ export default function VaultPage({
                 {tags.map((tag) => (
                   <Badge
                     key={tag.id}
-                    variant={selectedTag === tag.name ? "default" : "outline"}
+                    variant={selectedTag === tag.name ? 'default' : 'outline'}
                     className="cursor-pointer gap-1"
                   >
                     <button
                       type="button"
-                      onClick={() =>
-                        setSelectedTag((prev) =>
-                          prev === tag.name ? "" : tag.name,
-                        )
-                      }
+                      onClick={() => setSelectedTag((prev) => (prev === tag.name ? '' : tag.name))}
                     >
                       #{tag.name}
                     </button>
@@ -348,7 +332,7 @@ export default function VaultPage({
                       aria-label={`${tag.name} 태그 삭제`}
                       onClick={() => {
                         void deleteTagMutation.mutateAsync(tag.id);
-                        if (selectedTag === tag.name) setSelectedTag("");
+                        if (selectedTag === tag.name) setSelectedTag('');
                       }}
                       className="ms-1 text-[10px] opacity-70 hover:opacity-100"
                     >
@@ -358,9 +342,7 @@ export default function VaultPage({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-muted-foreground">
-                등록된 태그가 없습니다.
-              </p>
+              <p className="text-xs text-muted-foreground">등록된 태그가 없습니다.</p>
             )}
           </div>
         </div>
@@ -379,16 +361,16 @@ export default function VaultPage({
             <div className="flex items-center gap-2">
               {(
                 [
-                  { value: "", label: "전체" },
-                  { value: "INTERNAL_CONTENT", label: "알콕 콘텐츠" },
-                  { value: "EXTERNAL_URL", label: "외부 URL" },
+                  { value: '', label: '전체' },
+                  { value: 'INTERNAL_CONTENT', label: '알콕 콘텐츠' },
+                  { value: 'EXTERNAL_URL', label: '외부 URL' },
                 ] as const
               ).map((opt) => (
                 <Button
                   key={opt.label}
                   type="button"
                   size="sm"
-                  variant={itemType === opt.value ? "default" : "outline"}
+                  variant={itemType === opt.value ? 'default' : 'outline'}
                   onClick={() => setItemType(opt.value)}
                   className="h-11 sm:h-9"
                 >
@@ -405,7 +387,11 @@ export default function VaultPage({
               onRetry={() => itemsQuery.refetch()}
             />
           ) : itemsQuery.isLoading ? (
-            <div role="status" aria-label="저장된 항목 불러오는 중" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div
+              role="status"
+              aria-label="저장된 항목 불러오는 중"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+            >
               {[0, 1, 2, 3].map((i) => (
                 <div
                   key={i}

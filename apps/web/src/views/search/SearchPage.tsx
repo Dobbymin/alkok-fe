@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { Search } from "lucide-react";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import { ContentCard, ContentCardSkeleton } from "@/entities/content";
-import { POPULAR_SEARCH_CHIPS, WORK_DOMAINS } from "@/entities/taxonomy";
-import { useUnifiedSearch } from "@/features/quick-search";
-import { trackEvent } from "@/shared/lib/analytics";
-import { selectIsAuthenticated, useAuthStore } from "@alkok/core";
-import type { ContentType } from "@alkok/core";
+import { Search } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, type FormEvent } from 'react';
+import { ContentCard, ContentCardSkeleton } from '@/entities/content';
+import { POPULAR_SEARCH_CHIPS, WORK_DOMAINS } from '@/entities/taxonomy';
+import { useUnifiedSearch } from '@/features/quick-search';
+import { trackEvent } from '@/shared/lib/analytics';
+import { selectIsAuthenticated, useAuthStore } from '@alkok/core';
+import type { ContentType } from '@alkok/core';
 import {
   Button,
   Checkbox,
@@ -26,27 +26,27 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-} from "@alkok/ui";
+} from '@alkok/ui';
 
-type SearchTab = "ALL" | ContentType | "VAULT";
+type SearchTab = 'ALL' | ContentType | 'VAULT';
 
 export default function SearchPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
 
-  const initialQ = searchParams.get("q") ?? "";
+  const initialQ = searchParams.get('q') ?? '';
   const [inputQ, setInputQ] = useState(initialQ);
-  const [tab, setTab] = useState<SearchTab>("ALL");
-  const [workDomain, setWorkDomain] = useState<string>("ALL");
+  const [tab, setTab] = useState<SearchTab>('ALL');
+  const [workDomain, setWorkDomain] = useState<string>('ALL');
   const [validOnly, setValidOnly] = useState(true);
 
-  const activeTab = !isAuthenticated && tab === "VAULT" ? "ALL" : tab;
+  const activeTab = !isAuthenticated && tab === 'VAULT' ? 'ALL' : tab;
 
   const query = useUnifiedSearch({
     q: initialQ,
     type: activeTab,
-    workDomain: workDomain === "ALL" ? undefined : workDomain,
+    workDomain: workDomain === 'ALL' ? undefined : workDomain,
     validOnly,
   });
 
@@ -54,10 +54,10 @@ export default function SearchPage() {
     e.preventDefault();
     const trimmed = inputQ.trim();
     if (!trimmed) {
-      router.push("/search");
+      router.push('/search');
       return;
     }
-    trackEvent("search", { search_term: trimmed, source: "search_page" });
+    trackEvent('search', { search_term: trimmed, source: 'search_page' });
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);
   };
 
@@ -89,13 +89,25 @@ export default function SearchPage() {
 
       <Tabs value={activeTab} onValueChange={(v) => setTab(v as SearchTab)}>
         <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="GUIDE">업무 가이드</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">도구·모델</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="SKILL">스킬·플러그인</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="NEWS">AI 소식</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">
+            전체
+          </TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="GUIDE">
+            업무 가이드
+          </TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="TOOL">
+            도구·모델
+          </TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="SKILL">
+            스킬·플러그인
+          </TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="NEWS">
+            AI 소식
+          </TabsTrigger>
           {isAuthenticated ? (
-            <TabsTrigger className="h-11 shrink-0 sm:h-8" value="VAULT">내 보관함</TabsTrigger>
+            <TabsTrigger className="h-11 shrink-0 sm:h-8" value="VAULT">
+              내 보관함
+            </TabsTrigger>
           ) : null}
         </TabsList>
       </Tabs>
@@ -104,7 +116,7 @@ export default function SearchPage() {
         <Select value={workDomain} onValueChange={setWorkDomain}>
           <SelectTrigger aria-label="업무 도메인 필터" className="h-11 w-40 sm:h-9">
             <SelectValue placeholder="업무 도메인">
-              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? "전체 업무 도메인"}
+              {WORK_DOMAINS.find((d) => d.slug === workDomain)?.name ?? '전체 업무 도메인'}
             </SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -123,7 +135,10 @@ export default function SearchPage() {
             checked={validOnly}
             onCheckedChange={(v) => setValidOnly(v === true)}
           />
-          <Label htmlFor="search-valid-only" className="flex min-h-11 items-center font-normal sm:min-h-9">
+          <Label
+            htmlFor="search-valid-only"
+            className="flex min-h-11 items-center font-normal sm:min-h-9"
+          >
             유효만 보기
           </Label>
         </div>
@@ -166,11 +181,11 @@ export default function SearchPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => {
-                  setInputQ("");
-                  setTab("ALL");
-                  setWorkDomain("ALL");
+                  setInputQ('');
+                  setTab('ALL');
+                  setWorkDomain('ALL');
                   setValidOnly(true);
-                  router.push("/search");
+                  router.push('/search');
                 }}
               >
                 필터 초기화

@@ -1,5 +1,5 @@
-import { apiClient } from "@alkok/core";
-import type { ApiEnvelope } from "@alkok/core";
+import { apiClient } from '@alkok/core';
+import type { ApiEnvelope } from '@alkok/core';
 
 export interface AdminDashboardStats {
   pendingInboxCount: number;
@@ -9,6 +9,5 @@ export interface AdminDashboardStats {
 }
 
 export const adminDashboardApi = {
-  getSummary: () =>
-    apiClient.get<ApiEnvelope<AdminDashboardStats>>("/api/v1/admin/dashboard"),
+  getSummary: () => apiClient.get<ApiEnvelope<AdminDashboardStats>>('/api/v1/admin/dashboard'),
 };

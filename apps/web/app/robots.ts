@@ -1,36 +1,36 @@
-import type { MetadataRoute } from "next";
-import { getSiteUrl } from "@alkok/core";
+import type { MetadataRoute } from 'next';
+import { getSiteUrl } from '@alkok/core';
 
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 
 const PUBLIC_ALLOW = [
-  "/",
-  "/guides",
-  "/tools",
-  "/skills",
-  "/news",
-  "/og",
-  "/llms.txt",
-  "/llms-full.txt",
-  "/feed.xml",
+  '/',
+  '/guides',
+  '/tools',
+  '/skills',
+  '/news',
+  '/og',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/feed.xml',
 ];
 
-const PRIVATE_DISALLOW = ["/vault", "/settings", "/api"];
+const PRIVATE_DISALLOW = ['/vault', '/settings', '/api'];
 
 const AI_AND_SEARCH_BOTS = [
-  "OAI-SearchBot",
-  "ChatGPT-User",
-  "GPTBot",
-  "PerplexityBot",
-  "Perplexity-User",
-  "ClaudeBot",
-  "Claude-SearchBot",
-  "Claude-User",
-  "Claude-Web",
-  "Google-Extended",
-  "Applebot-Extended",
-  "CCBot",
-  "Yeti",
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'GPTBot',
+  'PerplexityBot',
+  'Perplexity-User',
+  'ClaudeBot',
+  'Claude-SearchBot',
+  'Claude-User',
+  'Claude-Web',
+  'Google-Extended',
+  'Applebot-Extended',
+  'CCBot',
+  'Yeti',
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -38,7 +38,7 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: "*",
+        userAgent: '*',
         allow: PUBLIC_ALLOW,
         disallow: PRIVATE_DISALLOW,
       },

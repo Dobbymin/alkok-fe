@@ -1,2 +1,2 @@
-export * from "./CompareToggleButton";
-export * from "./CompareTray";
+export * from './CompareToggleButton';
+export * from './CompareTray';

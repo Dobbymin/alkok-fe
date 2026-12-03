@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertTriangle, Globe, Link2, Plus } from "lucide-react";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { AlertTriangle, Globe, Link2, Plus } from 'lucide-react';
+import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import {
   useCreateExternalUrlMutation,
   usePreviewExternalUrlMutation,
   type VaultFolder,
   type VaultPreviewResult,
-} from "@/entities/vault";
-import { ApiError, parseCommaSeparated } from "@alkok/core";
+} from '@/entities/vault';
+import { ApiError, parseCommaSeparated } from '@alkok/core';
 import {
   Button,
   Dialog,
@@ -29,23 +29,17 @@ import {
   SelectValue,
   Textarea,
   toast,
-} from "@alkok/ui";
-import {
-  externalUrlSchema,
-  type ExternalUrlFormValues,
-} from "../model/vault-save.schema";
+} from '@alkok/ui';
+import { externalUrlSchema, type ExternalUrlFormValues } from '../model/vault-save.schema';
 
-const UNCLASSIFIED_FOLDER_VALUE = "__UNCLASSIFIED__";
+const UNCLASSIFIED_FOLDER_VALUE = '__UNCLASSIFIED__';
 
 export interface ExternalUrlModalProps {
   folders: VaultFolder[];
   defaultFolderId?: string;
 }
 
-export const ExternalUrlModal = ({
-  folders,
-  defaultFolderId = "",
-}: ExternalUrlModalProps) => {
+export const ExternalUrlModal = ({ folders, defaultFolderId = '' }: ExternalUrlModalProps) => {
   const [open, setOpen] = useState(false);
   const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null);
   const [previewed, setPreviewed] = useState<VaultPreviewResult | null>(null);
@@ -66,26 +60,26 @@ export const ExternalUrlModal = ({
     formState: { errors },
   } = useForm<ExternalUrlFormValues>({
     resolver: zodResolver(externalUrlSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      url: "",
-      title: "",
-      summary: "",
+      url: '',
+      title: '',
+      summary: '',
       folderId: defaultFolderId,
-      tagsText: "",
-      memo: "",
+      tagsText: '',
+      memo: '',
     },
   });
 
   const resetForm = () => {
     reset({
-      url: "",
-      title: "",
-      summary: "",
+      url: '',
+      title: '',
+      summary: '',
       folderId: defaultFolderId,
-      tagsText: "",
-      memo: "",
+      tagsText: '',
+      memo: '',
     });
     setThumbnailUrl(null);
     setPreviewed(null);
@@ -94,36 +88,30 @@ export const ExternalUrlModal = ({
   };
 
   const handlePreview = async () => {
-    const valid = await trigger("url");
+    const valid = await trigger('url');
     if (!valid) return;
-    const targetUrl = getValues("url").trim();
+    const targetUrl = getValues('url').trim();
     setErrorBanner(null);
     setDuplicateUrl(false);
     try {
       const res = await previewMutation.mutateAsync(targetUrl);
       const data = res.data;
       setPreviewed(data);
-      setValue("title", data.title ?? "", { shouldValidate: false });
-      setValue("summary", data.description ?? "", { shouldValidate: false });
+      setValue('title', data.title ?? '', { shouldValidate: false });
+      setValue('summary', data.description ?? '', { shouldValidate: false });
       setThumbnailUrl(data.thumbnailUrl ?? null);
     } catch (err) {
-      if (err instanceof ApiError && err.errorCode === "SSRF_BLOCKED_URL") {
-        const message = "보안 정책상 내부·로컬 URL은 저장할 수 없어요.";
+      if (err instanceof ApiError && err.errorCode === 'SSRF_BLOCKED_URL') {
+        const message = '보안 정책상 내부·로컬 URL은 저장할 수 없어요.';
         setErrorBanner(message);
         toast.error(message);
-      } else if (
-        err instanceof ApiError &&
-        err.errorCode === "VAULT_DUPLICATE_URL"
-      ) {
-        const message = "이미 보관함에 저장한 URL이에요.";
+      } else if (err instanceof ApiError && err.errorCode === 'VAULT_DUPLICATE_URL') {
+        const message = '이미 보관함에 저장한 URL이에요.';
         setDuplicateUrl(true);
         setErrorBanner(message);
         toast.error(message);
       } else {
-        const message =
-          err instanceof Error
-            ? err.message
-            : "URL 미리보기를 불러오지 못했어요.";
+        const message = err instanceof Error ? err.message : 'URL 미리보기를 불러오지 못했어요.';
         setErrorBanner(message);
         toast.error(message);
       }
@@ -145,25 +133,21 @@ export const ExternalUrlModal = ({
         memo: values.memo.trim() || undefined,
         tagNames,
       });
-      toast.success("외부 링크를 보관함에 저장했어요.");
+      toast.success('외부 링크를 보관함에 저장했어요.');
       setOpen(false);
       resetForm();
     } catch (err) {
-      if (err instanceof ApiError && err.errorCode === "VAULT_DUPLICATE_URL") {
-        const message = "이미 보관함에 저장한 URL이에요.";
+      if (err instanceof ApiError && err.errorCode === 'VAULT_DUPLICATE_URL') {
+        const message = '이미 보관함에 저장한 URL이에요.';
         setDuplicateUrl(true);
         setErrorBanner(message);
         toast.error(message);
-      } else if (
-        err instanceof ApiError &&
-        err.errorCode === "SSRF_BLOCKED_URL"
-      ) {
-        const message = "보안 정책상 내부·로컬 URL은 저장할 수 없어요.";
+      } else if (err instanceof ApiError && err.errorCode === 'SSRF_BLOCKED_URL') {
+        const message = '보안 정책상 내부·로컬 URL은 저장할 수 없어요.';
         setErrorBanner(message);
         toast.error(message);
       } else {
-        const message =
-          err instanceof Error ? err.message : "외부 URL 저장에 실패했어요.";
+        const message = err instanceof Error ? err.message : '외부 URL 저장에 실패했어요.';
         setErrorBanner(message);
         toast.error(message);
       }
@@ -208,8 +192,8 @@ export const ExternalUrlModal = ({
                 wrapperClassName="flex-1"
                 startIcon={<Link2 className="h-4 w-4" />}
                 aria-invalid={Boolean(errors.url)}
-                aria-describedby={errors.url ? "vault-ext-url-error" : undefined}
-                {...register("url")}
+                aria-describedby={errors.url ? 'vault-ext-url-error' : undefined}
+                {...register('url')}
               />
               <Button
                 type="button"
@@ -218,7 +202,7 @@ export const ExternalUrlModal = ({
                 disabled={previewMutation.isPending}
               >
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                {previewMutation.isPending ? "조회 중..." : "미리보기"}
+                {previewMutation.isPending ? '조회 중...' : '미리보기'}
               </Button>
             </div>
           </FieldGroup>
@@ -257,8 +241,8 @@ export const ExternalUrlModal = ({
               id="vault-ext-title"
               placeholder="링크 제목"
               aria-invalid={Boolean(errors.title)}
-              aria-describedby={errors.title ? "vault-ext-title-error" : undefined}
-              {...register("title")}
+              aria-describedby={errors.title ? 'vault-ext-title-error' : undefined}
+              {...register('title')}
             />
           </FieldGroup>
 
@@ -273,10 +257,8 @@ export const ExternalUrlModal = ({
               rows={2}
               placeholder="간단한 요약 (선택)"
               aria-invalid={Boolean(errors.summary)}
-              aria-describedby={
-                errors.summary ? "vault-ext-summary-error" : undefined
-              }
-              {...register("summary")}
+              aria-describedby={errors.summary ? 'vault-ext-summary-error' : undefined}
+              {...register('summary')}
             />
           </FieldGroup>
 
@@ -288,13 +270,11 @@ export const ExternalUrlModal = ({
                 render={({ field }) => (
                   <Select
                     value={field.value || UNCLASSIFIED_FOLDER_VALUE}
-                    onValueChange={(v) =>
-                      field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? "" : v)
-                    }
+                    onValueChange={(v) => field.onChange(v === UNCLASSIFIED_FOLDER_VALUE ? '' : v)}
                   >
                     <SelectTrigger id="vault-ext-folder">
                       <SelectValue>
-                        {field.value ? folders.find((f) => f.id === field.value)?.name : "미분류"}
+                        {field.value ? folders.find((f) => f.id === field.value)?.name : '미분류'}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
@@ -320,10 +300,8 @@ export const ExternalUrlModal = ({
                 id="vault-ext-tags"
                 placeholder="예: 리서치, 프롬프트"
                 aria-invalid={Boolean(errors.tagsText)}
-                aria-describedby={
-                  errors.tagsText ? "vault-ext-tags-error" : undefined
-                }
-                {...register("tagsText")}
+                aria-describedby={errors.tagsText ? 'vault-ext-tags-error' : undefined}
+                {...register('tagsText')}
               />
             </FieldGroup>
           </div>
@@ -338,24 +316,17 @@ export const ExternalUrlModal = ({
               id="vault-ext-memo"
               placeholder="나중에 참고할 메모"
               aria-invalid={Boolean(errors.memo)}
-              aria-describedby={errors.memo ? "vault-ext-memo-error" : undefined}
-              {...register("memo")}
+              aria-describedby={errors.memo ? 'vault-ext-memo-error' : undefined}
+              {...register('memo')}
             />
           </FieldGroup>
 
           <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setOpen(false)}
-            >
+            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
               취소
             </Button>
-            <Button
-              type="submit"
-              disabled={createMutation.isPending || duplicateUrl}
-            >
-              {createMutation.isPending ? "저장 중..." : "보관함에 저장"}
+            <Button type="submit" disabled={createMutation.isPending || duplicateUrl}>
+              {createMutation.isPending ? '저장 중...' : '보관함에 저장'}
             </Button>
           </DialogFooter>
         </form>

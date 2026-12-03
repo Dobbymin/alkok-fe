@@ -1,4 +1,4 @@
-import { AdminReportsManager } from "@/features/admin-reports";
+import { AdminReportsManager } from '@/features/admin-reports';
 
 export default function AdminReportsPage() {
   return (

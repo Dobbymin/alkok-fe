@@ -1,5 +1,5 @@
-import { ContentCardSkeleton } from "@/entities/content";
-import { Skeleton } from "@alkok/ui";
+import { ContentCardSkeleton } from '@/entities/content';
+import { Skeleton } from '@alkok/ui';
 
 export default function SkillsLoading() {
   return (

@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 const MAX_RECENT = 6;
-export const QUICK_SEARCH_STORAGE_KEY = "alkok-quick-search-storage";
+export const QUICK_SEARCH_STORAGE_KEY = 'alkok-quick-search-storage';
 
 export interface QuickSearchState {
   open: boolean;
@@ -49,7 +49,7 @@ export const useQuickSearchStore = create<QuickSearchState>()(
 
 export function resetQuickSearchStore(): void {
   useQuickSearchStore.setState({ open: false, recentSearches: [] });
-  if (typeof window !== "undefined") {
+  if (typeof window !== 'undefined') {
     useQuickSearchStore.persist.clearStorage();
   }
 }

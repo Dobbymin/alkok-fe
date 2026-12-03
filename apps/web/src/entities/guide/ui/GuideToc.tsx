@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { ChevronDown } from "lucide-react";
-import { useState } from "react";
-import { cn } from "@alkok/core";
+import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { cn } from '@alkok/core';
 
 export interface TocHeading {
   id: string;
@@ -18,7 +18,7 @@ export const GuideToc = ({ headings }: { headings: TocHeading[] }) => {
   const list = (
     <ul className="flex flex-col gap-2 text-xs">
       {headings.map((h) => (
-        <li key={h.id} className={cn(h.level >= 3 && "ps-3")}>
+        <li key={h.id} className={cn(h.level >= 3 && 'ps-3')}>
           <a
             href={`#${h.id}`}
             className="block rounded-sm py-1 text-muted-foreground transition-colors hover:text-foreground"
@@ -43,8 +43,8 @@ export const GuideToc = ({ headings }: { headings: TocHeading[] }) => {
           <span>목차</span>
           <ChevronDown
             className={cn(
-              "h-4 w-4 transition-transform duration-150 ease-out",
-              mobileOpen && "rotate-180",
+              'h-4 w-4 transition-transform duration-150 ease-out',
+              mobileOpen && 'rotate-180',
             )}
             strokeWidth={1.75}
             absoluteStrokeWidth

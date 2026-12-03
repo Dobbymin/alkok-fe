@@ -1,1 +1,1 @@
-export * from "./generate-prompt.api";
+export * from './generate-prompt.api';

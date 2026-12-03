@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from '@hookform/resolvers/zod';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Controller, useForm } from 'react-hook-form';
 import {
   Button,
   Card,
@@ -15,9 +15,9 @@ import {
   FieldGroup,
   Input,
   Label,
-} from "@alkok/ui";
-import { signupSchema, type SignupFormValues } from "../model/auth-forms.schema";
-import { useSignupMutation } from "../model/useAuthMutations";
+} from '@alkok/ui';
+import { signupSchema, type SignupFormValues } from '../model/auth-forms.schema';
+import { useSignupMutation } from '../model/useAuthMutations';
 
 export const SignupForm = () => {
   const router = useRouter();
@@ -30,12 +30,12 @@ export const SignupForm = () => {
     formState: { errors },
   } = useForm<SignupFormValues>({
     resolver: zodResolver(signupSchema),
-    mode: "onSubmit",
-    reValidateMode: "onChange",
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
     defaultValues: {
-      email: "",
-      nickname: "",
-      password: "",
+      email: '',
+      nickname: '',
+      password: '',
       agreed: false,
     },
   });
@@ -47,9 +47,7 @@ export const SignupForm = () => {
         password: values.password,
         nickname: values.nickname.trim(),
       });
-      router.push(
-        `/verify-email?email=${encodeURIComponent(values.email.trim())}`,
-      );
+      router.push(`/verify-email?email=${encodeURIComponent(values.email.trim())}`);
     } catch {
       // Error toast handled in useSignupMutation
     }
@@ -61,9 +59,7 @@ export const SignupForm = () => {
         <CardTitle as="h1" className="text-xl">
           회원가입
         </CardTitle>
-        <CardDescription>
-          이메일 인증 후 개인 지식 보관함을 쓸 수 있어요.
-        </CardDescription>
+        <CardDescription>이메일 인증 후 개인 지식 보관함을 쓸 수 있어요.</CardDescription>
       </CardHeader>
       <CardContent>
         <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -79,8 +75,8 @@ export const SignupForm = () => {
               type="email"
               autoComplete="email"
               aria-invalid={Boolean(errors.email)}
-              aria-describedby={errors.email ? "signup-email-error" : undefined}
-              {...register("email")}
+              aria-describedby={errors.email ? 'signup-email-error' : undefined}
+              {...register('email')}
             />
           </FieldGroup>
 
@@ -95,10 +91,8 @@ export const SignupForm = () => {
               id="signup-nickname"
               autoComplete="nickname"
               aria-invalid={Boolean(errors.nickname)}
-              aria-describedby={
-                errors.nickname ? "signup-nickname-error" : undefined
-              }
-              {...register("nickname")}
+              aria-describedby={errors.nickname ? 'signup-nickname-error' : undefined}
+              {...register('nickname')}
             />
           </FieldGroup>
 
@@ -115,10 +109,8 @@ export const SignupForm = () => {
               type="password"
               autoComplete="new-password"
               aria-invalid={Boolean(errors.password)}
-              aria-describedby={
-                errors.password ? "signup-password-error" : undefined
-              }
-              {...register("password")}
+              aria-describedby={errors.password ? 'signup-password-error' : undefined}
+              {...register('password')}
             />
           </FieldGroup>
 
@@ -133,9 +125,7 @@ export const SignupForm = () => {
                     checked={field.value}
                     onCheckedChange={(v) => field.onChange(v === true)}
                     aria-invalid={Boolean(errors.agreed)}
-                    aria-describedby={
-                      errors.agreed ? "signup-terms-error" : undefined
-                    }
+                    aria-describedby={errors.agreed ? 'signup-terms-error' : undefined}
                   />
                 )}
               />
@@ -144,23 +134,22 @@ export const SignupForm = () => {
               </Label>
             </div>
             {errors.agreed ? (
-              <p
-                id="signup-terms-error"
-                role="alert"
-                className="text-xs text-destructive"
-              >
+              <p id="signup-terms-error" role="alert" className="text-xs text-destructive">
                 {errors.agreed.message}
               </p>
             ) : null}
           </div>
 
           <Button type="submit" disabled={signupMutation.isPending}>
-            {signupMutation.isPending ? "가입 처리 중..." : "가입하기"}
+            {signupMutation.isPending ? '가입 처리 중...' : '가입하기'}
           </Button>
 
           <p className="text-center text-xs text-muted-foreground">
-            이미 계정이 있나요?{" "}
-            <Link href="/login" className="rounded-sm text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            이미 계정이 있나요?{' '}
+            <Link
+              href="/login"
+              className="rounded-sm text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
               로그인
             </Link>
           </p>
