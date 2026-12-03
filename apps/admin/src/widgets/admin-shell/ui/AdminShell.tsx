@@ -22,6 +22,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@alkok/ui";
+import { AdminBrandLogo } from "./AdminBrandLogo";
 
 export const ADMIN_NAV_ITEMS = [
   { href: "/", label: "운영 대시보드", icon: LayoutDashboard },
@@ -117,12 +118,7 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
         className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-e border-sidebar-border bg-sidebar text-sidebar-foreground lg:flex"
       >
         <div className="flex h-14 shrink-0 items-center justify-between border-b border-separator px-4">
-          <Link
-            href="/"
-            className="text-sm font-bold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-sm"
-          >
-            Alkok Admin
-          </Link>
+          <AdminBrandLogo />
           <a
             href={webUrl}
             className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -158,7 +154,9 @@ export const AdminShell = ({ children }: { children: ReactNode }) => {
                 </SheetTrigger>
                 <SheetContent side="left" className="w-64 p-4">
                   <SheetHeader>
-                    <SheetTitle>Alkok Admin</SheetTitle>
+                    <SheetTitle>
+                      <AdminBrandLogo onClick={() => setMobileOpen(false)} />
+                    </SheetTitle>
                   </SheetHeader>
                   <AdminNavLinks
                     pathname={pathname}
