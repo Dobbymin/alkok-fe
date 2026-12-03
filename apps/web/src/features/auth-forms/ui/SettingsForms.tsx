@@ -105,9 +105,13 @@ export const SettingsForms = () => {
   };
 
   const handleConfirmDelete = async () => {
-    await deleteMutation.mutateAsync();
-    setDeleteOpen(false);
-    router.replace("/");
+    try {
+      await deleteMutation.mutateAsync();
+      setDeleteOpen(false);
+      router.replace("/");
+    } catch {
+      // onError in useDeleteAccountMutation handles toast feedback
+    }
   };
 
   return (

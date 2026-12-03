@@ -82,4 +82,29 @@ describe("AdminReviewSplitView", () => {
     await user.click(rejectButtons[0]!);
     expect(onReject).toHaveBeenCalledTimes(1);
   });
+
+  it("mounts a single DraftEditorPanel without duplicate DOM ids and preserves input across mobile tabs", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <AdminReviewSplitView
+        item={sampleItem}
+        onApprove={vi.fn()}
+        onSaveDraft={vi.fn()}
+        onReject={vi.fn()}
+      />,
+    );
+
+    const ids = Array.from(container.querySelectorAll("[id]")).map((el) => el.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(screen.getAllByLabelText(/제목/)).toHaveLength(1);
+
+    const titleInput = screen.getByLabelText(/제목/) as HTMLInputElement;
+    await user.clear(titleInput);
+    await user.type(titleInput, "수정된 제목");
+
+    await user.click(screen.getByRole("tab", { name: "원문" }));
+    await user.click(screen.getByRole("tab", { name: "초안 편집" }));
+
+    expect(screen.getByLabelText(/제목/)).toHaveValue("수정된 제목");
+  });
 });

@@ -44,6 +44,16 @@ async function fetchPublishedByEndpoint(endpoint: string): Promise<ContentSummar
       for (const res of rest) {
         if (res?.data?.length) collected.push(...res.data);
       }
+    } else {
+      for (let page = 2; page <= MAX_PAGES; page += 1) {
+        const res = await serverApiGet<ApiEnvelope<ContentSummary[]>>(endpoint, {
+          params: { page, limit: PAGE_LIMIT },
+          revalidate: 300,
+        });
+        if (!res?.data?.length) break;
+        collected.push(...res.data);
+        if (!res.meta?.hasNext) break;
+      }
     }
 
     return collected.filter((item) => item.publishStatus === "PUBLISHED");

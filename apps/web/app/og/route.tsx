@@ -2,7 +2,7 @@
 import { ImageResponse } from "next/og";
 import type { NextRequest } from "next/server";
 import { getSiteUrl } from "@alkok/core";
-import { loadKoreanOgFonts } from "./compare/og-font";
+import { loadKoreanOgFonts } from "./compare/og-font.server";
 import { loadAlkokLogoDataUri } from "./og-logo";
 
 export const runtime = "nodejs";

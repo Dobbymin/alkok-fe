@@ -53,8 +53,12 @@ export const VerifyEmailPanel = () => {
 
   const handleResend = async () => {
     if (cooldown > 0 || !email) return;
-    await resendMutation.mutateAsync(email);
-    setCooldown(60);
+    try {
+      await resendMutation.mutateAsync(email);
+      setCooldown(60);
+    } catch {
+      // onError in useResendVerificationMutation handles toast feedback
+    }
   };
 
   return (

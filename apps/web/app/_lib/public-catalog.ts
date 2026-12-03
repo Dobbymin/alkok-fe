@@ -28,14 +28,14 @@ export const fetchToolsCatalog = cache(async () =>
 
 export const fetchSkillsCatalog = cache(async () =>
   serverApiGet<ApiEnvelope<SkillDetailData[]>>(
-    "/api/v1/skills?limit=50&sort=recommended",
+    "/api/v1/skills?limit=50&sort=recommended&validOnly=true",
     { revalidate: 60 },
   ),
 );
 
 export const fetchSkillsCatalogByDomain = cache(async (domain: string) =>
   serverApiGet<ApiEnvelope<SkillDetailData[]>>(
-    `/api/v1/skills?limit=50&sort=recommended&workDomain=${domain}`,
+    `/api/v1/skills?limit=50&sort=recommended&validOnly=true&workDomain=${domain}`,
     { revalidate: 60 },
   ),
 );
@@ -45,7 +45,10 @@ const MAX_SKILL_PAGES = 20;
 
 // 홈 필터·도메인 카운트는 전체 목록이 필요하다. API limit 상한(50) 때문에 나눠 받는다.
 const fetchAllSkillsCatalog = cache(async () => {
-  const first = await fetchSkillsCatalog();
+  const first = await serverApiGet<ApiEnvelope<SkillDetailData[]>>(
+    "/api/v1/skills?limit=50&sort=recommended",
+    { revalidate: 60 },
+  );
   if (!first) return first;
 
   const data = [...first.data];

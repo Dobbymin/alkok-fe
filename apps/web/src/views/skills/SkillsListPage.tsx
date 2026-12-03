@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   SKILL_KIND_LABELS,
   AgentLogoIcon,
@@ -63,6 +63,11 @@ export default function SkillsListPage({
   const [sort, setSort] = useState<"recommended" | "latest" | "helpful">(
     "recommended",
   );
+  const activeChipRef = useRef<HTMLAnchorElement | null>(null);
+
+  useEffect(() => {
+    activeChipRef.current?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [workDomain]);
 
   const isDefaultFilter =
     skillKind === "ALL" &&
@@ -109,12 +114,8 @@ export default function SkillsListPage({
               key={d.slug}
               href={d.slug ? `/skills/category/${d.slug}` : "/skills"}
               aria-current={isActive ? "page" : undefined}
-              // 활성 칩이 가로 스크롤 밖에 있으면 현재 분류가 안 보이므로 첫 렌더에 보이게 한다.
-              ref={
-                isActive
-                  ? (el) => el?.scrollIntoView({ block: "nearest", inline: "center" })
-                  : undefined
-              }
+              // 활성 칩이 가로 스크롤 밖에 있으면 현재 분류가 안 보이므로 마운트·도메인 변경 시에만 보이게 한다.
+              ref={isActive ? activeChipRef : undefined}
               className={cn(
                 "flex h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium transition-colors",
                 isActive

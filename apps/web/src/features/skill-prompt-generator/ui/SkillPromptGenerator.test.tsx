@@ -285,4 +285,52 @@ describe("SkillPromptGenerator", () => {
     unmount();
     expect(requestAt(1).signal?.aborted).toBe(true);
   });
+
+  it("renders placeholder for select fields without a default value", () => {
+    const optionalSelectSpec: SkillPromptSpec = {
+      ...spec,
+      fields: [
+        {
+          key: "tone",
+          label: "어조",
+          type: "select",
+          required: false,
+          placeholder: "어조를 선택해 주세요",
+          options: ["정중하게", "간결하게"],
+        },
+      ],
+      presets: [],
+    };
+
+    render(<SkillPromptGenerator spec={optionalSelectSpec} />);
+    expect(screen.getByText("어조를 선택해 주세요")).toBeInTheDocument();
+  });
+
+  it("validates required fields, sets aria-invalid, and clears error on input", async () => {
+    const user = userEvent.setup();
+    const requiredTextSpec: SkillPromptSpec = {
+      ...spec,
+      fields: [
+        {
+          key: "topic",
+          label: "주제",
+          type: "text",
+          required: true,
+        },
+      ],
+      presets: [],
+    };
+
+    render(<SkillPromptGenerator spec={requiredTextSpec} />);
+    submit();
+
+    const input = screen.getByLabelText(/주제/);
+    expect(screen.getByText("주제 항목을 입력해 주세요.")).toBeInTheDocument();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await user.type(input, "분기 보고서");
+    expect(screen.queryByText("주제 항목을 입력해 주세요.")).toBeNull();
+    expect(input).toHaveAttribute("aria-invalid", "false");
+  });
 });

@@ -3,7 +3,7 @@ import { NextRequest } from "next/server";
 import { describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 
-vi.mock("./compare/og-font", () => ({
+vi.mock("./compare/og-font.server", () => ({
   loadKoreanOgFonts: vi.fn().mockResolvedValue([]),
 }));
 

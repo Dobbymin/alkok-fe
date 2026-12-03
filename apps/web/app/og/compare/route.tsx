@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 import { normalizeCompareSlugs } from "@/entities/taxonomy";
 import { getSiteUrl, type ApiEnvelope, type KoreanSupportLevel, type ToolDetailData } from "@alkok/core";
 import { serverApiGet } from "@alkok/core/server";
-import { loadKoreanOgFonts } from "./og-font";
+import { loadKoreanOgFonts } from "./og-font.server";
 import { loadAlkokLogoDataUri } from "../og-logo";
 
 export const runtime = "nodejs";

@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertTriangle, Check, ExternalLink, Save, XCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import {
+  cn,
   parseCommaSeparated,
   type ContentType,
   type SourceType,
@@ -16,9 +18,7 @@ import {
   FieldGroup,
   Input,
   Skeleton,
-  SplitPane,
   Tabs,
-  TabsContent,
   TabsList,
   TabsTrigger,
   Textarea,
@@ -343,6 +343,8 @@ export const AdminReviewSplitView = ({
   onSaveDraft,
   onReject,
 }: AdminReviewSplitViewProps) => {
+  const [mobileTab, setMobileTab] = useState<"source" | "draft">("draft");
+
   if (isLoading) {
     return (
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -367,45 +369,44 @@ export const AdminReviewSplitView = ({
 
   return (
     <div>
-      {/* Desktop 50:50 Split */}
-      <div className="hidden lg:block">
-        <SplitPane
-          className="[&>section]:rounded-lg [&>section]:border-border [&>section]:shadow-none"
-          left={<SourcePanel item={item} />}
-          right={
-            <DraftEditorPanel
-              key={item.id}
-              item={item}
-              isSubmitting={isSubmitting}
-              onApprove={onApprove}
-              onSaveDraft={onSaveDraft}
-              onReject={onReject}
-            />
-          }
-        />
-      </div>
-
       {/* Mobile Tab Switch */}
-      <div className="lg:hidden">
-        <Tabs defaultValue="draft" className="w-full">
+      <div className="mb-3 lg:hidden">
+        <Tabs
+          value={mobileTab}
+          onValueChange={(value) => setMobileTab(value as "source" | "draft")}
+          className="w-full"
+        >
           <TabsList className="grid h-auto w-full grid-cols-2">
             <TabsTrigger value="source" className="h-11">원문</TabsTrigger>
             <TabsTrigger value="draft" className="h-11">초안 편집</TabsTrigger>
           </TabsList>
-          <TabsContent value="source" className="rounded-lg border border-border bg-card p-4">
-            <SourcePanel item={item} />
-          </TabsContent>
-          <TabsContent value="draft" className="rounded-lg border border-border bg-card p-4">
-            <DraftEditorPanel
-              key={item.id}
-              item={item}
-              isSubmitting={isSubmitting}
-              onApprove={onApprove}
-              onSaveDraft={onSaveDraft}
-              onReject={onReject}
-            />
-          </TabsContent>
         </Tabs>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
+        <section
+          className={cn(
+            "rounded-lg border border-border bg-card p-4",
+            mobileTab === "source" ? "block" : "hidden lg:block",
+          )}
+        >
+          <SourcePanel item={item} />
+        </section>
+        <section
+          className={cn(
+            "rounded-lg border border-border bg-card p-4",
+            mobileTab === "draft" ? "block" : "hidden lg:block",
+          )}
+        >
+          <DraftEditorPanel
+            key={item.id}
+            item={item}
+            isSubmitting={isSubmitting}
+            onApprove={onApprove}
+            onSaveDraft={onSaveDraft}
+            onReject={onReject}
+          />
+        </section>
       </div>
     </div>
   );
