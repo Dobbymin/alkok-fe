@@ -42,7 +42,7 @@ export const CompareToggleButton = ({
       size="sm"
       onClick={handleToggle}
       aria-pressed={isSelected}
-      className="h-7 gap-1 px-2 text-xs"
+      className="h-11 gap-1 px-2 text-xs md:h-7"
     >
       {isSelected ? (
         <>

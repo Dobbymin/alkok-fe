@@ -105,7 +105,7 @@ export default function SkillsListPage({
 
       <nav
         aria-label="스킬 업무 분류"
-        className="-mt-2 flex gap-2 overflow-x-auto scrollbar-hidden md:hidden"
+        className="-mt-2 flex gap-2 overflow-x-auto scrollbar-hidden scroll-fade-x pe-8 md:hidden"
       >
         {[{ slug: "", name: "전체" }, ...WORK_DOMAINS].map((d) => {
           const isActive = d.slug === workDomain;

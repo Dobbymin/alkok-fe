@@ -56,7 +56,7 @@ export const CopyableCodeBlock = ({
           size="sm"
           onClick={handleCopy}
           aria-label={copied ? "복사 완료" : `${title ?? "내용"} ${copyLabel}`}
-          className="h-8 gap-2 px-3 text-xs"
+          className="h-11 gap-2 px-3 text-xs md:h-8"
         >
           {copied ? (
             <>

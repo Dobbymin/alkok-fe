@@ -76,7 +76,7 @@ export const ContentCard = ({
     (ctaLabel ? (
       <Link
         href={href}
-        className="inline-flex items-center gap-1 font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="inline-flex min-h-11 items-center gap-1 font-medium text-foreground md:min-h-0 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {ctaLabel}
         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
