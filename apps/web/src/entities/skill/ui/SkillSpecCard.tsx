@@ -60,7 +60,7 @@ export const SkillSpecCard = ({ skill, bookmarkSlot }: SkillSpecCardProps) => {
           {formatSkillCardTitle(skill.title)}
         </Link>
 
-        <p className="break-keep line-clamp-2 text-xs leading-[1.55] text-muted-foreground">
+        <p className="break-keep line-clamp-6 text-xs leading-[1.55] text-muted-foreground">
           {skill.summary}
         </p>
       </CardHeader>
