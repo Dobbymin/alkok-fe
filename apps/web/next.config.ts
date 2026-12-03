@@ -14,6 +14,17 @@ const ISR_PAGES = [
   "/tools",
 ];
 
+// 강제 CSP는 스크립트·연결 출처와 무관한 지시자만 둔다. script-src 등은 GA 인라인 스크립트용 nonce 도입 후 추가한다.
+const SECURITY_HEADERS = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Content-Security-Policy",
+    value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+  },
+];
+
 const indexNowKey = process.env.NEXT_PUBLIC_INDEXNOW_KEY?.trim() ?? "";
 const isValidIndexNowKey = /^[a-zA-Z0-9-]+$/.test(indexNowKey);
 
@@ -35,6 +46,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/:path*", headers: SECURITY_HEADERS },
       ...ISR_PAGES.map((source) => ({
         source,
         headers: [

@@ -40,6 +40,7 @@ export async function generateMetadata({
     alternates: {
       canonical: canonicalUrl,
     },
+    // 의도된 noindex: ?slugs 조합이 무한해 중복·얇은 페이지가 색인되지 않게 한다 (IA 문서 라우트 표 참조).
     robots: {
       index: false,
       follow: false,

@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     default: "알콕 운영 콘솔",
     template: "%s | 알콕 운영 콘솔",
   },
+  description: "알콕 콘텐츠·출처·제보·회원을 관리하는 운영 콘솔입니다.",
+  // 미지정 시 브라우저가 없는 /favicon.ico를 요청해 404가 난다.
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   robots: {
     index: false,
     follow: false,
