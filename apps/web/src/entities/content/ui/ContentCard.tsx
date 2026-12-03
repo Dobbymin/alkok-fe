@@ -109,7 +109,7 @@ export const ContentCard = ({
           {item.title}
         </Link>
 
-        <p className="break-keep line-clamp-2 text-sm leading-[1.55] text-muted-foreground">
+        <p className="break-keep line-clamp-6 text-sm leading-[1.55] text-muted-foreground">
           {item.summary}
         </p>
       </CardHeader>
