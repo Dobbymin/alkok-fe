@@ -113,7 +113,8 @@ export const POPULAR_COMPARE_PRESETS: readonly ComparePresetDefinition[] = [
 ] as const;
 
 export function normalizeCompareSlugs(raw: string | readonly string[], maxCount = 4): string[] {
-  const tokens = Array.isArray(raw) ? raw : String(raw).split(',');
+  // Array.isArray는 readonly string[]을 any[]로 좁혀서 typeof로 분기한다.
+  const tokens = typeof raw === 'string' ? raw.split(',') : raw;
   const seen = new Set<string>();
   const result: string[] = [];
 
