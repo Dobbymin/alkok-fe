@@ -30,6 +30,7 @@ import {
   useDeleteAdminContent,
   useVerifyAdminContent,
 } from "../model/useAdminContents";
+import { formatContentTitle } from "../model/format-content-title";
 import { AdminContentFormDialog } from "./AdminContentFormDialog";
 
 const VERIFICATION_FILTER_LABELS: Record<VerificationStatus | "ALL", string> = {
@@ -83,7 +84,7 @@ export const AdminContentsManager = () => {
       header: "제목",
       cell: (row) => (
         <div className="max-w-56">
-          <p className="truncate font-medium text-foreground">{row.title}</p>
+          <p className="truncate font-medium text-foreground">{formatContentTitle(row.title)}</p>
           <p className="truncate text-xs text-muted-foreground">{row.slug}</p>
         </div>
       ),
@@ -130,7 +131,7 @@ export const AdminContentsManager = () => {
               size="icon-sm"
               onClick={() => archiveMutation.mutate(row.id)}
               disabled={archiveMutation.isPending}
-              aria-label={`${row.title} 보관`}
+              aria-label={`${formatContentTitle(row.title)} 보관`}
             >
               <Archive className="h-3.5 w-3.5" strokeWidth={1.75} />
             </Button>
@@ -140,7 +141,7 @@ export const AdminContentsManager = () => {
             size="icon-sm"
             onClick={() => deleteMutation.mutate(row.id)}
             disabled={deleteMutation.isPending}
-            aria-label={`${row.title} 삭제`}
+            aria-label={`${formatContentTitle(row.title)} 삭제`}
           >
             <Trash2 className="h-3.5 w-3.5 text-destructive" strokeWidth={1.75} />
           </Button>
