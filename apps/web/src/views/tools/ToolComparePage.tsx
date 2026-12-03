@@ -3,13 +3,14 @@
 import { Plus, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   findMatchingComparePreset,
   normalizeCompareSlugs,
   POPULAR_COMPARE_PRESETS,
 } from "@/entities/taxonomy";
 import { useToolCompare, useToolsList } from "@/entities/tool";
+import { useCompareStore } from "@/features/tool-compare";
 import { ToolCompareSummary, ToolCompareTable } from "@/widgets/tool-compare";
 import type { ToolDetailData } from "@alkok/core";
 import {
@@ -63,8 +64,31 @@ export default function ToolComparePage({
     return allTools.filter((t) => !selectedSet.has(t.slug));
   }, [allTools, slugs]);
 
+  // 사이드바 등 slugs 없이 진입하면 `/tools`에서 담은 선택을 URL로 복원
+  useEffect(() => {
+    if (slugs.length > 0) return;
+    void Promise.resolve(useCompareStore.persist.rehydrate()).then(() => {
+      const stored = normalizeCompareSlugs(
+        useCompareStore.getState().selectedItems.map((i) => i.slug),
+      );
+      if (stored.length > 0) {
+        router.replace(`/tools/compare?slugs=${stored.join(",")}`);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- 최초 진입 시 1회만 복원
+  }, []);
+
   const updateCompareSlugs = (nextSlugs: string[]) => {
     const normalized = normalizeCompareSlugs(nextSlugs);
+    useCompareStore.setState({
+      selectedItems: normalized.map((slug) => ({
+        slug,
+        title:
+          tools.find((t) => t.slug === slug)?.title ??
+          allTools.find((t) => t.slug === slug)?.title ??
+          slug,
+      })),
+    });
     if (normalized.length === 0) {
       router.push("/tools/compare");
       return;

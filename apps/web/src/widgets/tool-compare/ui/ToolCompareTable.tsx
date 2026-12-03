@@ -301,7 +301,7 @@ export const ToolCompareTable = ({
                   <Skeleton className="h-4 w-16" />
                 </TableHead>
                 {cols.map((_, colIdx) => (
-                  <TableHead key={colIdx} scope="col" className="min-w-52">
+                  <TableHead key={colIdx} scope="col" className="min-w-40">
                     <Skeleton className="h-4 w-24" />
                   </TableHead>
                 ))}
@@ -464,7 +464,7 @@ export const ToolCompareTable = ({
                 비교 항목
               </TableHead>
               {tools.map((tool) => (
-                <TableHead key={tool.id} scope="col" className="min-w-52">
+                <TableHead key={tool.id} scope="col" className="min-w-40">
                   <span className="text-sm font-semibold text-foreground">
                     {tool.title}
                   </span>

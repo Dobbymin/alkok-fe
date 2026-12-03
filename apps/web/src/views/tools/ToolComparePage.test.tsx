@@ -1,16 +1,18 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ToolDetailData } from "@alkok/core";
 import { TooltipProvider } from "@alkok/ui";
+import { resetCompareStore, useCompareStore } from "@/features/tool-compare";
 import ToolComparePage from "./ToolComparePage";
 
 const pushMock = vi.fn();
+const replaceMock = vi.fn();
 let currentSearch = "slugs=chatgpt,claude,gemini";
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: pushMock }),
+  useRouter: () => ({ push: pushMock, replace: replaceMock }),
   useSearchParams: () => new URLSearchParams(currentSearch),
 }));
 
@@ -131,6 +133,8 @@ vi.mock("@/entities/tool", () => ({
 describe("ToolComparePage", () => {
   beforeEach(() => {
     pushMock.mockReset();
+    replaceMock.mockReset();
+    resetCompareStore();
     currentSearch = "slugs=chatgpt,claude,gemini";
     mockCompareLoading = false;
     mockToolsListLoading = false;
@@ -185,6 +189,51 @@ describe("ToolComparePage", () => {
     expect(pushMock).toHaveBeenCalledWith(
       "/tools/compare?slugs=chatgpt,gemini",
     );
+  });
+
+  it("slugs 없이 진입하면 담아둔 비교 선택을 URL로 복원한다", async () => {
+    currentSearch = "";
+    useCompareStore.setState({
+      selectedItems: [
+        { slug: "chatgpt", title: "ChatGPT" },
+        { slug: "claude", title: "Claude" },
+      ],
+    });
+    sessionStorage.setItem(
+      "alkok-compare-storage",
+      JSON.stringify({ state: useCompareStore.getState(), version: 0 }),
+    );
+
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <TooltipProvider>
+          <ToolComparePage />
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    await waitFor(() =>
+      expect(replaceMock).toHaveBeenCalledWith(
+        "/tools/compare?slugs=chatgpt,claude",
+      ),
+    );
+  });
+
+  it("첫 번째 도구 추가부터 URL과 비교 store를 동기화한다", () => {
+    currentSearch = "";
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <TooltipProvider>
+          <ToolComparePage />
+        </TooltipProvider>
+      </QueryClientProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "도구 추가" }));
+    expect(pushMock).toHaveBeenCalledWith("/tools/compare?slugs=chatgpt");
+    expect(useCompareStore.getState().selectedItems).toEqual([
+      { slug: "chatgpt", title: "ChatGPT" },
+    ]);
   });
 
   it("renders add-tool and summary skeletons while loading", () => {
