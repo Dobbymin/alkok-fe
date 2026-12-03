@@ -53,7 +53,10 @@ export default function SearchPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const trimmed = inputQ.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      router.push("/search");
+      return;
+    }
     trackEvent("search", { search_term: trimmed, source: "search_page" });
     router.push(`/search?q=${encodeURIComponent(trimmed)}`);
   };
@@ -66,7 +69,7 @@ export default function SearchPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">통합 검색</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          업무 해결 가이드를 우선 정렬하여 보여드립니다.
+          검색어와의 관련도 순으로 보여드리며, 업무 가이드에 가중치를 둡니다.
         </p>
       </div>
 
@@ -163,8 +166,11 @@ export default function SearchPage() {
                 variant="outline"
                 size="sm"
                 onClick={() => {
+                  setInputQ("");
+                  setTab("ALL");
                   setWorkDomain("ALL");
-                  setValidOnly(false);
+                  setValidOnly(true);
+                  router.push("/search");
                 }}
               >
                 필터 초기화
