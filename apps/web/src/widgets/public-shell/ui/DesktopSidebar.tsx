@@ -435,7 +435,7 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
           <button
             type="button"
             onClick={openSearch}
-            aria-label="빠른 검색 열기"
+            aria-label="빠른 검색 ⌘K 열기"
             className="flex h-9 w-full items-center gap-2 rounded-lg border border-border/80 bg-surface-sunken px-3 text-xs text-muted-foreground [-webkit-tap-highlight-color:transparent] transition-[color,background-color,border-color] duration-150 ease-out hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <MagnifyingGlass

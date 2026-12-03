@@ -28,7 +28,7 @@ function AdminLoginSkeleton() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center justify-start bg-background px-6 pt-16 pb-12 sm:pt-[14vh]">
+    <main className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center justify-start bg-background px-6 pt-16 pb-12 sm:pt-[14vh]">
       <div className="mb-6 flex items-center gap-2 font-semibold text-foreground text-lg tracking-tight">
         <svg
           width="32"
@@ -47,6 +47,6 @@ export default function AdminLoginPage() {
       <Suspense fallback={<AdminLoginSkeleton />}>
         <AdminLoginForm />
       </Suspense>
-    </div>
+    </main>
   );
 }

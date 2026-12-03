@@ -87,7 +87,7 @@ describe("PublicShell, DesktopSidebar & MobileBottomTabs", () => {
     expect(sidebar.className).toContain("w-60");
     expect(sidebar.className).toContain("overflow-x-hidden");
 
-    const sidebarBrand = sidebar.querySelector('a[aria-label="알콕(Alkok) 홈으로 이동"]');
+    const sidebarBrand = sidebar.querySelector('a[aria-label="알콕 Alkok 홈으로 이동"]');
     expect(sidebarBrand).not.toBeNull();
     expect(sidebarBrand?.className).toContain("whitespace-nowrap");
     expect(sidebarBrand?.className).toContain("shrink-0");
@@ -108,7 +108,7 @@ describe("PublicShell, DesktopSidebar & MobileBottomTabs", () => {
     expect(expandBtn.className).toContain("w-9");
     expect(expandBtn.querySelector("svg")?.getAttribute("class") ?? "").not.toContain("opacity-0");
 
-    const collapsedBrand = sidebar.querySelector('a[aria-label="알콕(Alkok) 홈으로 이동"]');
+    const collapsedBrand = sidebar.querySelector('a[aria-label="알콕 Alkok 홈으로 이동"]');
     expect(collapsedBrand).toBeInTheDocument();
     expect(collapsedBrand?.className).toContain("h-9");
     expect(collapsedBrand?.className).toContain("w-9");
@@ -151,7 +151,7 @@ describe("PublicShell, DesktopSidebar & MobileBottomTabs", () => {
     const main = screen.getByRole("main");
     expect(main.className).toContain("pb-20");
     expect(main.className).toContain("md:pb-8");
-    expect(screen.getByRole("button", { name: "빠른 검색 열기" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "빠른 검색 ⌘K 열기" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "통합 검색 열기" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "모바일 메뉴 열기" })).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "테마 전환" }).length).toBeGreaterThan(0);

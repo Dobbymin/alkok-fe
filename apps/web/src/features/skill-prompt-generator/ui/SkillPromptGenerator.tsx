@@ -107,7 +107,7 @@ export const SkillPromptGenerator = ({
                       onValueChange={(value) => setValue(field.key, value)}
                       disabled={isStreaming}
                     >
-                      <SelectTrigger {...a11yProps} className="h-11 sm:h-10">
+                      <SelectTrigger {...a11yProps} aria-labelledby={`${id}-label`} className="h-11 sm:h-10">
                         <SelectValue placeholder={field.placeholder ?? "선택해 주세요"}>
                           {values[field.key] || undefined}
                         </SelectValue>

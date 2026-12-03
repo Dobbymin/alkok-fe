@@ -134,10 +134,10 @@ export default function SkillsListPage({
         onValueChange={(v) => setSkillKind(v as SkillKind | "ALL")}
       >
         <TabsList className="h-auto max-w-full justify-start self-start overflow-x-auto scrollbar-hidden">
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="ALL">전체</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="SKILL">{SKILL_KIND_LABELS.SKILL}</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="PLUGIN">{SKILL_KIND_LABELS.PLUGIN}</TabsTrigger>
-          <TabsTrigger className="h-11 shrink-0 sm:h-8" value="MCP">{SKILL_KIND_LABELS.MCP}</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" aria-controls={undefined} value="ALL">전체</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" aria-controls={undefined} value="SKILL">{SKILL_KIND_LABELS.SKILL}</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" aria-controls={undefined} value="PLUGIN">{SKILL_KIND_LABELS.PLUGIN}</TabsTrigger>
+          <TabsTrigger className="h-11 shrink-0 sm:h-8" aria-controls={undefined} value="MCP">{SKILL_KIND_LABELS.MCP}</TabsTrigger>
         </TabsList>
       </Tabs>
 

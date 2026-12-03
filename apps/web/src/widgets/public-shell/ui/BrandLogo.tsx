@@ -100,7 +100,7 @@ export const BrandLogo = ({
       "inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm font-bold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
       className,
     )}
-    aria-label="알콕(Alkok) 홈으로 이동"
+    aria-label="알콕 Alkok 홈으로 이동"
   >
     <BrandSymbol />
     {!compact ? (

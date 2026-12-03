@@ -24,7 +24,7 @@ export const FieldGroup = ({
   children,
 }: FieldGroupProps) => (
   <div className={cn("flex flex-col gap-2", className)}>
-    <Label htmlFor={htmlFor} className="flex items-center gap-1">
+    <Label htmlFor={htmlFor} id={htmlFor ? `${htmlFor}-label` : undefined} className="flex items-center gap-1">
       <span>{label}</span>
       {required ? (
         <span className="text-destructive" aria-hidden="true">
