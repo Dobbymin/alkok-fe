@@ -23,6 +23,7 @@ vi.mock("../api/admin-contents.api", () => ({
           helpfulCount: 3,
         },
       ],
+      meta: { page: 1, limit: 20, total: 25, totalPages: 2, hasNext: true },
     }),
     create: vi.fn().mockResolvedValue({ data: {} }),
     update: vi.fn().mockResolvedValue({ data: {} }),
@@ -49,5 +50,21 @@ describe("AdminContentsManager", () => {
 
     await user.click(screen.getByRole("button", { name: "확인 완료" }));
     expect(adminContentsApi.verify).toHaveBeenCalledWith("c1");
+  });
+
+  it("requests the next page when clicking 다음", async () => {
+    const user = userEvent.setup();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    render(
+      <QueryClientProvider client={qc}>
+        <AdminContentsManager />
+      </QueryClientProvider>,
+    );
+
+    await user.click(await screen.findByRole("button", { name: "다음" }));
+    expect(adminContentsApi.list).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page: 2 }),
+    );
   });
 });
