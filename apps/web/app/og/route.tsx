@@ -7,7 +7,7 @@ import { loadAlkokLogoDataUri } from './og-logo';
 
 export const runtime = 'nodejs';
 
-const DEFAULT_TITLE = '알콕(Alkok) · AI 정보, 알맹이만 콕.';
+const DEFAULT_TITLE = '알콕(Alkok) - AI 정보, 알맹이만 콕!';
 const DEFAULT_DESCRIPTION =
   '실무 직장인을 위한 AI 업무 활용 가이드, AI 도구·모델 비교, AI 플러그인·스킬과 최신 AI 소식.';
 
@@ -34,7 +34,7 @@ export async function GET(request: NextRequest) {
   const hostLabel = getHostLabel();
 
   const glyphSource = [
-    '알콕 Alkok AI 정보, 알맹이만 콕. 공식 출처 · 최신성 검증 실무 AI 카탈로그',
+    '알콕 Alkok AI 정보, 알맹이만 콕! 공식 출처 · 최신성 검증 실무 AI 카탈로그',
     hostLabel,
     category,
     title,
@@ -104,7 +104,7 @@ export async function GET(request: NextRequest) {
           >
             <span style={{ fontSize: '26px', fontWeight: 700, color: '#0f172a' }}>알콕 Alkok</span>
             <span style={{ fontSize: '17px', fontWeight: 500, color: '#64748b' }}>
-              AI 정보, 알맹이만 콕.
+              AI 정보, 알맹이만 콕!
             </span>
           </div>
         </div>

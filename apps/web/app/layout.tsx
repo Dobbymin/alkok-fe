@@ -31,7 +31,7 @@ const naverVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim(
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: '알콕(Alkok) · AI 정보, 알맹이만 콕.',
+    default: '알콕(Alkok) - AI 정보, 알맹이만 콕!',
     template: '%s | 알콕(Alkok)',
   },
   description:
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    siteName: '알콕(Alkok)',
+    siteName: 'Alkok',
     locale: 'ko_KR',
     type: 'website',
     images: [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
         url: '/og',
         width: 1200,
         height: 630,
-        alt: '알콕(Alkok) · AI 정보, 알맹이만 콕.',
+        alt: '알콕(Alkok) - AI 정보, 알맹이만 콕!',
       },
     ],
   },

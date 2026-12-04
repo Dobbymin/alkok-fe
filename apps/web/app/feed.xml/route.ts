@@ -57,7 +57,7 @@ export async function GET() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    '    <title>알콕(Alkok) · AI 정보, 알맹이만 콕.</title>',
+    '    <title>알콕(Alkok) - AI 정보, 알맹이만 콕!</title>',
     `    <link>${escapeXml(siteUrl)}</link>`,
     '    <description>실무 직장인을 위한 AI 업무 활용 가이드, AI 도구·모델 비교, AI 플러그인·스킬, 최신 AI 소식</description>',
     '    <language>ko</language>',

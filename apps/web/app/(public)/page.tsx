@@ -6,12 +6,18 @@ import { HomePage } from '@/views/home';
 import { fetchHomeCatalog } from '../_lib/public-catalog';
 import PublicHomeLoading from './loading';
 
-export const metadata: Metadata = buildPageMetadata({
-  title: '알콕(Alkok) · AI 정보, 알맹이만 콕.',
-  description:
-    '실무 직장인을 위한 AI 업무 활용 가이드, AI 도구·모델 비교, 최신 AI 소식과 개인 지식 보관함.',
-  path: '/',
-});
+const HOME_TITLE = '알콕(Alkok) - AI 정보, 알맹이만 콕!';
+
+export const metadata: Metadata = {
+  ...buildPageMetadata({
+    title: HOME_TITLE,
+    description:
+      '실무 직장인을 위한 AI 업무 활용 가이드, AI 도구·모델 비교, 최신 AI 소식과 개인 지식 보관함.',
+    path: '/',
+  }),
+  // 홈은 루트 layout의 '%s | 알콕(Alkok)' 접미사를 붙이지 않는다.
+  title: { absolute: HOME_TITLE },
+};
 
 export default async function Page({
   searchParams,

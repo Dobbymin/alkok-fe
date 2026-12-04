@@ -81,7 +81,7 @@ export function buildPageMetadata(options: {
       title: options.title,
       description: options.description,
       url: canonical,
-      siteName: '알콕(Alkok)',
+      siteName: 'Alkok',
       locale: 'ko_KR',
       type: options.type ?? 'website',
       images: [
@@ -128,8 +128,8 @@ export function buildWebsiteJsonLd() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${siteUrl}/#website`,
-    name: '알콕(Alkok)',
-    alternateName: 'Alkok',
+    name: 'Alkok',
+    alternateName: ['알콕', '알콕(Alkok)'],
     inLanguage: 'ko-KR',
     url: siteUrl,
     publisher: {

@@ -129,7 +129,7 @@ export async function GET(request: NextRequest) {
           >
             <span style={{ fontSize: '24px', fontWeight: 700, color: '#0f172a' }}>알콕 Alkok</span>
             <span style={{ fontSize: '16px', fontWeight: 500, color: '#64748b' }}>
-              AI 정보, 알맹이만 콕.
+              AI 정보, 알맹이만 콕!
             </span>
           </div>
         </div>
