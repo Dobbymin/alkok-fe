@@ -39,7 +39,7 @@ export async function generateMetadata({
       title: `${title} | 알콕(Alkok)`,
       description,
       url: canonicalUrl,
-      siteName: '알콕(Alkok)',
+      siteName: 'Alkok',
       locale: 'ko_KR',
       type: 'website',
       images: [
