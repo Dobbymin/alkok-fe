@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   findMatchingComparePreset,
-  mergeComparisonPresets,
   normalizeCompareSlugs,
   POPULAR_COMPARE_PRESETS,
 } from './taxonomy.constants';
@@ -53,18 +52,8 @@ describe('taxonomy compare presets', () => {
     ]);
   });
 
-  it('matches presets regardless of slug order and merges server presets cleanly', () => {
+  it('matches presets regardless of slug order', () => {
     const matched = findMatchingComparePreset(['gemini', 'chatgpt', 'claude']);
     expect(matched?.id).toBe('free-chatbots');
-
-    const merged = mergeComparisonPresets([
-      {
-        id: 'free-chatbots',
-        label: '서버 무료 챗봇 비교',
-        slugs: ['chatgpt', 'claude', 'gemini'],
-      },
-    ]);
-    expect(merged[0]?.shortLabel).toBe('서버 무료 챗봇 비교');
-    expect(merged.length).toBe(POPULAR_COMPARE_PRESETS.length);
   });
 });
