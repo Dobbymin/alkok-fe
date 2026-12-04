@@ -50,6 +50,8 @@ jobs:
             NEXT_PUBLIC_API_BASE_URL=${{ secrets.NEXT_PUBLIC_API_BASE_URL || 'https://alkok.dobbymin.cloud' }}
             NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL || 'https://alkok.dobbymin.cloud' }}
             NEXT_PUBLIC_GA_MEASUREMENT_ID=${{ secrets.NEXT_PUBLIC_GA_MEASUREMENT_ID || '' }}
+            NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=${{ secrets.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '' }}
+            NEXT_PUBLIC_NAVER_SITE_VERIFICATION=${{ secrets.NEXT_PUBLIC_NAVER_SITE_VERIFICATION || '' }}
           tags: |
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.repo_lower }}-web:${{ steps.meta.outputs.sha_tag }}
             ${{ env.REGISTRY }}/${{ steps.meta.outputs.repo_lower }}-web:latest
