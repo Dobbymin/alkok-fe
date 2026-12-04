@@ -27,6 +27,9 @@ const KNOWN_SEEDED_TOOL_SLUGS = new Set([
   'runway',
   'elevenlabs',
   'figma-ai',
+  'pickle',
+  'muse',
+  'grok-bot',
 ]);
 
 describe('taxonomy compare presets', () => {

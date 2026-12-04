@@ -110,6 +110,15 @@ export const POPULAR_COMPARE_PRESETS: readonly ComparePresetDefinition[] = [
       '노션 기반 지식 베이스와 DB 자동 채우기는 Notion AI, Microsoft 365(Word·Excel·Teams) 중심 기업 환경은 Microsoft Copilot이 적합합니다.',
     slugs: ['notion-ai', 'microsoft-copilot'],
   },
+  {
+    id: 'personal-ai-agents',
+    shortLabel: '개인 AI 에이전트',
+    label: '피클 vs 뮤즈 vs Grok Bot — 개인 AI 에이전트 비교',
+    purpose: '전화·예약·웹 작업을 대신 처리하는 개인 AI 에이전트 선택',
+    recommendedSummary:
+      '전화·예약 대행과 한국어는 피클, 웹 폼 작성·결제 연동은 뮤즈, PC형 상시 작업과 업무 툴 연동은 Grok Bot이 유리합니다.',
+    slugs: ['pickle', 'muse', 'grok-bot'],
+  },
 ] as const;
 
 export function normalizeCompareSlugs(raw: string | readonly string[], maxCount = 4): string[] {
