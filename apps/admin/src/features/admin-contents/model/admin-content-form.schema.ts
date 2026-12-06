@@ -34,6 +34,7 @@ export const adminContentFormSchema = z
     installPrompt: z.string(),
     useCasesRaw: z.string(),
     tipsRaw: z.string(),
+    roleSlugs: z.array(z.string()),
     tagsRaw: z.string(),
   })
   .superRefine((data, ctx) => {

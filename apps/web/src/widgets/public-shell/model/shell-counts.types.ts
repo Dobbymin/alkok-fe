@@ -4,4 +4,5 @@ export interface PublicShellCounts {
   skills?: number;
   news: number;
   domains: Record<string, number>;
+  roles?: Record<string, number>;
 }
