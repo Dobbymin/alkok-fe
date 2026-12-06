@@ -111,9 +111,11 @@ export default function GuideDetailPage({
         </Card>
 
         {/* Mobile TOC */}
-        <div className="lg:hidden">
-          <GuideToc headings={headings} />
-        </div>
+        {headings.length > 0 ? (
+          <div className="lg:hidden">
+            <GuideToc headings={headings} />
+          </div>
+        ) : null}
 
         {/* 2. Markdown Body */}
         <SafeMarkdown content={guide.markdownBody} />
@@ -290,9 +292,11 @@ export default function GuideDetailPage({
       </article>
 
       {/* Desktop Sticky TOC */}
-      <div className="hidden w-60 shrink-0 lg:block">
-        <GuideToc headings={headings} />
-      </div>
+      {headings.length > 0 ? (
+        <div className="hidden w-60 shrink-0 lg:block">
+          <GuideToc headings={headings} />
+        </div>
+      ) : null}
     </div>
   );
 }

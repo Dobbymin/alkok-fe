@@ -66,4 +66,32 @@ describe('PromptCopyBlock & SafeMarkdown', () => {
     expect(screen.getByText('4개 항목 보고서')).toBeInTheDocument();
     expect(screen.getByText('실명은 마스킹하세요')).toBeInTheDocument();
   });
+
+  it('fills available article width without max-w-prose cap in SafeMarkdown', () => {
+    const { container } = render(<SafeMarkdown content="본문 단락 테스트" />);
+    const root = container.firstElementChild;
+    expect(root).toHaveClass('w-full', 'min-w-0');
+    expect(root).not.toHaveClass('max-w-prose');
+  });
+
+  it('wraps GFM tables and code blocks with horizontal scroll containers in SafeMarkdown', () => {
+    const { container } = render(
+      <SafeMarkdown
+        content={[
+          '| 항목 | 설명 |',
+          '| --- | --- |',
+          '| A | 값 |',
+          '',
+          '```ts',
+          'const x = 1;',
+          '```',
+        ].join('\n')}
+      />,
+    );
+
+    const table = container.querySelector('table');
+    expect(table?.parentElement).toHaveClass('overflow-x-auto');
+    const pre = container.querySelector('pre');
+    expect(pre).toHaveClass('overflow-x-auto');
+  });
 });
