@@ -16,7 +16,6 @@
     "build-storybook": "turbo run build-storybook",
     "test:e2e": "playwright test",
     "api:sync": "node scripts/api-sync.mjs",
-    "check:principles": "node scripts/check-principles.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,css}\""
   },

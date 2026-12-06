@@ -8,7 +8,6 @@ coverage
 **/.storybook
 .git
 .github
-.github-convention
 .agents
 .claude
 .env
