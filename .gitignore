@@ -19,5 +19,4 @@ test-results/
 # Local agent plugin symlinks / machine-local plugin pointers / runtime state
 .agents/skills/
 .agents/plugins.json
-.github-convention/state/
 .claude/settings.local.json
