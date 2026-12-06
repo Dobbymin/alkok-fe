@@ -10,6 +10,41 @@ export const WORK_DOMAINS = [
   { slug: 'career', name: '취업·이직' },
 ] as const;
 
+export const USER_ROLES = [
+  {
+    slug: 'office-worker',
+    name: '직장인·실무자',
+    description: '보고서, 회의록, 엑셀, 사내 문서 등 매일 쓰는 실무 생산성 모음',
+  },
+  {
+    slug: 'job-seeker',
+    name: '취준생·이직러',
+    description: '이력서·포트폴리오·면접·코딩테스트 등 취업·이직 준비 모음',
+  },
+  {
+    slug: 'planner-marketer',
+    name: '기획·마케터',
+    description: '시장 조사, 제안서, SEO, 데이터 분석 등 기획·마케팅 실무 모음',
+  },
+  {
+    slug: 'developer',
+    name: '개발자',
+    description: '코드 리뷰, MCP, 에이전트 스킬, 자동화 워크플로 모음',
+  },
+  {
+    slug: 'creator',
+    name: '콘텐츠 제작자',
+    description: '글쓰기, 윤문, 이미지·영상, 디자인 등 콘텐츠 제작 모음',
+  },
+  {
+    slug: 'beginner',
+    name: 'AI 입문자',
+    description: '설치 없이 무료·한국어 웹 AI로 바로 시작하는 입문 가이드·도구 모음',
+  },
+] as const;
+
+export type UserRoleSlug = (typeof USER_ROLES)[number]['slug'];
+
 export const AI_USES = [
   { slug: 'writing-summary', name: '글쓰기·요약' },
   { slug: 'search-analysis', name: '검색·분석' },

@@ -39,6 +39,14 @@ function renderShell(
       'content-design': 1,
       career: 13,
     },
+    roles: {
+      'office-worker': 18,
+      'job-seeker': 13,
+      'planner-marketer': 9,
+      developer: 12,
+      creator: 7,
+      beginner: 15,
+    },
   },
 ) {
   mockPathname = pathname;
@@ -125,23 +133,23 @@ describe('PublicShell, DesktopSidebar & MobileBottomTabs', () => {
     expect(collapsedAccountLink.className).not.toContain('bg-primary');
   });
 
-  it('스킬 경로에서는 업무별 탐색 대신 스킬 업무 분류를 렌더하고 활성 도메인을 표시한다', () => {
+  it('스킬 경로와 일반 경로 모두 내 역할별 추천 사이드바를 일관되게 렌더한다', () => {
     renderShell('/skills/category/career');
 
-    const nav = screen.getByRole('navigation', { name: '스킬 업무 분류' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(8);
-    expect(within(nav).getByRole('link', { name: '전체' })).toHaveAttribute('href', '/skills');
-    const career = within(nav).getByRole('link', { name: '취업·이직' });
-    expect(career).toHaveAttribute('href', '/skills/category/career');
-    expect(career).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: '전체' })).not.toHaveAttribute('aria-current');
+    const nav = screen.getByRole('navigation', { name: '내 역할별 추천' });
+    expect(within(nav).getAllByRole('link')).toHaveLength(6);
+    expect(within(nav).getByRole('link', { name: '취준생·이직러' })).toHaveAttribute(
+      'href',
+      '/?role=job-seeker',
+    );
+    expect(screen.queryByRole('navigation', { name: '스킬 업무 분류' })).not.toBeInTheDocument();
     expect(screen.queryByText('업무별 탐색')).not.toBeInTheDocument();
   });
 
-  it('스킬 외 경로는 기존 업무별 탐색을 유지한다', () => {
+  it('가이드 경로에서도 내 역할별 추천을 유지한다', () => {
     renderShell('/guides');
 
-    expect(screen.getByText('업무별 탐색')).toBeInTheDocument();
+    expect(screen.getByText('내 역할별 추천')).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: '스킬 업무 분류' })).not.toBeInTheDocument();
   });
 
@@ -167,15 +175,16 @@ describe('PublicShell, DesktopSidebar & MobileBottomTabs', () => {
     expect(setThemeMock).toHaveBeenCalledWith('dark');
   });
 
-  it('renders work domain navigation links and count badges in sidebar', () => {
-    mockSearchParams = new URLSearchParams('domain=docs-reports');
+  it('renders role recommendation links and count badges in sidebar', () => {
+    mockSearchParams = new URLSearchParams('role=office-worker');
     renderShell('/');
 
-    const docsLink = screen.getByRole('link', { name: '문서·보고서' });
-    expect(docsLink).toHaveAttribute('href', '/?domain=docs-reports');
-    expect(docsLink).toHaveAttribute('aria-current', 'page');
-    const careerLink = screen.getByRole('link', { name: '취업·이직' });
-    expect(careerLink).toHaveAttribute('href', '/?domain=career');
+    const officeLink = screen.getByRole('link', { name: '직장인·실무자' });
+    expect(officeLink).toHaveAttribute('href', '/?role=office-worker');
+    expect(officeLink).toHaveAttribute('aria-current', 'page');
+    const jobSeekerLink = screen.getByRole('link', { name: '취준생·이직러' });
+    expect(jobSeekerLink).toHaveAttribute('href', '/?role=job-seeker');
+    expect(screen.getByText('18')).toBeInTheDocument();
     expect(screen.getByText('13')).toBeInTheDocument();
     expect(screen.getByText('14')).toBeInTheDocument();
     expect(screen.getByText('20')).toBeInTheDocument();

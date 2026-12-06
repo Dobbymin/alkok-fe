@@ -1,7 +1,7 @@
 import { cache } from 'react';
 import type { HomeCatalogPayload } from '@/views/home';
 import type { PublicShellCounts } from '@/widgets/public-shell';
-import { WORK_DOMAINS } from '@/entities/taxonomy';
+import { USER_ROLES, WORK_DOMAINS } from '@/entities/taxonomy';
 import type {
   ApiEnvelope,
   ContentSummary,
@@ -116,11 +116,18 @@ export const fetchHomeCatalog = cache(async (): Promise<HomeCatalogPayload> => {
 export const fetchPublicShellCounts = cache(async (): Promise<PublicShellCounts> => {
   const catalog = await fetchHomeCatalog();
   const domains: Record<string, number> = {};
+  const roles: Record<string, number> = {};
 
   const seenByDomain: Record<string, Set<string>> = {};
   for (const domain of WORK_DOMAINS) {
     domains[domain.slug] = 0;
     seenByDomain[domain.slug] = new Set<string>();
+  }
+
+  const seenByRole: Record<string, Set<string>> = {};
+  for (const role of USER_ROLES) {
+    roles[role.slug] = 0;
+    seenByRole[role.slug] = new Set<string>();
   }
 
   const allItems = [
@@ -131,10 +138,15 @@ export const fetchPublicShellCounts = cache(async (): Promise<PublicShellCounts>
   ];
   for (const item of allItems) {
     for (const cat of item.categories ?? []) {
-      const seen = seenByDomain[cat.slug];
-      if (seen && !seen.has(item.id)) {
-        seen.add(item.id);
-        domains[cat.slug] = seen.size;
+      const seenDomain = seenByDomain[cat.slug];
+      if (seenDomain && !seenDomain.has(item.id)) {
+        seenDomain.add(item.id);
+        domains[cat.slug] = seenDomain.size;
+      }
+      const seenRole = seenByRole[cat.slug];
+      if (seenRole && !seenRole.has(item.id)) {
+        seenRole.add(item.id);
+        roles[cat.slug] = seenRole.size;
       }
     }
   }
@@ -145,5 +157,6 @@ export const fetchPublicShellCounts = cache(async (): Promise<PublicShellCounts>
     skills: catalog.skillsTotal ?? catalog.skills?.length ?? 0,
     news: catalog.newsTotal ?? catalog.news.length,
     domains,
+    roles,
   };
 });

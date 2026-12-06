@@ -6,7 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { ContentCard, VerificationBadge } from '@/entities/content';
 import { SkillSpecCard } from '@/entities/skill';
-import { AI_USES, SOURCE_TYPE_LABELS, WORK_DOMAINS } from '@/entities/taxonomy';
+import { AI_USES, SOURCE_TYPE_LABELS, USER_ROLES, WORK_DOMAINS } from '@/entities/taxonomy';
 import { ToolSpecCard } from '@/entities/tool';
 import { useLocalVaultStore, useVaultItemsQuery } from '@/entities/vault';
 import { CompareToggleButton, CompareTray } from '@/features/tool-compare';
@@ -53,6 +53,7 @@ export interface HomePageProps {
 
 const VALID_TABS = new Set<HomeCatalogTab>(['guides', 'tools', 'skills', 'news']);
 const DOMAIN_SLUG_SET = new Set<string>(WORK_DOMAINS.map((d) => d.slug));
+const ROLE_SLUG_SET = new Set<string>(USER_ROLES.map((r) => r.slug));
 
 function matchesSearchText(q: string, parts: Array<string | null | undefined>): boolean {
   if (!q) return true;
@@ -83,7 +84,7 @@ const USAGE_STEPS = [
     step: '01',
     title: '막힌 업무 찾기',
     description:
-      '회의록·보고서·엑셀 등 지금 해결할 업무를 검색하거나 좌측 업무별 탐색에서 고릅니다.',
+      '회의록·보고서·엑셀 등 지금 해결할 업무를 검색하거나 좌측 내 역할별 추천에서 고릅니다.',
   },
   {
     step: '02',
@@ -116,6 +117,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
   const rawTab = searchParams.get('tab');
   const activeDomainSlug = searchParams.get('domain') ?? '';
+  const activeRoleSlug = searchParams.get('role') ?? '';
   const activeUseFilter = searchParams.get('use') ?? '';
   const urlQuery = searchParams.get('q') ?? '';
   const savedOnly = searchParams.get('saved') === '1';
@@ -156,7 +158,10 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
     (patch: Record<string, string | null>) => {
       const next = new URLSearchParams(searchParams.toString());
       for (const [key, value] of Object.entries(patch)) {
-        if (!value || (key === 'tab' && value === 'guides' && !next.get('domain'))) {
+        if (
+          !value ||
+          (key === 'tab' && value === 'guides' && !next.get('domain') && !next.get('role'))
+        ) {
           next.delete(key);
         } else {
           next.set(key, value);
@@ -194,6 +199,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
   const filteredGuides = useMemo(() => {
     return guides.filter((g) => {
+      if (activeRoleSlug && !hasCategorySlug(g, activeRoleSlug)) return false;
       if (activeDomainSlug && !hasCategorySlug(g, activeDomainSlug)) return false;
       if (activeUseFilter && !hasCategorySlug(g, activeUseFilter)) return false;
       if (savedOnly && !savedContentIds.has(g.id)) return false;
@@ -204,10 +210,19 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         ...(g.tags?.map((t) => t.name) ?? []),
       ]);
     });
-  }, [guides, activeDomainSlug, activeUseFilter, savedOnly, savedContentIds, trimmedSearch]);
+  }, [
+    guides,
+    activeRoleSlug,
+    activeDomainSlug,
+    activeUseFilter,
+    savedOnly,
+    savedContentIds,
+    trimmedSearch,
+  ]);
 
   const filteredTools = useMemo(() => {
     return tools.filter((t) => {
+      if (activeRoleSlug && !hasCategorySlug(t, activeRoleSlug)) return false;
       if (activeDomainSlug && !hasCategorySlug(t, activeDomainSlug)) return false;
       if (activeUseFilter === 'free' && !t.hasFreePlan) return false;
       if (activeUseFilter === 'korean' && t.koreanSupport !== 'FULL') return false;
@@ -224,10 +239,19 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         ...(t.categories?.map((c) => c.name) ?? []),
       ]);
     });
-  }, [tools, activeDomainSlug, activeUseFilter, savedOnly, savedContentIds, trimmedSearch]);
+  }, [
+    tools,
+    activeRoleSlug,
+    activeDomainSlug,
+    activeUseFilter,
+    savedOnly,
+    savedContentIds,
+    trimmedSearch,
+  ]);
 
   const filteredSkills = useMemo(() => {
     return skills.filter((s) => {
+      if (activeRoleSlug && !hasCategorySlug(s, activeRoleSlug)) return false;
       if (activeDomainSlug && !hasCategorySlug(s, activeDomainSlug)) return false;
       if (activeUseFilter && s.skillKind !== activeUseFilter) return false;
       if (savedOnly && !savedContentIds.has(s.id)) return false;
@@ -239,10 +263,19 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         ...(s.categories?.map((c) => c.name) ?? []),
       ]);
     });
-  }, [skills, activeDomainSlug, activeUseFilter, savedOnly, savedContentIds, trimmedSearch]);
+  }, [
+    skills,
+    activeRoleSlug,
+    activeDomainSlug,
+    activeUseFilter,
+    savedOnly,
+    savedContentIds,
+    trimmedSearch,
+  ]);
 
   const filteredNews = useMemo(() => {
     return news.filter((n) => {
+      if (activeRoleSlug && !hasCategorySlug(n, activeRoleSlug)) return false;
       if (activeDomainSlug && !hasCategorySlug(n, activeDomainSlug)) return false;
       if (activeUseFilter && n.sourceType !== activeUseFilter) return false;
       if (savedOnly && !savedContentIds.has(n.id)) return false;
@@ -254,13 +287,21 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         ...(n.categories?.map((c) => c.name) ?? []),
       ]);
     });
-  }, [news, activeDomainSlug, activeUseFilter, savedOnly, savedContentIds, trimmedSearch]);
+  }, [
+    news,
+    activeRoleSlug,
+    activeDomainSlug,
+    activeUseFilter,
+    savedOnly,
+    savedContentIds,
+    trimmedSearch,
+  ]);
 
   const activeTab: HomeCatalogTab = useMemo(() => {
     if (rawTab && VALID_TABS.has(rawTab as HomeCatalogTab)) {
       return rawTab as HomeCatalogTab;
     }
-    if (activeDomainSlug && filteredGuides.length === 0) {
+    if ((activeDomainSlug || activeRoleSlug) && filteredGuides.length === 0) {
       if (filteredSkills.length > 0) return 'skills';
       if (filteredTools.length > 0) return 'tools';
       if (filteredNews.length > 0) return 'news';
@@ -269,6 +310,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
   }, [
     rawTab,
     activeDomainSlug,
+    activeRoleSlug,
     filteredGuides.length,
     filteredSkills.length,
     filteredTools.length,
@@ -278,6 +320,10 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
   const activeDomain = DOMAIN_SLUG_SET.has(activeDomainSlug)
     ? WORK_DOMAINS.find((d) => d.slug === activeDomainSlug)
     : undefined;
+  const activeRole = ROLE_SLUG_SET.has(activeRoleSlug)
+    ? USER_ROLES.find((r) => r.slug === activeRoleSlug)
+    : undefined;
+  const focusedHeader = activeRole ?? activeDomain;
 
   const useFilterOptions: ReadonlyArray<readonly [string, string]> =
     activeTab === 'guides'
@@ -324,11 +370,14 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
           ? filteredSkills.length
           : filteredNews.length;
 
-  const hasAnyFilter = Boolean(activeDomainSlug || activeUseFilter || trimmedSearch || savedOnly);
+  const hasAnyFilter = Boolean(
+    activeRoleSlug || activeDomainSlug || activeUseFilter || trimmedSearch || savedOnly,
+  );
 
   const handleResetFilters = () => {
     setSearchDraft('');
     updateParams({
+      role: null,
       domain: null,
       use: null,
       q: null,
@@ -349,23 +398,25 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* 1. Service Introduction or Focused Domain Header */}
-      {activeDomain ? (
+      {/* 1. Service Introduction or Focused Role/Domain Header */}
+      {focusedHeader ? (
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <button
               type="button"
-              onClick={() => updateParams({ domain: null })}
+              onClick={() => updateParams({ role: null, domain: null })}
               className="inline-flex w-fit items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
               전체 탐색으로
             </button>
             <h1 className="break-keep text-2xl font-bold leading-[1.25] tracking-[-0.025em] text-foreground">
-              {activeDomain.name}
+              {activeRole ? `${activeRole.name} 추천` : focusedHeader.name}
             </h1>
             <p className="break-keep text-sm text-muted-foreground">
-              {activeDomain.name} 업무에 바로 쓰는 검증된 AI 가이드·도구·소식
+              {activeRole
+                ? activeRole.description
+                : `${focusedHeader.name} 업무에 바로 쓰는 검증된 AI 가이드·도구·소식`}
             </p>
           </div>
 
@@ -444,7 +495,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
       )}
 
       {/* 2. 3-Step Usage Band (Above Catalog) */}
-      {!activeDomain ? (
+      {!focusedHeader ? (
         <section aria-label="알콕 활용 방법" className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <h2 className="text-lg font-bold tracking-[-0.02em] text-foreground">
@@ -473,7 +524,7 @@ export default function HomePage({ initialCatalog }: HomePageProps) {
         </section>
       ) : null}
 
-      {!activeDomain ? (
+      {!focusedHeader ? (
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-lg font-bold tracking-[-0.02em] text-foreground">실무 카탈로그</h2>
           <p className="tabular-nums text-xs font-medium text-muted-foreground">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  USER_ROLES,
   findMatchingComparePreset,
   normalizeCompareSlugs,
   POPULAR_COMPARE_PRESETS,
@@ -55,5 +56,15 @@ describe('taxonomy compare presets', () => {
   it('matches presets regardless of slug order', () => {
     const matched = findMatchingComparePreset(['gemini', 'chatgpt', 'claude']);
     expect(matched?.id).toBe('free-chatbots');
+  });
+
+  it('defines 6 unique user roles with non-empty labels and descriptions', () => {
+    expect(USER_ROLES).toHaveLength(6);
+    const slugs = new Set(USER_ROLES.map((r) => r.slug));
+    expect(slugs.size).toBe(6);
+    for (const role of USER_ROLES) {
+      expect(role.name.trim().length).toBeGreaterThan(0);
+      expect(role.description.trim().length).toBeGreaterThan(0);
+    }
   });
 });

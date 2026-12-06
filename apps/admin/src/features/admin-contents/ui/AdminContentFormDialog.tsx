@@ -35,6 +35,15 @@ interface AdminContentFormDialogProps {
   isPending?: boolean;
 }
 
+const ROLE_OPTIONS = [
+  { slug: 'office-worker', name: '직장인·실무자' },
+  { slug: 'job-seeker', name: '취준생·이직러' },
+  { slug: 'planner-marketer', name: '기획·마케터' },
+  { slug: 'developer', name: '개발자' },
+  { slug: 'creator', name: '콘텐츠 제작자' },
+  { slug: 'beginner', name: 'AI 입문자' },
+] as const;
+
 const getDefaultValues = (initialData?: ContentSummary | null): AdminContentFormValues => ({
   type: initialData?.type ?? 'GUIDE',
   publishStatus: initialData?.publishStatus ?? 'PUBLISHED',
@@ -61,6 +70,7 @@ const getDefaultValues = (initialData?: ContentSummary | null): AdminContentForm
   installPrompt: '',
   useCasesRaw: '',
   tipsRaw: '',
+  roleSlugs: initialData?.categories?.filter((c) => c.group === 'ROLE').map((c) => c.slug) ?? [],
   tagsRaw: '',
 });
 
@@ -93,6 +103,9 @@ export const AdminContentFormDialog = ({
 
   const handleValidSubmit = async (values: AdminContentFormValues) => {
     const tagSlugs = parseCommaSeparated(values.tagsRaw, true);
+    const preservedCategorySlugs =
+      initialData?.categories?.filter((c) => c.group !== 'ROLE').map((c) => c.slug) ?? [];
+    const categorySlugs = [...new Set([...preservedCategorySlugs, ...values.roleSlugs])];
 
     const payload: AdminContentCreatePayload = {
       type: values.type,
@@ -101,6 +114,7 @@ export const AdminContentFormDialog = ({
       publishStatus: values.publishStatus,
       sourceType: values.sourceType,
       sourceUrl: values.sourceUrl.trim(),
+      ...(categorySlugs.length > 0 || initialData ? { categorySlugs } : {}),
       tagSlugs,
     };
 
@@ -475,6 +489,37 @@ export const AdminContentFormDialog = ({
               </FieldGroup>
             </div>
           ) : null}
+
+          <FieldGroup label="내 역할별 추천">
+            <Controller
+              name="roleSlugs"
+              control={control}
+              render={({ field }) => (
+                <div className="flex flex-wrap gap-2">
+                  {ROLE_OPTIONS.map((role) => {
+                    const selected = field.value.includes(role.slug);
+                    return (
+                      <Button
+                        key={role.slug}
+                        type="button"
+                        size="sm"
+                        variant={selected ? 'default' : 'outline'}
+                        aria-pressed={selected}
+                        onClick={() => {
+                          const next = selected
+                            ? field.value.filter((slug) => slug !== role.slug)
+                            : [...field.value, role.slug];
+                          field.onChange(next);
+                        }}
+                      >
+                        {role.name}
+                      </Button>
+                    );
+                  })}
+                </div>
+              )}
+            />
+          </FieldGroup>
 
           <FieldGroup htmlFor="content-tags" label="태그 (쉼표 구분)">
             <Input id="content-tags" placeholder="회의록, 요약, chatgpt" {...register('tagsRaw')} />

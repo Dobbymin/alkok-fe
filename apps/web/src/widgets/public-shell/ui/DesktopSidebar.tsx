@@ -1,16 +1,22 @@
 'use client';
 
 import {
+  Briefcase,
+  ChartLineUp,
   CloudArrowUp,
+  Code,
+  Compass,
   GearSix,
+  GraduationCap,
   MagnifyingGlass,
   SidebarSimple,
   SignOut,
+  Sparkle,
 } from '@phosphor-icons/react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useSyncExternalStore, type ComponentType } from 'react';
-import { WORK_DOMAINS } from '@/entities/taxonomy';
+import { USER_ROLES, type UserRoleSlug } from '@/entities/taxonomy';
 import { useLocalVaultStore, useVaultItemsQuery } from '@/entities/vault';
 import { useQuickSearchStore } from '@/features/quick-search';
 import { cn, selectIsAuthenticated, useAuthStore } from '@alkok/core';
@@ -161,7 +167,19 @@ function NavLink({
   );
 }
 
-function SidebarDomainSection({
+const ROLE_ICONS: Record<
+  UserRoleSlug,
+  ComponentType<{ className?: string; weight?: 'regular' | 'duotone'; 'aria-hidden'?: boolean }>
+> = {
+  'office-worker': Briefcase,
+  'job-seeker': GraduationCap,
+  'planner-marketer': ChartLineUp,
+  developer: Code,
+  creator: Sparkle,
+  beginner: Compass,
+};
+
+function SidebarRoleSection({
   pathname,
   counts,
 }: {
@@ -169,106 +187,65 @@ function SidebarDomainSection({
   counts?: PublicShellCounts;
 }) {
   const searchParams = useSearchParams();
-  const activeDomain = pathname === '/' ? (searchParams.get('domain') ?? '') : '';
+  const activeRole = pathname === '/' ? (searchParams.get('role') ?? '') : '';
 
   return (
-    <div className="mt-6">
+    <nav className="mt-6" aria-label="내 역할별 추천">
       <p className="whitespace-nowrap px-3 pb-2 text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
-        업무별 탐색
+        내 역할별 추천
       </p>
       <div className="flex flex-col gap-0.5">
-        {WORK_DOMAINS.map((domain) => {
-          const isActive = activeDomain === domain.slug;
-          const domainCount = counts?.domains[domain.slug];
+        {USER_ROLES.map((role) => {
+          const isActive = activeRole === role.slug;
+          const roleCount = counts?.roles?.[role.slug];
+          const Icon = ROLE_ICONS[role.slug];
           return (
             <Link
-              key={domain.slug}
-              href={`/?domain=${domain.slug}`}
+              key={role.slug}
+              href={`/?role=${role.slug}`}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                'flex h-8 items-center gap-2.5 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
                 isActive
                   ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
                   : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
               )}
             >
-              <span
-                aria-hidden="true"
+              <Icon
+                weight={isActive ? 'duotone' : 'regular'}
+                aria-hidden={true}
                 className={cn(
-                  'h-3.5 w-1 shrink-0 rounded-full',
-                  isActive ? 'bg-primary' : 'bg-transparent',
+                  'h-4 w-4 shrink-0',
+                  isActive ? 'text-primary' : 'text-muted-foreground',
                 )}
               />
-              <span className="truncate">{domain.name}</span>
-              {typeof domainCount === 'number' ? (
+              <span className="truncate">{role.name}</span>
+              {typeof roleCount === 'number' ? (
                 <span
                   aria-hidden="true"
                   className="ms-auto tabular-nums text-[11px] font-medium text-muted-foreground"
                 >
-                  {domainCount}
+                  {roleCount}
                 </span>
               ) : null}
             </Link>
           );
         })}
       </div>
-    </div>
-  );
-}
-
-function SidebarSkillDomainSection({ pathname }: { pathname: string }) {
-  const items = [
-    { href: '/skills', name: '전체', isActive: pathname === '/skills' },
-    ...WORK_DOMAINS.map((d) => ({
-      href: `/skills/category/${d.slug}`,
-      name: d.name,
-      isActive: pathname === `/skills/category/${d.slug}`,
-    })),
-  ];
-
-  return (
-    <nav className="mt-6" aria-label="스킬 업무 분류">
-      <p className="whitespace-nowrap px-3 pb-2 text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
-        스킬 업무 분류
-      </p>
-      <div className="flex flex-col gap-0.5">
-        {items.map(({ href, name, isActive }) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={isActive ? 'page' : undefined}
-            className={cn(
-              'flex h-8 items-center gap-3 rounded-lg px-3 text-xs [-webkit-tap-highlight-color:transparent] transition-[color,background-color] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-              isActive
-                ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
-                : 'font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
-            )}
-          >
-            <span
-              aria-hidden="true"
-              className={cn(
-                'h-3.5 w-1 shrink-0 rounded-full',
-                isActive ? 'bg-primary' : 'bg-transparent',
-              )}
-            />
-            <span className="truncate">{name}</span>
-          </Link>
-        ))}
-      </div>
     </nav>
   );
 }
 
-function SidebarDomainSectionSkeleton() {
+function SidebarRoleSectionSkeleton() {
   return (
     <div className="mt-6" aria-hidden="true">
       <p className="whitespace-nowrap px-3 pb-2 text-[11px] font-medium tracking-[0.04em] text-muted-foreground">
-        업무별 탐색
+        내 역할별 추천
       </p>
       <div className="flex flex-col gap-0.5">
-        {WORK_DOMAINS.map((domain) => (
-          <div key={domain.slug} className="flex h-8 items-center gap-3 rounded-lg px-3">
-            <span className="h-3.5 w-1 shrink-0 rounded-full bg-transparent" />
+        {USER_ROLES.map((role) => (
+          <div key={role.slug} className="flex h-8 items-center gap-2.5 rounded-lg px-3">
+            <Skeleton className="h-4 w-4 shrink-0 rounded-sm" />
             <Skeleton className="h-3.5 w-24" />
             <Skeleton className="ms-auto h-3 w-4" />
           </div>
@@ -448,13 +425,9 @@ export const DesktopSidebar = ({ counts }: { counts?: PublicShellCounts }) => {
         </div>
 
         {!collapsed ? (
-          pathname.startsWith('/skills') ? (
-            <SidebarSkillDomainSection pathname={pathname} />
-          ) : (
-            <Suspense fallback={<SidebarDomainSectionSkeleton />}>
-              <SidebarDomainSection pathname={pathname} counts={counts} />
-            </Suspense>
-          )
+          <Suspense fallback={<SidebarRoleSectionSkeleton />}>
+            <SidebarRoleSection pathname={pathname} counts={counts} />
+          </Suspense>
         ) : null}
 
         {collapsed ? (
