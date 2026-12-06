@@ -205,9 +205,11 @@ export default function SkillDetailPage({
         </Card>
 
         {/* Mobile TOC */}
-        <div className="lg:hidden">
-          <GuideToc headings={tocHeadings} />
-        </div>
+        {tocHeadings.length > 0 ? (
+          <div className="lg:hidden">
+            <GuideToc headings={tocHeadings} />
+          </div>
+        ) : null}
 
         {/* 2. Overview & Use Cases */}
         <section id="overview" className="scroll-mt-20 flex flex-col gap-4">
@@ -619,9 +621,11 @@ export default function SkillDetailPage({
       </article>
 
       {/* Desktop Sticky TOC */}
-      <div className="hidden w-60 shrink-0 lg:block">
-        <GuideToc headings={tocHeadings} />
-      </div>
+      {tocHeadings.length > 0 ? (
+        <div className="hidden w-60 shrink-0 lg:block">
+          <GuideToc headings={tocHeadings} />
+        </div>
+      ) : null}
     </div>
   );
 }
