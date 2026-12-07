@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { SkillPromptPreset, SkillPromptSpec } from '@/entities/skill-prompt';
 import { trackEvent } from '@/shared/lib/analytics';
-import { createPromptStream, GeneratePromptError } from '../api/generate-prompt.api';
+import {
+  createPromptStream,
+  GeneratePromptError,
+  type PromptResourceType,
+} from '../api/generate-prompt.api';
 
 export type SkillPromptGeneratorState =
   | { status: 'idle' }
@@ -19,7 +23,10 @@ const UNAVAILABLE_MESSAGE =
 const getDefaultValues = (spec: SkillPromptSpec): Record<string, string> =>
   Object.fromEntries(spec.fields.map((field) => [field.key, field.default ?? '']));
 
-export const useSkillPromptGenerator = (spec: SkillPromptSpec) => {
+export const useSkillPromptGenerator = (
+  spec: SkillPromptSpec,
+  resource: PromptResourceType = 'skills',
+) => {
   const [values, setValues] = useState(() => getDefaultValues(spec));
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<SkillPromptGeneratorState>({
@@ -52,7 +59,12 @@ export const useSkillPromptGenerator = (spec: SkillPromptSpec) => {
     setState({ status: 'streaming', text });
 
     try {
-      for await (const message of createPromptStream(spec.skillId, inputs, controller.signal)) {
+      for await (const message of createPromptStream(
+        spec.skillId,
+        inputs,
+        controller.signal,
+        resource,
+      )) {
         if (controller.signal.aborted) return;
         if (message.event === 'chunk') {
           text += message.data.text;

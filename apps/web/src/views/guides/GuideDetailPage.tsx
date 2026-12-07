@@ -3,9 +3,11 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { ContentCard, VerificationBadge } from '@/entities/content';
 import { GuideToc, PromptCopyBlock, SafeMarkdown } from '@/entities/guide';
+import type { SkillPromptSpec } from '@/entities/skill-prompt';
 import { DIFFICULTY_LABELS } from '@/entities/taxonomy';
 import { HelpfulButton } from '@/features/content-helpful';
 import { ReportModal } from '@/features/content-report';
+import { SkillPromptGenerator } from '@/features/skill-prompt-generator';
 import { BookmarkAction } from '@/features/vault-save';
 import type { GuideDetailData, GuideMistakeCategory, PricingModel } from '@alkok/core';
 import { Badge, Button, Card, CardContent, CardHeader, CardTitle, ErrorState } from '@alkok/ui';
@@ -25,12 +27,14 @@ const MISTAKE_CATEGORY_LABELS: Record<GuideMistakeCategory, string> = {
 
 export interface GuideDetailPageProps {
   guide: GuideDetailData | null;
+  promptSpec?: SkillPromptSpec | null;
   bookmarkSlot?: ReactNode;
   engagementSlot?: ReactNode;
 }
 
 export default function GuideDetailPage({
   guide,
+  promptSpec,
   bookmarkSlot,
   engagementSlot,
 }: GuideDetailPageProps) {
@@ -54,7 +58,16 @@ export default function GuideDetailPage({
 
   const headings = [
     ...(guide.toc ?? []),
-    ...(guide.prompts.length > 0 ? [{ id: 'prompts', text: '바로 쓰는 프롬프트', level: 2 }] : []),
+    ...(promptSpec ? [{ id: 'prompt-generator', text: '맞춤 프롬프트 만들기', level: 2 }] : []),
+    ...(guide.prompts.length > 0
+      ? [
+          {
+            id: 'prompts',
+            text: promptSpec ? '기본 프롬프트 템플릿' : '바로 쓰는 프롬프트',
+            level: 2,
+          },
+        ]
+      : []),
     ...(beforeAfterExamples.length > 0
       ? [{ id: 'before-after', text: 'Before / After 실행 예시', level: 2 }]
       : []),
@@ -93,20 +106,27 @@ export default function GuideDetailPage({
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{guide.title}</h1>
             <p className="text-base leading-[1.6] text-muted-foreground">{guide.summary}</p>
           </CardHeader>
-          <CardContent className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">난이도: {DIFFICULTY_LABELS[guide.difficulty]}</Badge>
-            {guide.estimatedMinutes ? (
-              <Badge variant="outline" className="tabular-nums">
-                <Clock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />약{' '}
-                {guide.estimatedMinutes}분
-              </Badge>
+          <CardContent className="flex flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="secondary">난이도: {DIFFICULTY_LABELS[guide.difficulty]}</Badge>
+              {guide.estimatedMinutes ? (
+                <Badge variant="outline" className="tabular-nums">
+                  <Clock className="h-3 w-3" strokeWidth={1.75} aria-hidden="true" />약{' '}
+                  {guide.estimatedMinutes}분
+                </Badge>
+              ) : null}
+              <Badge variant="outline">{PRICING_LABELS[guide.pricingModel]}</Badge>
+              {guide.recommendedTools?.map((tool) => (
+                <Link key={tool.id} href={`/tools/${tool.slug}`}>
+                  <Badge variant="official">추천 도구: {tool.title}</Badge>
+                </Link>
+              ))}
+            </div>
+            {promptSpec ? (
+              <Button className="self-start" asChild>
+                <a href="#prompt-generator">맞춤 프롬프트 만들기</a>
+              </Button>
             ) : null}
-            <Badge variant="outline">{PRICING_LABELS[guide.pricingModel]}</Badge>
-            {guide.recommendedTools?.map((tool) => (
-              <Link key={tool.id} href={`/tools/${tool.slug}`}>
-                <Badge variant="official">추천 도구: {tool.title}</Badge>
-              </Link>
-            ))}
           </CardContent>
         </Card>
 
@@ -120,10 +140,34 @@ export default function GuideDetailPage({
         {/* 2. Markdown Body */}
         <SafeMarkdown content={guide.markdownBody} />
 
+        {/* 2.5 AI Prompt Generator */}
+        {promptSpec ? (
+          <section id="prompt-generator" className="scroll-mt-20 flex flex-col gap-3">
+            <h2 className="text-xl font-bold tracking-tight">맞춤 프롬프트 만들기</h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              ChatGPT, Claude, Gemini 대화창에 바로 붙여 넣어 쓰는 맞춤 프롬프트를 만들어요.
+            </p>
+            <SkillPromptGenerator
+              key={`${promptSpec.skillId}:${promptSpec.version}`}
+              spec={promptSpec}
+              resource="guides"
+              hasStaticExamples={guide.prompts.length > 0}
+              staticExamplesHref="#prompts"
+              staticExamplesLabel="기본 프롬프트 템플릿 보기"
+              cautionText={
+                guide.cautions ??
+                '고객사명·개인정보·대외비 수치는 익명(A사, 담당자 B 등)으로 바꾼 뒤 입력해 주세요.'
+              }
+            />
+          </section>
+        ) : null}
+
         {/* 3. Prompt Copy Blocks */}
         {guide.prompts.length > 0 ? (
           <section id="prompts" className="scroll-mt-20 flex flex-col gap-4">
-            <h2 className="text-xl font-bold tracking-tight">바로 쓰는 프롬프트</h2>
+            <h2 className="text-xl font-bold tracking-tight">
+              {promptSpec ? '기본 프롬프트 템플릿' : '바로 쓰는 프롬프트'}
+            </h2>
             {guide.prompts.map((prompt) => (
               <PromptCopyBlock
                 key={prompt.id}

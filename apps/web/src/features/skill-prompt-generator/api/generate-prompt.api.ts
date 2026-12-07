@@ -109,13 +109,16 @@ export async function* readGeneratePromptEvents(
   }
 }
 
+export type PromptResourceType = 'skills' | 'guides';
+
 export async function* createPromptStream(
   slug: string,
   inputs: Record<string, string>,
   signal: AbortSignal,
+  resource: PromptResourceType = 'skills',
 ): AsyncGenerator<GeneratePromptEvent> {
   const response = await postAiStream(
-    `/v1/skills/${encodeURIComponent(slug)}/generate-prompt`,
+    `/v1/${resource}/${encodeURIComponent(slug)}/generate-prompt`,
     { inputs },
     signal,
   );

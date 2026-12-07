@@ -311,4 +311,48 @@ describe('SkillPromptGenerator', () => {
     expect(screen.queryByText('주제 항목을 입력해 주세요.')).toBeNull();
     expect(input).toHaveAttribute('aria-invalid', 'false');
   });
+
+  it('renders textarea, caution banner, and calls guides endpoint when resource is guides', async () => {
+    const user = userEvent.setup();
+    const stream = mockStream();
+    const guideSpec: SkillPromptSpec = {
+      ...spec,
+      skillId: 'guide-weekly-report-automation',
+      fields: [
+        {
+          key: 'workMemo',
+          label: '이번 주 업무 메모',
+          type: 'textarea',
+          required: true,
+          maxLength: 1500,
+        },
+      ],
+      presets: [],
+    };
+
+    render(
+      <SkillPromptGenerator
+        spec={guideSpec}
+        resource="guides"
+        cautionText="고객사 실명은 익명화하세요."
+      />,
+    );
+
+    expect(screen.getByText('고객사 실명은 익명화하세요.')).toBeInTheDocument();
+    const textarea = screen.getByLabelText(/이번 주 업무 메모/);
+    expect(textarea.tagName).toBe('TEXTAREA');
+
+    await user.type(textarea, '- 화: A사 정산 확인');
+    submit();
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0]?.[0])).toContain(
+      '/v1/guides/guide-weekly-report-automation/generate-prompt',
+    );
+    await stream.send('rejected', {
+      code: 'OUT_OF_SCOPE',
+      message: '선택한 가이드의 맞춤 프롬프트 생성 요청만 입력할 수 있습니다.',
+    });
+    expect(await screen.findByText('이 가이드의 범위를 벗어난 요청이에요.')).toBeInTheDocument();
+  });
 });
