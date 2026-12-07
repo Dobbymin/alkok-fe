@@ -11,3 +11,12 @@ export const fetchSkillPromptSpec = cache(async (slug: string): Promise<SkillPro
 
   return Array.isArray(spec?.fields) && Array.isArray(spec.presets) ? spec : null;
 });
+
+export const fetchGuidePromptSpec = cache(async (slug: string): Promise<SkillPromptSpec | null> => {
+  const spec = (await aiServerApiGet(`/v1/guides/${encodeURIComponent(slug)}/spec`, {
+    timeoutMs: 1500,
+    revalidate: 60,
+  })) as SkillPromptSpec | null;
+
+  return Array.isArray(spec?.fields) && Array.isArray(spec.presets) ? spec : null;
+});

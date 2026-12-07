@@ -1,5 +1,6 @@
 'use client';
 
+import { AlertTriangle } from 'lucide-react';
 import { useId, type FormEvent } from 'react';
 import {
   Button,
@@ -17,27 +18,37 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  Textarea,
 } from '@alkok/ui';
 import { isChatPromptSpec, type SkillPromptSpec } from '@/entities/skill-prompt';
+import type { PromptResourceType } from '../api/generate-prompt.api';
 import { useSkillPromptGenerator } from '../model/useSkillPromptGenerator';
-
-const STATIC_EXAMPLES_LINK = (
-  <Button asChild variant="link" size="sm" className="h-11 sm:h-8">
-    <a href="#examples-static">준비된 예시 프롬프트 보기</a>
-  </Button>
-);
 
 export const SkillPromptGenerator = ({
   spec,
   hasStaticExamples = false,
+  resource = 'skills',
+  cautionText,
+  staticExamplesHref = '#examples-static',
+  staticExamplesLabel = '준비된 예시 프롬프트 보기',
 }: {
   spec: SkillPromptSpec;
   hasStaticExamples?: boolean;
+  resource?: PromptResourceType;
+  cautionText?: string;
+  staticExamplesHref?: string;
+  staticExamplesLabel?: string;
 }) => {
   const idPrefix = useId();
   const { values, fieldErrors, state, setValue, generate, applyPreset, cancel } =
-    useSkillPromptGenerator(spec);
+    useSkillPromptGenerator(spec, resource);
   const isStreaming = state.status === 'streaming';
+
+  const staticExamplesAction = hasStaticExamples ? (
+    <Button asChild variant="link" size="sm" className="h-11 sm:h-8">
+      <a href={staticExamplesHref}>{staticExamplesLabel}</a>
+    </Button>
+  ) : undefined;
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -88,7 +99,9 @@ export const SkillPromptGenerator = ({
                   required={field.required}
                   error={error}
                   errorId={errorId}
-                  className={field.type === 'text' ? 'sm:col-span-2' : 'min-w-0'}
+                  className={
+                    field.type === 'text' || field.type === 'textarea' ? 'sm:col-span-2' : 'min-w-0'
+                  }
                 >
                   {field.type === 'select' ? (
                     <Select
@@ -113,6 +126,17 @@ export const SkillPromptGenerator = ({
                         ))}
                       </SelectContent>
                     </Select>
+                  ) : field.type === 'textarea' ? (
+                    <Textarea
+                      {...a11yProps}
+                      rows={4}
+                      className="min-h-24"
+                      value={values[field.key]}
+                      maxLength={field.maxLength}
+                      placeholder={field.placeholder}
+                      disabled={isStreaming}
+                      onChange={(e) => setValue(field.key, e.target.value)}
+                    />
                   ) : (
                     <Input
                       {...a11yProps}
@@ -128,6 +152,19 @@ export const SkillPromptGenerator = ({
               );
             })}
           </div>
+          {cautionText ? (
+            <div className="flex items-start gap-2 rounded-lg border border-status-review-border bg-status-review-bg px-3 py-2 text-xs text-status-review-fg">
+              <AlertTriangle
+                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
+              <p className="leading-[1.5]">
+                <span className="font-semibold">입력 전 안내: </span>
+                {cautionText}
+              </p>
+            </div>
+          ) : null}
           <div className="flex gap-2">
             <Button
               type="submit"
@@ -167,7 +204,11 @@ export const SkillPromptGenerator = ({
             role="alert"
             className="rounded-xl border border-status-review-border bg-status-review-bg px-4 py-3 text-sm text-status-review-fg"
           >
-            <p className="font-semibold">이 스킬의 범위를 벗어난 요청이에요.</p>
+            <p className="font-semibold">
+              {resource === 'guides'
+                ? '이 가이드의 범위를 벗어난 요청이에요.'
+                : '이 스킬의 범위를 벗어난 요청이에요.'}
+            </p>
             <p className="mt-1">{state.message}</p>
           </div>
         ) : null}
@@ -177,7 +218,7 @@ export const SkillPromptGenerator = ({
             title="프롬프트를 생성하지 못했어요."
             description={state.message}
             onRetry={() => void generate()}
-            action={hasStaticExamples ? STATIC_EXAMPLES_LINK : undefined}
+            action={staticExamplesAction}
           />
         ) : null}
 
@@ -190,7 +231,7 @@ export const SkillPromptGenerator = ({
                 : '잠시 후 다시 시도해 주세요.'
             }
             onRetry={() => void generate()}
-            action={hasStaticExamples ? STATIC_EXAMPLES_LINK : undefined}
+            action={staticExamplesAction}
           />
         ) : null}
       </CardContent>

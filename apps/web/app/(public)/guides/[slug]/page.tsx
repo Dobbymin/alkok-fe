@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { buildGuideJsonLd, buildPageMetadata } from '@alkok/core';
 import { JsonLdScript } from '@alkok/ui';
 import { GuideDetailPage } from '@/views/guides';
+import { fetchGuidePromptSpec } from '../../../_lib/public-ai-spec';
 import { fetchGuideBySlug } from '../../../_lib/public-catalog';
 
 export async function generateMetadata({
@@ -26,14 +27,14 @@ export async function generateMetadata({
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const res = await fetchGuideBySlug(slug);
+  const [res, promptSpec] = await Promise.all([fetchGuideBySlug(slug), fetchGuidePromptSpec(slug)]);
   if (!res?.data) {
     notFound();
   }
   return (
     <>
       <JsonLdScript data={buildGuideJsonLd(res.data)} />
-      <GuideDetailPage guide={res.data} />
+      <GuideDetailPage guide={res.data} promptSpec={promptSpec} />
     </>
   );
 }
