@@ -8,9 +8,10 @@ vi.mock('../../../../_lib/public-catalog', () => ({
 vi.mock('@/views/skills', () => ({ SkillsListPage: () => null }));
 
 describe('skills category route', () => {
-  it('7개 업무 도메인 slug 만 정적 생성한다', () => {
-    expect(generateStaticParams()).toHaveLength(7);
+  it('8개 업무 도메인 slug 만 정적 생성한다', () => {
+    expect(generateStaticParams()).toHaveLength(8);
     expect(generateStaticParams()).toContainEqual({ domain: 'career' });
+    expect(generateStaticParams()).toContainEqual({ domain: 'legal' });
   });
 
   it('미지 slug 는 notFound 로 404 처리한다', async () => {

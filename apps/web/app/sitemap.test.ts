@@ -80,10 +80,11 @@ describe('sitemap', () => {
     expect(urls.some((u) => u.endsWith('/guides/draft-1'))).toBe(false);
   });
 
-  it('includes the 7 skill category landing routes', async () => {
+  it('includes the 8 skill category landing routes', async () => {
     vi.mocked(serverApiGet).mockResolvedValue({ data: [] });
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls.filter((u) => u.includes('/skills/category/'))).toHaveLength(7);
+    expect(urls.filter((u) => u.includes('/skills/category/'))).toHaveLength(8);
     expect(urls.some((u) => u.endsWith('/skills/category/career'))).toBe(true);
+    expect(urls.some((u) => u.endsWith('/skills/category/legal'))).toBe(true);
   });
 });

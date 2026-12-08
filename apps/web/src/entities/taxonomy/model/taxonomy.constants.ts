@@ -8,6 +8,7 @@ export const WORK_DOMAINS = [
   { slug: 'planning-slides', name: '기획·프레젠테이션' },
   { slug: 'content-design', name: '콘텐츠·디자인' },
   { slug: 'career', name: '취업·이직' },
+  { slug: 'legal', name: '법률·계약' },
 ] as const;
 
 export const USER_ROLES = [
