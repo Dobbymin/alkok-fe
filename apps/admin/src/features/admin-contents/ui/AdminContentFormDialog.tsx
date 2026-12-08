@@ -42,6 +42,7 @@ const ROLE_OPTIONS = [
   { slug: 'developer', name: '개발자' },
   { slug: 'creator', name: '콘텐츠 제작자' },
   { slug: 'beginner', name: 'AI 입문자' },
+  { slug: 'legal-compliance', name: '법무·계약' },
 ] as const;
 
 const getDefaultValues = (initialData?: ContentSummary | null): AdminContentFormValues => ({

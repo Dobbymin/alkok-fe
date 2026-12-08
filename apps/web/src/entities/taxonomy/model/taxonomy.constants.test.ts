@@ -58,10 +58,10 @@ describe('taxonomy compare presets', () => {
     expect(matched?.id).toBe('free-chatbots');
   });
 
-  it('defines 6 unique user roles with non-empty labels and descriptions', () => {
-    expect(USER_ROLES).toHaveLength(6);
+  it('defines 7 unique user roles with non-empty labels and descriptions', () => {
+    expect(USER_ROLES).toHaveLength(7);
     const slugs = new Set(USER_ROLES.map((r) => r.slug));
-    expect(slugs.size).toBe(6);
+    expect(slugs.size).toBe(7);
     for (const role of USER_ROLES) {
       expect(role.name.trim().length).toBeGreaterThan(0);
       expect(role.description.trim().length).toBeGreaterThan(0);

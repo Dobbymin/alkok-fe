@@ -10,6 +10,7 @@ import {
   GraduationCap,
   List,
   MagnifyingGlass,
+  Scales,
   SignOut,
   Sparkle,
 } from '@phosphor-icons/react';
@@ -40,6 +41,7 @@ const ROLE_ICONS: Record<UserRoleSlug, ComponentType<{ className?: string }>> = 
   developer: Code,
   creator: Sparkle,
   beginner: Compass,
+  'legal-compliance': Scales,
 };
 
 const MOBILE_NAV = [

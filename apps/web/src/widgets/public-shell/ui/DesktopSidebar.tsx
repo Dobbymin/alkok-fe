@@ -9,6 +9,7 @@ import {
   GearSix,
   GraduationCap,
   MagnifyingGlass,
+  Scales,
   SidebarSimple,
   SignOut,
   Sparkle,
@@ -177,6 +178,7 @@ const ROLE_ICONS: Record<
   developer: Code,
   creator: Sparkle,
   beginner: Compass,
+  'legal-compliance': Scales,
 };
 
 function SidebarRoleSection({

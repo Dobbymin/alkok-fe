@@ -137,10 +137,14 @@ describe('PublicShell, DesktopSidebar & MobileBottomTabs', () => {
     renderShell('/skills/category/career');
 
     const nav = screen.getByRole('navigation', { name: '내 역할별 추천' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(6);
+    expect(within(nav).getAllByRole('link')).toHaveLength(7);
     expect(within(nav).getByRole('link', { name: '취준생·이직러' })).toHaveAttribute(
       'href',
       '/?role=job-seeker',
+    );
+    expect(within(nav).getByRole('link', { name: '법무·계약' })).toHaveAttribute(
+      'href',
+      '/?role=legal-compliance',
     );
     expect(screen.queryByRole('navigation', { name: '스킬 업무 분류' })).not.toBeInTheDocument();
     expect(screen.queryByText('업무별 탐색')).not.toBeInTheDocument();

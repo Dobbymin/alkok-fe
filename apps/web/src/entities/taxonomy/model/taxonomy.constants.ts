@@ -42,6 +42,11 @@ export const USER_ROLES = [
     name: 'AI 입문자',
     description: '설치 없이 무료·한국어 웹 AI로 바로 시작하는 입문 가이드·도구 모음',
   },
+  {
+    slug: 'legal-compliance',
+    name: '법무·계약',
+    description: '법령·판례 원문 조회, 계약서 리스크 검토, 약관·개인정보처리방침 실무 모음',
+  },
 ] as const;
 
 export type UserRoleSlug = (typeof USER_ROLES)[number]['slug'];
